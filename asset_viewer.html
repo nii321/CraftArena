@@ -1,0 +1,2636 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>素材サバイバル — グラフィック & サウンド確認スタジオ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-0:#0c1410;
+  --bg-1:#132019;
+  --bg-2:#1b2d23;
+  --bg-3:#243a2e;
+  --border:#365242;
+  --border-hi:#568268;
+  --ink:#eef5f0;
+  --ink-dim:#9db5a6;
+  --gold:#f0c44d;
+  --gold-dim:#a77a13;
+  --accent:#4ad88d;
+  --danger:#e05646;
+  --cyan:#59d8f0;
+  --purple:#a27cf2;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%;background:radial-gradient(circle at 18% 0%,#1d3326 0%,#0e1812 58%,#09100c 100%);color:var(--ink);font-family:system-ui,-apple-system,"Yu Gothic","Meiryo",sans-serif;line-height:1.5}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Top Header */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:rgba(11,19,15,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+  padding:10px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-emblem{width:34px;height:24px;flex:none;image-rendering:pixelated;filter:drop-shadow(0 2px 6px rgba(240,196,77,.35))}
+.brand h1{margin:0;font-family:"DotGothic16",system-ui,sans-serif;font-size:19px;letter-spacing:.04em;color:#fff7d6;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand-badge{font-family:system-ui,sans-serif;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(240,196,77,.15);border:1px solid rgba(240,196,77,.45);color:var(--gold)}
+.top-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vol-box{display:inline-flex;align-items:center;gap:7px;background:var(--bg-2);border:1px solid var(--border);border-radius:10px;padding:5px 10px}
+.vol-box input[type="range"]{width:86px;accent-color:var(--gold);cursor:pointer}
+.vol-val{font-family:"Press Start 2P",monospace;font-size:9px;min-width:34px;text-align:right;color:var(--gold)}
+
+.btn{
+  border:1px solid var(--border-hi);
+  background:var(--bg-3);
+  color:var(--ink);
+  border-radius:8px;
+  padding:7px 12px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;
+  transition:filter .12s,transform .08s,background .12s,border-color .12s;
+}
+.btn:hover{filter:brightness(1.16)}
+.btn:active{transform:translateY(1px)}
+.btn.gold{background:#946a10;border-color:#d8a62a;color:#fffbe8}
+.btn.primary{background:#246b47;border-color:#44ad76;color:#f4fff8}
+.btn.danger{background:#8c3127;border-color:#d65b4c;color:#fff4f2}
+.btn.ghost{background:transparent;border-color:var(--border)}
+.btn.sm{padding:5px 9px;font-size:11px}
+.btn.active{background:#2d7d54;border-color:#68e0a1;color:#fff;box-shadow:0 0 0 1px rgba(104,224,161,.35)}
+
+/* Tabs */
+.tabs-bar{
+  max-width:1480px;margin:14px auto 0;padding:0 18px;
+  display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab-btn{
+  border:1px solid var(--border);
+  background:var(--bg-1);
+  color:var(--ink-dim);
+  padding:9px 15px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;
+  transition:all .14s;
+}
+.tab-btn:hover{background:var(--bg-2);color:var(--ink)}
+.tab-btn.active{
+  background:linear-gradient(180deg,#2a4937,#1c3326);
+  border-color:var(--gold);
+  color:#fff8dc;
+  box-shadow:0 4px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,244,196,.18);
+}
+.tab-count{font-size:10px;padding:1px 6px;border-radius:999px;background:rgba(0,0,0,.35);color:var(--gold)}
+
+.container{max-width:1480px;margin:14px auto 40px;padding:0 18px}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fadeIn .16s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* Panels & Cards */
+.panel{
+  background:rgba(19,32,25,.9);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  box-shadow:var(--shadow);
+}
+.panel + .panel{margin-top:16px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.panel-head h2{margin:0;font-family:"DotGothic16",system-ui,sans-serif;font-size:17px;letter-spacing:.04em;color:#fff7d6;display:flex;align-items:center;gap:8px}
+.panel-sub{margin:0;font-size:12px;color:var(--ink-dim)}
+
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill-group{display:inline-flex;background:var(--bg-0);border:1px solid var(--border);border-radius:9px;padding:3px;gap:3px;flex-wrap:wrap}
+.pill-btn{border:0;background:transparent;color:var(--ink-dim);padding:5px 10px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;transition:all .12s}
+.pill-btn:hover{color:var(--ink)}
+.pill-btn.active{background:#2b543d;color:#fffbe8;box-shadow:inset 0 0 0 1px rgba(240,196,77,.45)}
+
+.split-2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(340px,.95fr);gap:16px;align-items:start}
+@media(max-width:1050px){.split-2{grid-template-columns:1fr}}
+
+/* Checker / stage backgrounds */
+.bg-checker{
+  background-color:#1c2520;
+  background-image:
+    linear-gradient(45deg,#26332c 25%,transparent 25%),
+    linear-gradient(-45deg,#26332c 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,#26332c 75%),
+    linear-gradient(-45deg,transparent 75%,#26332c 75%);
+  background-size:16px 16px;
+  background-position:0 0,0 8px,8px -8px,-8px 0;
+}
+.bg-dark{background:#0b110e}
+.bg-light{background:#e7e2d3}
+
+/* Pixel Tile Grid */
+.asset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:10px}
+.asset-card{
+  background:var(--bg-2);
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:10px;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  cursor:pointer;
+  transition:transform .12s,border-color .12s,box-shadow .12s;
+  text-align:center;
+}
+.asset-card:hover{transform:translateY(-2px);border-color:var(--border-hi)}
+.asset-card.selected{border-color:var(--gold);box-shadow:0 0 0 2px rgba(240,196,77,.28)}
+.sprite-frame{
+  width:96px;height:96px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,.1);
+  display:grid;place-items:center;
+  position:relative;overflow:hidden;
+}
+.sprite-frame canvas,.sprite-frame img{image-rendering:pixelated;display:block}
+.asset-name{font-weight:700;font-size:12px;color:#fff}
+.asset-meta{font-size:10px;color:var(--ink-dim);font-family:monospace}
+
+/* Inspector */
+.inspector-stage{
+  border-radius:12px;
+  border:1px solid var(--border);
+  padding:16px;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+}
+.inspector-canvas-wrap{
+  position:relative;
+  border:2px solid var(--border-hi);
+  border-radius:10px;
+  overflow:hidden;
+  display:grid;place-items:center;
+  padding:14px;
+  min-width:210px;min-height:210px;
+}
+.inspector-canvas-wrap canvas{image-rendering:pixelated;display:block}
+.palette-list{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.swatch{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--bg-0);border:1px solid var(--border);
+  border-radius:7px;padding:3px 7px;font-size:11px;font-family:monospace;
+  cursor:pointer;transition:border-color .12s;
+}
+.swatch:hover{border-color:var(--gold)}
+.swatch-dot{width:13px;height:13px;border-radius:3px;border:1px solid rgba(255,255,255,.3);flex:none}
+
+/* Live 13x13 Board Preview */
+.board-shell{
+  position:relative;
+  border-radius:14px;
+  padding:12px;
+  border:2px solid #58705d;
+  transition:background .25s,box-shadow .25s,border-color .25s;
+}
+.board-shell.theme-default{background:#223629;border-color:#58705d}
+.board-shell.theme-0{background:#1b3021;border-color:#c9d97e;box-shadow:0 0 22px rgba(201,217,126,.18)}
+.board-shell.theme-1{background:#2d1d15;border-color:#e59a54;box-shadow:0 0 22px rgba(229,154,84,.22)}
+.board-shell.theme-2{background:#2a1916;border-color:#df8b46;box-shadow:0 0 22px rgba(223,139,70,.22)}
+.board-shell.theme-3{background:#142535;border-color:#84ddf0;box-shadow:0 0 24px rgba(132,221,240,.22)}
+.board-shell.theme-4{background:#271b0d;border-color:#ffd859;box-shadow:0 0 28px rgba(255,216,89,.28)}
+
+.board-inner{position:relative;width:100%;max-width:560px;margin:0 auto}
+.mini-board{
+  display:grid;
+  grid-template-columns:18px repeat(13,1fr);
+  grid-template-rows:18px repeat(13,1fr);
+  gap:2px;
+  aspect-ratio:1;
+}
+.mini-board .blabel{display:grid;place-items:center;font-family:"Press Start 2P","DotGothic16",monospace;font-size:7px;color:#e8d9ad;text-shadow:1px 1px 0 #121814}
+.mcell{
+  position:relative;border:0;padding:0;border-radius:2px;
+  background-size:100% 100%;background-repeat:no-repeat;image-rendering:pixelated;
+  cursor:pointer;box-shadow:inset 0 0 0 1px rgba(18,24,15,.32);
+}
+.mcell:hover{filter:brightness(1.14)}
+.mcell.st-current{box-shadow:inset 0 0 0 2px #fff8d6,0 0 0 2px #1c140a;z-index:4}
+.mcell.st-reachable{box-shadow:inset 0 0 0 2px #57f29b,inset 0 0 8px rgba(87,242,155,.45);z-index:3}
+.mcell.st-rope{box-shadow:inset 0 0 0 2px #4cd8ff,inset 0 0 8px rgba(76,216,255,.45);z-index:3}
+.mcell.st-range{box-shadow:inset 0 0 0 2px rgba(235,96,70,.9),inset 0 0 10px rgba(235,96,70,.45);z-index:4}
+.mcell.st-target{box-shadow:inset 0 0 0 2px #ff3b2f,0 0 0 1px #fff3b0,inset 0 0 12px rgba(255,59,47,.65);z-index:5}
+.mcell.hit-shake{animation:cellHitShake .24s steps(4);z-index:6}
+@keyframes cellHitShake{
+  0%{transform:translate(0,0);filter:brightness(1.75)}
+  25%{transform:translate(-3px,2px);filter:brightness(1.4)}
+  50%{transform:translate(3px,-2px);filter:brightness(1.25)}
+  75%{transform:translate(-2px,-1px);filter:brightness(1.1)}
+  100%{transform:translate(0,0);filter:brightness(1)}
+}
+.mcell .mlabel{
+  position:absolute;bottom:1px;right:1px;font-family:"DotGothic16",monospace;font-size:7px;line-height:1.1;
+  background:rgba(20,16,12,.82);color:#fff5d6;border:1px solid #d4bd85;padding:0 2px;border-radius:2px;pointer-events:none;
+}
+.mcell .mtoken{
+  position:absolute;inset:12%;
+  background-size:contain;background-position:center;background-repeat:no-repeat;
+  image-rendering:pixelated;filter:drop-shadow(0 2px 0 rgba(12,16,12,.72));pointer-events:none;
+}
+.mcell .mtoken.bob{animation:heroBob .9s steps(2,end) infinite}
+@keyframes heroBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.overlay-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated;z-index:12}
+
+/* Characters */
+.char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.char-card{
+  background:var(--bg-2);border:1px solid var(--border);border-radius:12px;padding:12px;
+  display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:all .14s;
+}
+.char-card:hover{border-color:var(--border-hi);transform:translateY(-2px)}
+.char-card.selected{border-color:var(--gold);box-shadow:0 0 0 2px rgba(240,196,77,.28)}
+.char-top{display:flex;gap:12px;align-items:center}
+.char-stage{
+  width:76px;height:76px;flex:none;border-radius:10px;border:2px solid var(--caccent,#58705d);
+  position:relative;display:grid;place-items:center;overflow:hidden;
+  background-size:cover;image-rendering:pixelated;
+}
+.char-stage canvas{image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(0,0,0,.65))}
+.char-stage.bob canvas{animation:heroBob .85s steps(2,end) infinite}
+.char-badge{
+  position:absolute;right:3px;bottom:3px;width:16px;height:16px;display:grid;place-items:center;
+  font-family:"Press Start 2P",monospace;font-size:7px;color:#fff;border:1px solid #16100a;
+}
+.char-role{display:inline-block;font-size:10px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--gold);margin-bottom:3px}
+.char-name{font-weight:800;font-size:14px;color:#fff}
+.char-sub{font-size:11px;color:var(--ink-dim)}
+.char-line{font-size:11px;color:#dce8df;background:rgba(0,0,0,.25);border-left:3px solid var(--caccent,#688573);padding:6px 8px;border-radius:0 6px 6px 0}
+
+/* Weapons & UI */
+.weapon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:12px}
+.weapon-card{
+  background:var(--bg-2);border:1px solid var(--border);border-radius:12px;padding:12px;
+  display:flex;flex-direction:column;gap:10px;transition:border-color .14s;
+}
+.weapon-card:hover{border-color:var(--border-hi)}
+.weapon-head{display:flex;gap:12px;align-items:center}
+.weapon-art{width:68px;height:68px;border-radius:9px;border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;flex:none}
+.weapon-art canvas{image-rendering:pixelated}
+.weapon-range-svg{width:54px;height:54px;flex:none;background:#101a14;border:1px solid var(--border);border-radius:8px;padding:4px}
+.weapon-range-svg svg{width:100%;height:100%;display:block}
+.cost-row{display:flex;flex-wrap:wrap;gap:5px}
+.cost-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);padding:2px 7px;border-radius:999px}
+.cost-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dmg-pill{font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;background:rgba(224,86,70,.2);border:1px solid rgba(224,86,70,.5);color:#ff9e92}
+
+.svg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.svg-card{background:var(--bg-2);border:1px solid var(--border);border-radius:11px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.svg-box{width:88px;height:88px;border-radius:9px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.1)}
+.svg-box svg{width:56px;height:56px;image-rendering:pixelated}
+
+/* Title Background Showcase */
+.title-preview{
+  position:relative;width:100%;aspect-ratio:16/9;max-height:380px;
+  border-radius:12px;overflow:hidden;border:2px solid var(--border-hi);
+  background:#13212c url('assets/title_bg.jpg') center 52%/cover no-repeat;
+  image-rendering:pixelated;
+}
+.title-preview-vignette{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(10,18,22,.05) 38%,rgba(8,14,18,.78) 100%);
+}
+.title-preview-scanlines{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0px,rgba(0,0,0,.18) 2px,transparent 2px,transparent 4px);
+}
+.title-preview-logo{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  pointer-events:none;text-align:center;z-index:4;
+}
+.title-preview-logo .t-main{
+  font-family:"DotGothic16",sans-serif;font-size:clamp(26px,4vw,46px);font-weight:900;letter-spacing:.12em;
+  background:linear-gradient(180deg,#fff9d1 0%,#ffd75a 55%,#d4851c 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 0 #2b1408);
+}
+
+/* FX Stage */
+.fx-stage-wrap{
+  position:relative;
+  background:#18291f;
+  border:2px solid var(--border-hi);
+  border-radius:12px;
+  padding:10px;
+}
+.fx-board{
+  display:grid;
+  grid-template-columns:repeat(9,1fr);
+  grid-template-rows:repeat(7,1fr);
+  gap:2px;
+  aspect-ratio:9/7;
+  width:100%;
+  position:relative;
+}
+.fx-cell{
+  position:relative;border:0;padding:0;border-radius:2px;
+  background-size:100% 100%;image-rendering:pixelated;cursor:pointer;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.28);
+}
+.fx-cell:hover{filter:brightness(1.15)}
+.fx-cell.attacker{box-shadow:inset 0 0 0 2px #59d8f0}
+.fx-cell.defender{box-shadow:inset 0 0 0 2px #ff5c4d}
+.fx-cell.bomb-zone{box-shadow:inset 0 0 0 2px #ffae36}
+.fx-cell .fx-sprite{position:absolute;inset:10%;background-size:contain;background-position:center;background-repeat:no-repeat;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.7))}
+.fx-cell .fx-tag{position:absolute;top:1px;left:2px;font-size:8px;font-weight:800;background:rgba(0,0,0,.72);color:#fff;padding:0 3px;border-radius:2px;pointer-events:none}
+
+.particle-box{
+  position:relative;height:210px;border-radius:12px;overflow:hidden;
+  border:1px solid var(--border-hi);
+}
+.particle-box canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.particle-caption{
+  position:absolute;left:12px;bottom:10px;z-index:2;
+  background:rgba(10,16,13,.75);border:1px solid rgba(255,255,255,.15);
+  border-radius:8px;padding:4px 10px;font-size:12px;color:#fff7d6;
+}
+
+/* Test Cutin & Notice */
+.demo-cutin{
+  position:fixed;left:0;right:0;top:42%;z-index:60;
+  background:linear-gradient(90deg,#132019ee,#3f684fee,#132019ee);
+  color:#fff;text-align:center;padding:20px 10px;
+  border-top:3px solid #e2bd51;border-bottom:3px solid #e2bd51;
+  box-shadow:0 8px 35px rgba(0,0,0,.7);
+  transform:translateX(-105%);transition:transform .22s ease;pointer-events:none;
+}
+.demo-cutin.show{transform:translateX(0)}
+.demo-cutin .sm{font-size:14px;color:#ffe397;font-weight:800}
+.demo-cutin .bg{font-size:30px;font-weight:900;font-family:"DotGothic16",sans-serif}
+.demo-notice{
+  position:fixed;left:50%;top:24%;transform:translate(-50%,-50%) scale(.85);z-index:70;
+  padding:14px 26px;border-radius:12px;font-size:24px;font-weight:900;color:#fff;
+  box-shadow:0 10px 34px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.18s;
+}
+.demo-notice.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+/* Sound Studio */
+.sound-top{
+  display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:stretch;margin-bottom:14px;
+}
+@media(max-width:900px){.sound-top{grid-template-columns:1fr}}
+.viz-box{
+  background:var(--bg-0);border:1px solid var(--border);border-radius:12px;padding:12px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.viz-canvas{width:100%;height:78px;border-radius:8px;background:#070d0a;border:1px solid #24382c;display:block}
+.viz-status{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-dim);gap:8px;flex-wrap:wrap}
+.viz-now{color:var(--gold);font-weight:800}
+
+.sound-search{
+  background:var(--bg-0);border:1px solid var(--border);border-radius:8px;
+  padding:7px 11px;font-size:12px;min-width:190px;
+}
+.sound-search:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+
+.sfx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.sfx-card{
+  background:var(--bg-2);border:1px solid var(--border);border-radius:11px;padding:11px 12px;
+  display:flex;flex-direction:column;gap:8px;transition:all .14s;position:relative;overflow:hidden;
+}
+.sfx-card:hover{border-color:var(--border-hi)}
+.sfx-card.playing{border-color:var(--gold);box-shadow:0 0 0 2px rgba(240,196,77,.28);background:#253d2f}
+.sfx-card.error{border-color:var(--danger)}
+.sfx-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.sfx-title{font-weight:800;font-size:13px;color:#fff;display:flex;align-items:center;gap:6px}
+.sfx-key{font-family:monospace;font-size:11px;color:var(--cyan)}
+.sfx-cat{font-size:10px;padding:2px 6px;border-radius:999px;background:rgba(0,0,0,.32);color:var(--ink-dim);white-space:nowrap}
+.sfx-desc{font-size:11px;color:var(--ink-dim);min-height:16px}
+.sfx-meta-row{display:flex;align-items:center;justify-content:space-between;font-size:10px;font-family:monospace;color:#b8ccb9;gap:6px}
+.sfx-bar-track{height:5px;border-radius:999px;background:rgba(0,0,0,.45);overflow:hidden}
+.sfx-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .05s linear}
+.sfx-actions{display:flex;align-items:center;gap:6px}
+
+.combo-row{display:flex;flex-wrap:wrap;gap:7px}
+.credits-box{
+  margin-top:14px;background:var(--bg-0);border:1px solid var(--border);border-radius:10px;
+  padding:12px;font-size:12px;color:var(--ink-dim);white-space:pre-wrap;font-family:monospace;line-height:1.55;
+}
+
+.toast{
+  position:fixed;right:18px;bottom:18px;z-index:90;
+  background:#172b20;border:1px solid var(--gold);color:#fff8dc;
+  padding:9px 14px;border-radius:10px;font-size:12px;font-weight:700;
+  box-shadow:0 8px 24px rgba(0,0,0,.5);
+  opacity:0;transform:translateY(10px);pointer-events:none;transition:all .18s;
+}
+.toast.show{opacity:1;transform:none}
+
+.kv-table{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12px;width:100%;background:rgba(0,0,0,.22);padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.06)}
+.kv-k{color:var(--ink-dim);font-weight:700}
+.kv-v{color:#fff;font-family:monospace;word-break:break-all}
+.check-inline{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink);cursor:pointer;user-select:none}
+.check-inline input{accent-color:var(--gold);cursor:pointer}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-emblem" viewBox="0 0 16 11" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="1" y="9" width="14" height="2" fill="#3a1e0c"/>
+      <rect x="2" y="8" width="12" height="2" fill="#b86b14"/>
+      <rect x="1" y="3" width="2" height="6" fill="#ffd95a"/>
+      <rect x="7" y="1" width="2" height="8" fill="#ffe98a"/>
+      <rect x="13" y="3" width="2" height="6" fill="#ffd95a"/>
+      <rect x="3" y="5" width="4" height="4" fill="#f3b229"/>
+      <rect x="9" y="5" width="4" height="4" fill="#f3b229"/>
+      <rect x="2" y="7" width="12" height="2" fill="#ffd95a"/>
+      <rect x="7" y="4" width="2" height="2" fill="#5ce1e6"/>
+      <rect x="3" y="6" width="2" height="1" fill="#e84a4a"/>
+      <rect x="11" y="6" width="2" height="1" fill="#a86ef2"/>
+      <rect x="1" y="2" width="2" height="1" fill="#fff7c2"/>
+      <rect x="7" y="0" width="2" height="1" fill="#fff7c2"/>
+      <rect x="13" y="2" width="2" height="1" fill="#fff7c2"/>
+    </svg>
+    <h1>素材サバイバル アセットスタジオ <span class="brand-badge">Graphics & Sound Inspector</span></h1>
+  </div>
+  <div class="top-controls">
+    <div class="vol-box" title="マスター音量（ゲーム本体のデフォルトは75%）">
+      <button id="muteBtn" class="btn sm gold" onclick="toggleMute()">🔊 ON</button>
+      <input id="masterVol" type="range" min="0" max="100" value="75" oninput="setMasterVol(this.value)" aria-label="マスター音量">
+      <span id="masterVolVal" class="vol-val">75%</span>
+    </div>
+    <a class="btn sm ghost" href="material_survival_4players_v12_bomb_fixed.html">🎮 ゲーム本体を開く</a>
+  </div>
+</header>
+
+<nav class="tabs-bar" aria-label="アセットカテゴリ">
+  <div class="tabs" id="mainTabs">
+    <button class="tab-btn active" data-tab="tiles" onclick="switchTab('tiles')">🗺️ タイル & 季節盤面 <span class="tab-count">11×6</span></button>
+    <button class="tab-btn" data-tab="chars" onclick="switchTab('chars')">🧙 キャラクター <span class="tab-count">10</span></button>
+    <button class="tab-btn" data-tab="weapons" onclick="switchTab('weapons')">⚔️ 武器・UI・背景 <span class="tab-count">14</span></button>
+    <button class="tab-btn" data-tab="fx" onclick="switchTab('fx')">✨ 攻撃FX & 演出 <span class="tab-count">7+7</span></button>
+    <button class="tab-btn" data-tab="sound" onclick="switchTab('sound')">🔊 サウンド <span class="tab-count">24</span></button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- ================= TAB 1: TILES & SEASONAL BOARD ================= -->
+  <section id="tab-tiles" class="tab-panel active">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>🗺️ 季節タイルセット & 盤面テーマ</h2>
+          <p class="panel-sub">通常＋ストーリー5章の計6テーマを切り替えて、16×16ピクセルタイルと実盤面の見え方を確認できます。</p>
+        </div>
+        <div class="toolbar">
+          <div class="pill-group" id="tileThemeBar"></div>
+          <div class="pill-group" id="tileBgBar">
+            <button class="pill-btn active" onclick="setStageBg('checker',this)">市松</button>
+            <button class="pill-btn" onclick="setStageBg('dark',this)">暗色</button>
+            <button class="pill-btn" onclick="setStageBg('light',this)">明色</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-2">
+        <div>
+          <div class="asset-grid" id="tileGrid"></div>
+          <div style="margin-top:16px">
+            <div class="panel-head" style="margin-bottom:8px">
+              <h2>🔍 選択タイルのピクセル詳細</h2>
+              <div class="toolbar">
+                <label class="check-inline"><input type="checkbox" id="tileGridToggle" checked onchange="renderTileInspector()"> ピクセル格子</label>
+                <button class="btn sm primary" onclick="downloadSelectedTile()">⬇ PNG保存</button>
+              </div>
+            </div>
+            <div class="inspector-stage bg-dark" id="tileInspector"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel-head" style="margin-bottom:8px">
+            <h2>🏝️ 13×13 実マップ ライブプレビュー</h2>
+            <div class="toolbar">
+              <label class="check-inline"><input type="checkbox" id="boardEnvToggle" checked onchange="syncBoardPreviewEnv()"> 季節パーティクル</label>
+              <label class="check-inline"><input type="checkbox" id="boardCrownToggle" checked onchange="renderMiniBoard()"> 王冠発光</label>
+              <label class="check-inline"><input type="checkbox" id="boardHeroesToggle" checked onchange="renderMiniBoard()"> 駒表示</label>
+            </div>
+          </div>
+          <div class="toolbar" style="margin-bottom:10px">
+            <span style="font-size:11px;color:var(--ink-dim)">クリック時のセル状態テスト:</span>
+            <div class="pill-group" id="cellStateBar">
+              <button class="pill-btn active" data-st="current" onclick="setCellTestState('current',this)">現在地</button>
+              <button class="pill-btn" data-st="reachable" onclick="setCellTestState('reachable',this)">移動可</button>
+              <button class="pill-btn" data-st="rope" onclick="setCellTestState('rope',this)">ロープ可</button>
+              <button class="pill-btn" data-st="range" onclick="setCellTestState('range',this)">攻撃範囲</button>
+              <button class="pill-btn" data-st="target" onclick="setCellTestState('target',this)">攻撃対象</button>
+              <button class="pill-btn" data-st="shake" onclick="setCellTestState('shake',this)">ヒット揺れ</button>
+            </div>
+          </div>
+          <div id="boardShell" class="board-shell theme-default">
+            <div class="board-inner">
+              <div id="miniBoard" class="mini-board"></div>
+              <canvas id="boardEnvCanvas" class="overlay-canvas"></canvas>
+            </div>
+          </div>
+          <p class="panel-sub" style="margin-top:8px">※ マスをクリックするとハイライトやヒット揺れをテストできます。季節を変えると背景枠・タイル・パーティクルが連動します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2: CHARACTERS ================= -->
+  <section id="tab-chars" class="tab-panel">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>🧙 キャラクタースプライト（全10体）</h2>
+          <p class="panel-sub">通常ヒーロー4体＋ストーリー第4章・最終章の専用ボス6体（14×14ピクセル）。タイル上での視認性やターン中バウンスも確認できます。</p>
+        </div>
+        <div class="toolbar">
+          <label class="check-inline"><input type="checkbox" id="charBobToggle" checked onchange="renderCharGrid()"> ターン中アニメーション</label>
+          <label class="check-inline"><input type="checkbox" id="charBadgeToggle" checked onchange="renderCharGrid()"> バッジ表示</label>
+          <select id="charTileBgSel" class="sound-search" style="min-width:140px" onchange="renderCharGrid()" aria-label="背景タイル">
+            <option value="checker">背景：市松模様</option>
+            <option value="tile-normal0">背景：草原タイル</option>
+            <option value="tile-forest">背景：森タイル</option>
+            <option value="tile-water">背景：川タイル</option>
+            <option value="tile-mountain-crystal">背景：水晶山タイル</option>
+            <option value="tile-village">背景：村タイル</option>
+            <option value="tile-crown">背景：王冠タイル</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="split-2">
+        <div class="char-grid" id="charGrid"></div>
+        <div>
+          <div class="panel-head" style="margin-bottom:8px">
+            <h2>🔍 キャラクター拡大インスペクター</h2>
+            <div class="toolbar">
+              <label class="check-inline"><input type="checkbox" id="charGridToggle" checked onchange="renderCharInspector()"> ピクセル格子</label>
+              <button class="btn sm primary" onclick="downloadSelectedChar()">⬇ PNG保存</button>
+            </div>
+          </div>
+          <div class="inspector-stage bg-dark" id="charInspector"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3: WEAPONS, UI ICONS, TITLE BG ================= -->
+  <section id="tab-weapons" class="tab-panel">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>⚔️ 武器ピクセルアート（16×16・全7種）</h2>
+          <p class="panel-sub">攻撃モーダルやレシピで使用される武器ドット絵・射程ミニマップ・対応する攻撃効果音をまとめて確認できます。</p>
+        </div>
+      </div>
+      <div class="weapon-grid" id="weaponGrid"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>👑 UI用ピクセルSVGアイコン（全6種）</h2>
+          <p class="panel-sub">タイトル画面・勝利モーダル・メニューボタンに使われている <code>crispEdges</code> SVGアイコンです。</p>
+        </div>
+      </div>
+      <div class="svg-grid" id="svgIconGrid"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>🖼️ タイトル背景画像（assets/title_bg.jpg）</h2>
+          <p class="panel-sub">ビネット・スキャンライン・ロゴ・浮遊パーティクルを重ねた実画面イメージを確認できます。</p>
+        </div>
+        <div class="toolbar">
+          <label class="check-inline"><input type="checkbox" id="titleVigToggle" checked onchange="syncTitlePreview()"> ビネット</label>
+          <label class="check-inline"><input type="checkbox" id="titleScanToggle" checked onchange="syncTitlePreview()"> スキャンライン</label>
+          <label class="check-inline"><input type="checkbox" id="titleLogoToggle" checked onchange="syncTitlePreview()"> ロゴ表示</label>
+          <label class="check-inline"><input type="checkbox" id="titlePtToggle" checked onchange="syncTitlePreview()"> パーティクル</label>
+        </div>
+      </div>
+      <div class="title-preview" id="titlePreview">
+        <div class="title-preview-vignette" id="titleVig"></div>
+        <div class="title-preview-scanlines" id="titleScan"></div>
+        <canvas id="titlePreviewCanvas" class="overlay-canvas"></canvas>
+        <div class="title-preview-logo" id="titleLogo">
+          <div style="font-family:'Press Start 2P',monospace;font-size:11px;color:#ffe699;text-shadow:0 2px 0 #1b1108;margin-bottom:6px">★ MATERIAL SURVIVAL ★</div>
+          <div class="t-main">素材サバイバル</div>
+        </div>
+      </div>
+      <div id="titleImgInfo" class="panel-sub" style="margin-top:8px">画像情報読み込み中...</div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 4: FX & PARTICLES ================= -->
+  <section id="tab-fx" class="tab-panel">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>✨ 攻撃FX インタラクティブステージ</h2>
+          <p class="panel-sub">ゲーム本体と同じ <code>playAttackFx</code> 描画ロジックで全7武器の攻撃演出・ヒット揺れ・ダメージポップ・効果音連動をテストできます。</p>
+        </div>
+        <div class="toolbar">
+          <button class="btn gold" onclick="triggerSelectedFx()">▶ 攻撃FXを再生</button>
+          <button class="btn primary" onclick="playAllWeaponFxSequence()">🎞 全武器を連続再生</button>
+        </div>
+      </div>
+
+      <div class="split-2">
+        <div>
+          <div class="toolbar" style="margin-bottom:10px">
+            <div class="pill-group" id="fxWeaponBar"></div>
+          </div>
+          <div class="fx-stage-wrap">
+            <div style="position:relative">
+              <div id="fxBoard" class="fx-board"></div>
+              <canvas id="fxStageCanvas" class="overlay-canvas"></canvas>
+            </div>
+          </div>
+          <p class="panel-sub" style="margin-top:8px">※ ステージ上の任意のマスをクリックすると、そのマスを標的にして即座に攻撃FXを発射します（左クリック＝標的変更＆発射）。</p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="panel" style="background:var(--bg-2);box-shadow:none">
+            <h3 style="margin:0 0 10px;font-size:14px;color:#fff7d6">⚙ FX再生オプション</h3>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div class="toolbar">
+                <span style="font-size:12px;color:var(--ink-dim)">再生速度:</span>
+                <div class="pill-group" id="fxSpeedBar">
+                  <button class="pill-btn" data-spd="0.25" onclick="setFxSpeed(0.25,this)">0.25x スロー</button>
+                  <button class="pill-btn" data-spd="0.5" onclick="setFxSpeed(0.5,this)">0.5x</button>
+                  <button class="pill-btn active" data-spd="1" onclick="setFxSpeed(1,this)">1.0x 通常</button>
+                  <button class="pill-btn" data-spd="2.38" onclick="setFxSpeed(2.38,this)">CPU高速</button>
+                </div>
+              </div>
+              <div class="toolbar">
+                <label class="check-inline"><input type="checkbox" id="fxSoundToggle" checked> 効果音を連動再生</label>
+                <label class="check-inline"><input type="checkbox" id="fxKoToggle"> KO演出</label>
+                <label class="check-inline"><input type="checkbox" id="fxKnockToggle" checked> ハンマー吹き飛ばし</label>
+                <label class="check-inline"><input type="checkbox" id="fxLoopToggle" onchange="toggleFxLoop()"> 自動リピート</label>
+              </div>
+              <div class="toolbar">
+                <span style="font-size:12px;color:var(--ink-dim)">表示ダメージ:</span>
+                <div class="pill-group" id="fxDmgBar">
+                  <button class="pill-btn" onclick="setFxDmg(1,this)">-1</button>
+                  <button class="pill-btn active" onclick="setFxDmg(2,this)">-2</button>
+                  <button class="pill-btn" onclick="setFxDmg(3,this)">-3</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="background:var(--bg-2);box-shadow:none">
+            <h3 style="margin:0 0 10px;font-size:14px;color:#fff7d6">🎉 パーティクル & UI演出テスト</h3>
+            <div class="toolbar" style="margin-bottom:10px">
+              <div class="pill-group" id="particleModeBar">
+                <button class="pill-btn active" onclick="setParticlePreview('ch0',this)">🌸 春</button>
+                <button class="pill-btn" onclick="setParticlePreview('ch1',this)">🔥 夏</button>
+                <button class="pill-btn" onclick="setParticlePreview('ch2',this)">🍁 秋</button>
+                <button class="pill-btn" onclick="setParticlePreview('ch3',this)">❄ 冬</button>
+                <button class="pill-btn" onclick="setParticlePreview('ch4',this)">✨ 黄金</button>
+                <button class="pill-btn" onclick="setParticlePreview('title',this)">🌟 タイトル</button>
+                <button class="pill-btn" onclick="setParticlePreview('confetti',this)">🎊 紙吹雪</button>
+              </div>
+            </div>
+            <div id="particleBox" class="particle-box">
+              <canvas id="particleDemoCanvas"></canvas>
+              <div id="particleCaption" class="particle-caption">第1章：新緑の春（花びら・若葉）</div>
+            </div>
+            <div class="toolbar" style="margin-top:10px">
+              <button class="btn sm" onclick="triggerDemoCutin()">📣 ターンカットイン再生</button>
+              <button class="btn sm primary" onclick="triggerDemoNotice('🌲 木を2個 獲得！','#2f8f56','gather')">💬 獲得通知バナー</button>
+              <button class="btn sm gold" onclick="triggerDemoNotice('👑 王冠の恵み！','#b58315','crown')">👑 王冠通知バナー</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 5: SOUND STUDIO ================= -->
+  <section id="tab-sound" class="tab-panel">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>🔊 サウンドエフェクト確認スタジオ（全24種）</h2>
+          <p class="panel-sub"><code>assets/sfx/*.ogg</code> の全効果音を、ゲーム内設定音量（<code>vol</code>）や再生速度を変えて試聴できます。</p>
+        </div>
+        <div class="toolbar">
+          <input type="text" id="sfxSearch" class="sound-search" placeholder="🔎 名前・用途で絞り込み..." oninput="renderSfxGrid()">
+          <button id="playAllSfxBtn" class="btn gold" onclick="togglePlayAllSfx()">▶ 全24種を順番に試聴</button>
+          <button class="btn danger sm" onclick="stopAllSfx()">■ 停止</button>
+        </div>
+      </div>
+
+      <div class="sound-top">
+        <div class="viz-box">
+          <div class="viz-status">
+            <span>再生中: <span id="vizNow" class="viz-now">待機中</span></span>
+            <span id="vizModeNote" style="font-size:11px"></span>
+          </div>
+          <canvas id="vizCanvas" class="viz-canvas" width="600" height="78"></canvas>
+          <div class="toolbar" style="justify-content:space-between">
+            <div class="toolbar">
+              <span style="font-size:11px;color:var(--ink-dim)">再生速度:</span>
+              <div class="pill-group" id="sfxRateBar">
+                <button class="pill-btn" onclick="setSfxRate(0.75,this)">0.75x</button>
+                <button class="pill-btn active" onclick="setSfxRate(1.0,this)">1.0x</button>
+                <button class="pill-btn" onclick="setSfxRate(1.25,this)">1.25x</button>
+                <button class="pill-btn" onclick="setSfxRate(1.5,this)">1.5x</button>
+              </div>
+            </div>
+            <label class="check-inline"><input type="checkbox" id="sfxUseGameVol" checked onchange="renderSfxGrid()"> ゲーム内個別音量(vol)を反映</label>
+          </div>
+        </div>
+
+        <div class="viz-box">
+          <div class="viz-status"><span style="font-weight:800;color:#fff7d6">🎬 実戦シーケンス試聴（コンボ演出）</span></div>
+          <div class="combo-row">
+            <button class="btn sm" onclick="playSfxSequence('roulette')">🎰 ルーレット回転→停止</button>
+            <button class="btn sm" onclick="playSfxSequence('walk_gather')">👣 移動→採取成功</button>
+            <button class="btn sm" onclick="playSfxSequence('mountain_miss')">⛰ 山登り→採取外れ</button>
+            <button class="btn sm" onclick="playSfxSequence('craft_flow')">🏠 村でクラフト</button>
+            <button class="btn sm" onclick="playSfxSequence('bow_ko')">🏹 弓矢→ヒット→KO</button>
+            <button class="btn sm" onclick="playSfxSequence('bomb_ko')">💣 爆弾投擲→爆発→KO</button>
+            <button class="btn sm gold" onclick="playSfxSequence('crown_win')">👑 王冠→勝利ファンファーレ</button>
+          </div>
+          <p class="panel-sub" style="margin-top:auto">※ 複数SEの重なり・音量バランスを実戦に近いタイミングで確認できます。</p>
+        </div>
+      </div>
+
+      <div class="toolbar" style="margin-bottom:12px">
+        <div class="pill-group" id="sfxCatBar">
+          <button class="pill-btn active" onclick="setSfxCat('all',this)">すべて (24)</button>
+          <button class="pill-btn" onclick="setSfxCat('ui',this)">UI・進行 (5)</button>
+          <button class="pill-btn" onclick="setSfxCat('move',this)">移動・道具 (4)</button>
+          <button class="pill-btn" onclick="setSfxCat('gather',this)">採取・作成 (4)</button>
+          <button class="pill-btn" onclick="setSfxCat('attack',this)">攻撃 (7)</button>
+          <button class="pill-btn" onclick="setSfxCat('event',this)">ヒット・勝利 (4)</button>
+        </div>
+      </div>
+
+      <div class="sfx-grid" id="sfxGrid"></div>
+
+      <details style="margin-top:16px">
+        <summary style="cursor:pointer;font-size:12px;color:var(--gold);font-weight:700">📄 サウンドクレジット（assets/sfx/CREDITS.txt）</summary>
+        <div class="credits-box">Sound Effects Credits
+=====================
+Most sound effects in this directory are sourced from Kenney (https://kenney.nl)
+under the Creative Commons Zero (CC0 1.0 Universal / Public Domain) license:
+- RPG Audio
+- Impact Sounds
+- Interface Sounds
+- Music Jingles (8-Bit)
+- Digital Audio
+- Sci-Fi Sounds
+
+victory.ogg:
+- "Classic fanfare lick" (fanfare_4.ogg) by fvcalderan via OpenGameArt.org
+  (https://opengameart.org/content/classic-fanfare-lick)
+  License: CC0 1.0 Universal (Public Domain)</div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<div id="demoCutin" class="demo-cutin"><div class="sm" id="demoCutinSm"></div><div class="bg" id="demoCutinBg"></div></div>
+<div id="demoNotice" class="demo-notice"></div>
+<div id="toast" class="toast"></div>
+
+<script>
+/* =========================================================================
+   1. EXACT ASSET DATA FROM material_survival_4players_v12_bomb_fixed.html
+   ========================================================================= */
+const C=13, letters='ABCDEFGHIJKLM'.split('');
+const special={
+  'A1':'water','E1':'forest','G1':'start0','J1':'forest','L1':'mountain','M1':'forest','B2':'water','M2':'mountain','C3':'water','G3':'village','D4':'water','E4':'mountain','J4':'mountain','M4':'forest','A5':'forest','D5':'mountain','E5':'water','F6':'water','H6':'mountain','A7':'start3','C7':'village','G7':'crown','K7':'village','M7':'start1','F8':'mountain','H8':'water','I9':'water','J9':'mountain','M9':'forest','A10':'forest','D10':'mountain','I10':'mountain','J10':'water','G11':'village','K11':'water','A12':'mountain','L12':'water','A13':'forest','B13':'mountain','D13':'forest','G13':'start2','I13':'forest','M13':'water'
+};
+const mountainKinds={'L1':'powder','M2':'powder','A12':'powder','B13':'powder','H6':'crystal','F8':'crystal'};
+const starts=[[6,0],[12,6],[6,12],[0,6]];
+const cardinalDirs=[{n:'上',dx:0,dy:-1},{n:'右',dx:1,dy:0},{n:'下',dx:0,dy:1},{n:'左',dx:-1,dy:0}];
+const resNames={squirrel:'ツタ',wood:'木',iron:'鉄',powder:'火薬',crystal:'水晶'};
+const RES_COLORS={squirrel:'#5f9e49',wood:'#8c6239',iron:'#6c7680',powder:'#c9543a',crystal:'#2c9cb3'};
+
+const grassPal={g:'#b7cc7c',d:'#a8be6d',l:'#c9dc8f',s:'#8aa354',f:'#f7e07e',p:'#ee9b7d'};
+const BASE_TILE_DEFS={
+  'tile-normal0':{label:'草原 (バリアント0)',pal:grassPal,rows:[
+    'ggdggggggggdgggg','gggggggggggggggg','gggglggggggggggg','gggsdggggggggdgg',
+    'gggggggggggggggg','ggggggggggglgggg','gdgggggggggsdggg','gggggggggggggggg',
+    'gggggggggggggggg','gggglggggggggggg','ggggsggggggggggg','ggggggggdggggggg',
+    'gggggggggggglggg','ggdgggggggggsdgg','gggggggggggggggg','gggggggdgggggggg'
+  ]},
+  'tile-normal1':{label:'草原 (バリアント1)',pal:grassPal,rows:[
+    'ggggggdggggggggg','ggggggggggglgggg','ggdggggggggsgggg','gggggggggggggggg',
+    'gggglggggggggggg','gggsdgggggdggggg','gggggggggggggggg','gggggggggggggdgg',
+    'gdgggggggggggggg','gggggggglggggggg','ggggggggsdgggggg','gggggggggggggggg',
+    'ggglgggggggggggg','gggsgggggggdgggg','gggggggggggggggg','gggggdgggggggggg'
+  ]},
+  'tile-normal2':{label:'草原 (花入り v2)',pal:grassPal,rows:[
+    'ggggdggggggggggg','gggggggggggggdgg','ggggggggfggggggg','gglgggggsggggggg',
+    'ggsdgggggggggggg','gggggggggggglggg','gggggdggggggsggg','gggggggggggggggg',
+    'gggggggggggggggg','gggdgggggggggggg','ggggggggggggpggg','gggggglgggggsggg',
+    'ggggggsdgggggggg','gdgggggggggggggg','ggggggggggdggggg','gggggggggggggggg'
+  ]},
+  'tile-water':{label:'川 (Water)',pal:{b:'#4693bc',m:'#5aa9cf',l:'#7cc4e2',w:'#d8f6ff',d:'#34789e'},rows:[
+    'ddbbbbbmmbbbbbdd','dbbmmmmmmmmmbbbd','bbmmlwllmmmmmbbb','bmmmmmmmmmmmmbbb',
+    'bmmmmmmmllwllmmb','bbmmmmmmmmmmmmbb','bbmmllmmmmmddmbb','bmmmwllmmmmmmmbb',
+    'bmmmmmmmmmmmmbbb','bbmmmmmmmmllmmbb','bbmmddmmmmwllmmb','bmmmmmmmmmmmmmbb',
+    'bmmllwlmmmmmmmbb','bbmmmmmmmmmmmmbd','dbbmmmmmmmmmbbbd','ddbbbbbbbbbbbbdd'
+  ]},
+  'tile-forest':{label:'森 (Forest)',pal:{g:'#6e944c',s:'#56783a',k:'#224227',m:'#356635',l:'#589143',h:'#7db357',t:'#6e4625',b:'#4a2d15'},rows:[
+    'ggggsggggggksggg','gggkggggggkmkggg','ggkmkggggkmlmkgg','gkmlmkggkmhlmmkg',
+    'kmhlmmkgkmlmmmkg','kmmlmmkkmhlmmmmk','kmhlmmkskmlmmmmk','kmmlmmmkkmhlmmmk',
+    'kmmmmmmkkmmmmmmk','skkkkkkkskkkkkks','gggtbggggggtbggg','gggtbggggggtbggg',
+    'ggsbbssssssbbsgg','ggggggggsggggggg','ggsgggggggggsggg','gggggggggggggggg'
+  ]},
+  'tile-mountain-iron':{label:'鉄の山',pal:{g:'#727b82',d:'#4c545c',k:'#2d343b',m:'#87929c',l:'#aeb8c2',w:'#dde5ec',o:'#667380'},rows:[
+    'gggggggkkggggggg','ggggggkwwkgggggg','gggggkwwlmkggggg','ggggkwllmmmkgggg',
+    'gggkwwlmmmdmkggg','ggkllmmmdmddmkgg','ggklmmkdmdddmkgk','gklmmmkdmmddmklk',
+    'gkmmmdkdmddmmmlk','klmmddkdmdddmmdk','kmmdddkdmmddmddk','kmddodkdmddooddk',
+    'kdddddkddddddddk','kkkkkkkkkkkkkkkk','ddddggggggggdddd','ggggggddddgggggg'
+  ]},
+  'tile-mountain-powder':{label:'火薬の山',pal:{g:'#694840',d:'#472d29',k:'#291715',m:'#7d4538',r:'#a65640',f:'#ff7b29',y:'#ffd859',w:'#fff6bd',s:'#8f8380'},rows:[
+    'ggggggsggggggggg','gggggggsgggggggg','gggggkffykgggggg','ggggkfywwfkggggg',
+    'gggkrmffymrkgggg','ggkrmmmfmmmmkggg','ggkrmmmfmmmmdkgg','gkrmmrmfmmmdmdkg',
+    'gkrmmmfymmmddmdk','krmmmmfmmmdmdddk','krmmdmfmddmddddk','kmmddmrmddddmddk',
+    'kddddddddddddddk','kkkkkkkkkkkkkkkk','ddddggggggggdddd','gggggddddddggggg'
+  ]},
+  'tile-mountain-crystal':{label:'水晶の山',pal:{g:'#3d7180',d:'#29515e',k:'#183640',c:'#4dc7dc',l:'#8ff2fc',w:'#ecffff',s:'#2f8fa3'},rows:[
+    'gggggggkkggggggg','ggggggkwwkgggggg','ggggggkwlkgggggg','ggkggkwllckggkgg',
+    'gkwkgkwllckgkwkg','gkwlkklccskkwlkg','gklckklccskklckg','kwlccklccskwlcck',
+    'klcccslccsklccsk','klccsslccsklcssk','kccssslccskccssk','kcssssscsscsscsk',
+    'kssssssssssssssk','kkkkkkkkkkkkkkkk','ddddggggggggdddd','ggggggddddgggggg'
+  ]},
+  'tile-village':{label:'村 (Village)',pal:{g:'#caa976',s:'#b5915d',k:'#382316',r:'#9c4d2c',h:'#c46b3f',d:'#6e321a',w:'#f5e7c9',e:'#decba5',y:'#ffdc66',o:'#ffaa33',b:'#6e4424',c:'#ebe8de'},rows:[
+    'ggggggggggccgggg','ggggggkkkkkggggg','gggggkhhhrrkgggg','ggggkhhrrrrrkggg',
+    'gggkhhrrrrrrdkgg','ggkhhrrrrrrrrdkg','gkkkkkkkkkkkkkkg','ggkwwwwwwwwwwkgg',
+    'ggkwkkwbbwkkwkgg','ggkwyowbbwoywkgg','ggkwkkwbbwkkwkgg','ggkweewbbweewkgg',
+    'ggkkkkkkkkkkkkgg','ggsggggssggggsgg','ggggggssssgggggg','gggggssssssggggg'
+  ]},
+  'tile-crown-empty':{label:'王冠の祠 (待機)',pal:{g:'#b3c47b',m:'#a2b56c',s:'#8f856d',d:'#6b6352',l:'#d9d0b8',w:'#ebe4cf',k:'#383126'},rows:[
+    'ggmggggggggggmgg','gggggggggggggggg','gggggllllllggggg','ggglwwwwwwwwlggg',
+    'gglwllllllllwlgg','gglwlsssssslwlgg','gglwlsddddslwlgg','gglwlssdssslwlgg',
+    'gglwlsddddslwlgg','gglwlsssssslwlgg','ggkllllllllllkgg','gklssssssssssklg',
+    'gksssssssssssskg','gkkkkkkkkkkkkkkg','ggmggddddddggmgg','gggggggggggggggg'
+  ]},
+  'tile-crown':{label:'王冠の祠 (発光)',pal:{g:'#b8ab8b',s:'#8f846b',l:'#dbd1b6',k:'#36200b',y:'#ffd95a',h:'#fff8c9',o:'#d48a1c',c:'#56e3eb',r:'#e64c4c',p:'#a36be8'},rows:[
+    'ghggggkhhkgggghg','gggggkyhhykggggg','gkkggkyhhykggkkg','gkyhggyyyygghykg',
+    'gkyyygyyyygyyykg','glkyyyyyyyyyyklg','hlkyryyccyypyklh','glkoyyyyyyyyoklg',
+    'ggkooooooooookgg','gglkkkkkkkkkklgg','ghlhhhhhhhhhhlhg','ggkllllllllllkgg',
+    'gklssssssssssklg','gksssssssssssskg','gkkkkkkkkkkkkkkg','gggggssssssggggg'
+  ]}
+};
+
+const SEASONAL_TILE_OVERRIDES={
+  '0':{
+    'tile-normal0':{pal:{g:'#b9db7e',d:'#a6ca6a',l:'#d2ed98',s:'#7fa84c',f:'#ff9ec0',p:'#ffe66d'}},
+    'tile-normal1':{pal:{g:'#b9db7e',d:'#a6ca6a',l:'#d2ed98',s:'#7fa84c',f:'#ff9ec0',p:'#ffe66d'}},
+    'tile-normal2':{pal:{g:'#b9db7e',d:'#a6ca6a',l:'#d2ed98',s:'#7fa84c',f:'#ff9ec0',p:'#ffe66d'}},
+    'tile-water':{pal:{b:'#4ea5d6',m:'#68bde8',l:'#94dbf7',w:'#e8fbff',d:'#3a86b3'}},
+    'tile-forest':{
+      pal:{g:'#95c462',s:'#76a646',k:'#59283b',m:'#e0729b',l:'#f79cbd',h:'#ffc4db',q:'#ffedf4',t:'#6e4230',b:'#47281c'},
+      rows:[
+        'gggggggggkkkkggg','ggkkkgggkhhhqkgg','gkhhqkggkhlhhqkg','khlhhqkkhllhhllk',
+        'kllhllkklhllllmk','kmllllkkmllhllmk','kmmllmmkmmlllmmk','gkmmmmkkmmmmmmkg',
+        'ggkkkkggkkkkkkgg','gggtbgggggtbtggg','gggtbgggggtbtggg','ggsbbsssssbbbssg',
+        'ggqggggqggggggqg','gggggggggglggggg','ggsgqgggggggsggg','gggggggggggggggg'
+      ]
+    },
+    'tile-village':{pal:{g:'#b8cf7a',s:'#9eb860',k:'#382316',r:'#ad5134',h:'#d6754f',d:'#75331d',w:'#fff5df',e:'#e3d3b0',y:'#ffe16b',o:'#ffaa33',b:'#6e4424',c:'#f0f4eb'}},
+    'tile-crown-empty':{pal:{g:'#b9db7e',m:'#a6ca6a',s:'#8f856d',d:'#6b6352',l:'#dfd6bf',w:'#f2ebd8',k:'#383126'}},
+    'tile-crown':{pal:{g:'#c2cf8a',s:'#8f846b',l:'#e3d9be',k:'#36200b',y:'#ffd95a',h:'#fff8c9',o:'#d48a1c',c:'#56e3eb',r:'#e64c4c',p:'#a36be8'}}
+  },
+  '1':{
+    'tile-normal0':{pal:{g:'#9ac45a',d:'#85b048',l:'#b8de74',s:'#658f33',f:'#ffd633',p:'#ff8c38'}},
+    'tile-normal1':{pal:{g:'#9ac45a',d:'#85b048',l:'#b8de74',s:'#658f33',f:'#ffd633',p:'#ff8c38'}},
+    'tile-normal2':{pal:{g:'#9ac45a',d:'#85b048',l:'#b8de74',s:'#658f33',f:'#ffd633',p:'#ff8c38'}},
+    'tile-water':{pal:{b:'#2685b8',m:'#38a1d4',l:'#6ad0f2',w:'#f0fcff',d:'#1a638f'}},
+    'tile-forest':{pal:{g:'#5a8c3c',s:'#426e28',k:'#17331c',m:'#265928',l:'#458235',h:'#6eb046',t:'#693f1d',b:'#45260e'}},
+    'tile-mountain-iron':{pal:{g:'#7d8187',d:'#555961',k:'#2d3138',m:'#939aa3',l:'#bec5cf',w:'#edf2f7',o:'#69707a'}},
+    'tile-mountain-powder':{pal:{g:'#6e4234',d:'#4a271f',k:'#29120e',m:'#8c3f2e',r:'#c95438',f:'#ff621a',y:'#ffe047',w:'#fffad1',s:'#a38b82'}},
+    'tile-mountain-crystal':{pal:{g:'#367580',d:'#22525c',k:'#14363d',c:'#3fd4d9',l:'#8efcf5',w:'#f2ffff',s:'#26949c'}},
+    'tile-village':{pal:{g:'#d6ad6b',s:'#bd904d',k:'#382012',r:'#b54422',h:'#de6b35',d:'#782812',w:'#fae9c8',e:'#e0c89b',y:'#ffe46b',o:'#ff9922',b:'#6e3f1d',c:'#ebe6da'}},
+    'tile-crown-empty':{pal:{g:'#9ac45a',m:'#85b048',s:'#918468',d:'#6b614b',l:'#dfd3b4',w:'#f2ead3',k:'#382f22'}},
+    'tile-crown':{pal:{g:'#b3b870',s:'#918468',l:'#e3d5b2',k:'#36200b',y:'#ffd95a',h:'#fff8c9',o:'#d48a1c',c:'#56e3eb',r:'#e64c4c',p:'#a36be8'}}
+  },
+  '2':{
+    'tile-normal0':{pal:{g:'#cfa85d',d:'#bd934b',l:'#e3c278',s:'#9c7335',f:'#d9462b',p:'#f28c28'}},
+    'tile-normal1':{pal:{g:'#cfa85d',d:'#bd934b',l:'#e3c278',s:'#9c7335',f:'#d9462b',p:'#f28c28'}},
+    'tile-normal2':{pal:{g:'#cfa85d',d:'#bd934b',l:'#e3c278',s:'#9c7335',f:'#d9462b',p:'#f28c28'}},
+    'tile-water':{pal:{b:'#36688f',m:'#497ea6',l:'#74a5c7',w:'#dce8f2',d:'#264c6b'}},
+    'tile-forest':{pal:{g:'#9c7338',s:'#7d5827',k:'#421a12',m:'#9e2c1f',l:'#d45324',h:'#f59c2f',t:'#5c351c',b:'#3b200f'}},
+    'tile-mountain-iron':{pal:{g:'#786a62',d:'#52453e',k:'#2e2420',m:'#8f827a',l:'#b8aca4',w:'#e6ded8',o:'#665a54'}},
+    'tile-mountain-powder':{pal:{g:'#5e3a32',d:'#3d221d',k:'#24110e',m:'#783c30',r:'#bd4d33',f:'#ff7324',y:'#ffd44d',w:'#fff2bd',s:'#8c7973'}},
+    'tile-mountain-crystal':{pal:{g:'#4a6473',d:'#324754',k:'#1c2d38',c:'#52b8d4',l:'#94e6f5',w:'#edfaff',s:'#34849c'}},
+    'tile-village':{pal:{g:'#bd8e55',s:'#a3753f',k:'#331d12',r:'#823320',h:'#ab4a2e',d:'#572013',w:'#f0dec0',e:'#d6be96',y:'#ffd24c',o:'#ff9324',b:'#5e371b',c:'#e3dbd0'}},
+    'tile-crown-empty':{pal:{g:'#cfa85d',m:'#bd934b',s:'#8f7f63',d:'#6b5e47',l:'#dbcbb0',w:'#ede1cb',k:'#362b1f'}},
+    'tile-crown':{pal:{g:'#c9a259',s:'#8f7f63',l:'#e0cfa9',k:'#36200b',y:'#ffd95a',h:'#fff8c9',o:'#d48a1c',c:'#56e3eb',r:'#e64c4c',p:'#a36be8'}}
+  },
+  '3':{
+    'tile-normal0':{pal:{g:'#c6dce8',d:'#b1ccdc',l:'#e2f0f8',s:'#8eaec2',f:'#ffffff',p:'#9be2f5'}},
+    'tile-normal1':{pal:{g:'#c6dce8',d:'#b1ccdc',l:'#e2f0f8',s:'#8eaec2',f:'#ffffff',p:'#9be2f5'}},
+    'tile-normal2':{pal:{g:'#c6dce8',d:'#b1ccdc',l:'#e2f0f8',s:'#8eaec2',f:'#ffffff',p:'#9be2f5'}},
+    'tile-water':{pal:{b:'#2c5d82',m:'#3b749c',l:'#7bb5d6',w:'#edfaff',d:'#1d415e'}},
+    'tile-forest':{
+      pal:{g:'#b8d2e0',s:'#97b6c7',k:'#18332d',m:'#244d40',l:'#366b59',h:'#528a74',n:'#eef8ff',q:'#c5e3f2',t:'#593b25',b:'#3b2515'},
+      rows:[
+        'ggggsggggggksggg','gggkggggggknkggg','ggknkggggknqnkgg','gknqnkggknnhlmkg',
+        'knnhlmkgkqmlllkg','kmmlmmkknnqlmmmk','knqlmmkskmmlmmmk','kmmlmmmkkmhlmmmk',
+        'kmmmmmmkkmmmmmmk','skkkkkkkskkkkkks','gggtbggggggtbggg','gggtbggggggtbggg',
+        'ggsbbssssssbbsgg','ggggggggsggggggg','ggsgggggggggsggg','gggggggggggggggg'
+      ]
+    },
+    'tile-mountain-iron':{pal:{g:'#7a8f9e',d:'#546878',k:'#283742',m:'#9bb0bf',l:'#d4e5f0',w:'#f5fbff',o:'#6b8191'}},
+    'tile-mountain-powder':{pal:{g:'#5c5861',d:'#3e3b45',k:'#221d24',m:'#6e4947',r:'#9c4d42',f:'#ff6a26',y:'#ffd859',w:'#fff6bd',s:'#cde4f2'}},
+    'tile-mountain-crystal':{pal:{g:'#386e8a',d:'#234c66',k:'#143145',c:'#5ce6ff',l:'#b0faff',w:'#ffffff',s:'#2e96ba'}},
+    'tile-village':{
+      pal:{g:'#bfd6e3',s:'#9eb8c7',k:'#292226',r:'#6e7e8c',h:'#a8bcc9',d:'#4d5c69',n:'#f0f9ff',q:'#c9e2f0',w:'#e8edf2',e:'#cad5de',y:'#ffe066',o:'#ff9824',b:'#5e3a20',c:'#ffffff'},
+      rows:[
+        'ggggggggggccgggg','ggggggkkkkkggggg','gggggknnnnqkgggg','ggggknnnnnqqkggg',
+        'gggknnnqnnqrrkgg','ggkqqqrrrrrrdkgg','gkkkkkkkkkkkkkkg','ggkwwwwwwwwwwkgg',
+        'ggkwkkwbbwkkwkgg','ggkwyowbbwoywkgg','ggkwkkwbbwkkwkgg','ggkweewbbweewkgg',
+        'ggkkkkkkkkkkkkgg','ggsggggssggggsgg','ggggggssssgggggg','gggggssssssggggg'
+      ]
+    },
+    'tile-crown-empty':{pal:{g:'#c4dae6',m:'#aec8d9',s:'#87a1b3',d:'#5e788a',l:'#e6f2fa',w:'#ffffff',k:'#2b3842'}},
+    'tile-crown':{pal:{g:'#bdd6e6',s:'#87a1b3',l:'#e6f2fa',k:'#2b2218',y:'#ffd95a',h:'#fff8c9',o:'#d48a1c',c:'#5ce6ff',r:'#e64c4c',p:'#a36be8'}}
+  },
+  '4':{
+    'tile-normal0':{pal:{g:'#d6be72',d:'#c2a75b',l:'#ebd892',s:'#9c813c',f:'#fff8c4',p:'#ffd447'}},
+    'tile-normal1':{pal:{g:'#d6be72',d:'#c2a75b',l:'#ebd892',s:'#9c813c',f:'#fff8c4',p:'#ffd447'}},
+    'tile-normal2':{pal:{g:'#d6be72',d:'#c2a75b',l:'#ebd892',s:'#9c813c',f:'#fff8c4',p:'#ffd447'}},
+    'tile-water':{pal:{b:'#3b7ca8',m:'#4d94bd',l:'#e8d27d',w:'#fff8cf',d:'#28597d'}},
+    'tile-forest':{pal:{g:'#998c44',s:'#7a6e30',k:'#2b2914',m:'#3d5c2b',l:'#6a8c38',h:'#e0bd4a',t:'#734a20',b:'#4a2c10'}},
+    'tile-mountain-iron':{pal:{g:'#8a8474',d:'#5e594d',k:'#332d22',m:'#a39e90',l:'#d6cfa8',w:'#fff6cc',o:'#736d5e'}},
+    'tile-mountain-powder':{pal:{g:'#754b32',d:'#4d2e1d',k:'#2b160d',m:'#94472c',r:'#c96132',f:'#ff8826',y:'#ffe45e',w:'#fffbd1',s:'#c9b497'}},
+    'tile-mountain-crystal':{pal:{g:'#4c7a82',d:'#325961',k:'#1c3b42',c:'#63dce8',l:'#b5fbff',w:'#fffbe0',s:'#3a9eb0'}},
+    'tile-village':{pal:{g:'#d9bc73',s:'#bd9e53',k:'#382312',r:'#b34729',h:'#e07234',d:'#752a16',w:'#fff5db',e:'#e8d6ad',y:'#fff082',o:'#ffbe2e',b:'#73451d',c:'#fff9e6'}},
+    'tile-crown-empty':{pal:{g:'#d6be72',m:'#c2a75b',s:'#b89848',d:'#856928',l:'#f7e49e',w:'#fff8d6',k:'#3d2a0d'}},
+    'tile-crown':{pal:{g:'#e0c46c',s:'#b89848',l:'#fae7a5',k:'#36200b',y:'#ffe05c',h:'#ffffff',o:'#d98b14',c:'#5ce6ff',r:'#ff5959',p:'#b57aff'}}
+  }
+};
+
+const THEMES=[
+  {key:'default',label:'通常',sub:'フリー対戦 / デフォルト',envIdx:-1},
+  {key:'0',label:'🌸 春 (第1章)',sub:'新緑の春・桜の森',envIdx:0},
+  {key:'1',label:'🔥 夏 (第2章)',sub:'陽炎の夏・赤熱火薬山',envIdx:1},
+  {key:'2',label:'🍁 秋 (第3章)',sub:'紅葉の秋・黄金草原',envIdx:2},
+  {key:'3',label:'❄ 冬 (第4章)',sub:'白銀の冬・雪化粧の村',envIdx:3},
+  {key:'4',label:'✨ 黄金 (最終章)',sub:'黄金の刻・聖樹と聖壇',envIdx:4}
+];
+
+const skin='#f7cba4',shade='#d9a077',ink='#171210',wht='#ffffff';
+const CHARACTERS=[
+  {
+    id:'hero-0',name:'P1 冒険者（赤）',role:'主人公 / 通常P1',group:'通常プレイヤー',badge:'1',accent:'#d53b3b',
+    line:'ストーリーモード主人公（デフォルト名：アレン）およびP1のスプライト。',
+    pal:{k:ink,s:skin,d:shade,h:'#5c3018',c:'#d93b3b',l:'#ff6b5e',m:'#8f1f1f',w:'#a66c36',t:wht},
+    rows:['....kkkkkk....','...khhhhhhk...','..khhsssshhk..','..khskssksdk..','..kssssssssk..','...kcccccck...','..kclccccclk..','.kwkcccccckmk.','.kwkccmmcckmk.','.kwkcccccckmk.','..kkcmkkcmkk..','...kmmkkmmk...','...khhkkhhk...','...kkk..kkk...']
+  },
+  {
+    id:'hero-1',name:'P2 魔導師（青）',role:'通常P2 / 第1〜3章ライバル枠',group:'通常プレイヤー',badge:'2',accent:'#3574d4',
+    line:'青いローブと光る杖を持つP2スプライト（レオン・サラ・クロウでも使用）。',
+    pal:{k:ink,s:skin,d:shade,h:'#4a3222',c:'#3574d4',l:'#66a3ff',m:'#1f4a91',w:'#7a502c',g:'#66f2ff',t:wht},
+    rows:['....kkkkkk..gk','...khhhhhhkgtg','..khhsssshhkgk','..khskssksdkwk','..ksssssssskwk','...kcccccck.wk','..kclccccclkwk','..kcccccccckwk','..kccmmmmcckwk','..kcccccccckwk','..kcccllccc.wk','...kmmkkmmk.kk','...khhkkhhk...','...kkk..kkk...']
+  },
+  {
+    id:'hero-2',name:'P3 戦士（黄）',role:'通常P3 / 第1〜3章ライバル枠',group:'通常プレイヤー',badge:'3',accent:'#e4a52b',
+    line:'肩当てと金髪が特徴のP3スプライト（ミナ・バルド・ガイウスでも使用）。',
+    pal:{k:ink,s:skin,d:shade,h:'#f2c94c',c:'#e4a52b',l:'#ffe074',m:'#9e6312',a:'#cfd8df',b:'#8a959e',w:'#7a4b25'},
+    rows:['....kkkkkk....','...khhhhhhk...','..khhsssshhk..','..khskssksdk..','..kssssssssk..','..kkcccccckk..','.kaalcccclaak.','.kabkcccckbak.','..kkkccmmkkwk.','...kcccccckwk.','...kcmkkcmkwk.','...kmmkkmmk.k.','...khhkkhhk...','...kkk..kkk...']
+  },
+  {
+    id:'hero-3',name:'P4 探索者（紫）',role:'通常P4 / 第1〜3章ライバル枠',group:'通常プレイヤー',badge:'4',accent:'#755bd2',
+    line:'紫マントと緑飾りのP4スプライト（ゴロウ・トビ・ユナでも使用）。',
+    pal:{k:ink,s:skin,d:shade,h:'#9d5be0',c:'#755bd2',l:'#a68cff',m:'#4a3394',p:'#8c5832',g:'#5aa656'},
+    rows:['....kkkkkk....','...khhhhhhk...','..khhsssshhk..','..khskssksdk..','..kssssssssk..','..kggccccggk..','..kppclccppk..','..kppccccppk..','..kppcmccppk..','...kcccccck...','...kcmkkcmk...','...kmmkkmmk...','...khhkkhhk...','...kkk..kkk...']
+  },
+  {
+    id:'hero-serena',name:'水晶の賢者 セレナ',role:'第4章 守護者・賢者',group:'第4章：白銀の冬',badge:'2',accent:'#2ea8cc',
+    line:'「水晶の導きはすべてを見通します。あなたの次の一手、見せてごらんなさい」',
+    pal:{k:ink,s:skin,d:shade,h:'#d8ebf5',e:'#94b8cc',g:'#6ef7ff',t:wht,w:'#eef8ff',c:'#26658c',l:'#5eb8d9',m:'#183d59'},
+    rows:['....kkkkkk..gk','...khhgghhkgtg','..khhsssshhkgk','..khskssksdkwk','..kessssssekwk','..kewccccwekwk','.kwwclgglcwkwk','.kwkccccccwkwk','.kwkccmmccwkwk','..kkcccccckkwk','..kcccllccc.wk','..kmmwccwmm.kk','...kmmkkmmk...','...kkk..kkk...']
+  },
+  {
+    id:'hero-weiss',name:'紅蓮の砲手 ヴァイス',role:'第4章 守護者・砲手',group:'第4章：白銀の冬',badge:'3',accent:'#d97724',
+    line:'「甘い布陣は一撃で砕く。王冠を戴く資格があるなら、この砲火を越えてみせろ！」',
+    pal:{k:ink,s:skin,d:shade,h:'#362420',r:'#b82929',g:'#f5c842',c:'#7d1e24',l:'#c94238',m:'#471216',i:'#5b6670',b:'#a6b5c2',f:'#ff9438'},
+    rows:['...kkkkkkkk...','..krrggrrrrk..','.krrrrrrrrrrk.','..khkkssksdk..','..kssssssssk..','.kkcggccggckk.','fkbbiccccclck.','kbbikccmccclk.','..kkkcccccckk.','...kccggcck...','..kccmkkmcck..','..kmmk..kmmk..','..khhk..khhk..','..kkk....kkk..']
+  },
+  {
+    id:'hero-abel',name:'蒼穹の騎士 アベル',role:'第4章 守護者・騎士',group:'第4章：白銀の冬',badge:'4',accent:'#4c6fe0',
+    line:'「誇りを懸けて相手をしよう。一分の隙もなき剣戟で、お前の器を量る！」',
+    pal:{k:ink,a:'#e3edf5',b:'#9cb0c2',c:'#2d72d9',l:'#75c4ff',m:'#1a4280',w:wht,g:'#f2c94c'},
+    rows:['....kkllkk..k.','...kllbbllkwk.','..kbaaaaaabkwk','..kabkllkbakwk','...kaaaaaakkwk','.kccbaaaabccwk','.kclkaabaklgwk','.kcckacccakgkk','.kcckabbbakck.','..kckcmmcckck.','..kkkabkbakk..','...kbbkkbbk...','...kmmkkmmk...','...kkk..kkk...']
+  },
+  {
+    id:'hero-alfred',name:'知略の賢王 アルフレッド',role:'最終章 三英傑・賢王',group:'最終章：黄金の刻',badge:'2',accent:'#3a7bd5',
+    line:'「数手先、いや十手先の終局まで見えている。その一手で、我らの理を覆してみせよ」',
+    pal:{k:ink,s:skin,d:shade,h:'#d9e3eb',g:'#ffd859',t:'#fff7c2',q:'#5ce1e6',w:'#f7f4e8',c:'#2e418a',m:'#1b2657'},
+    rows:['...kgkggkgk.gk','...kggqgggkgtg','..khhsssshhkgk','..khskssksdkgk','..khhshhhshkgk','.kkwwhhhhwwkgk','.kwwcggggcwkgk','.kwwccccccwkgk','.kwkccmmccwkgk','..kkcccccckkgk','..kccgwwgcc.gk','..kmmwccwmm.kk','...kmmkkmmk...','...kkk..kkk...']
+  },
+  {
+    id:'hero-elena',name:'閃光の戦姫 エレナ',role:'最終章 三英傑・戦姫',group:'最終章：黄金の刻',badge:'4',accent:'#9b59d0',
+    line:'「迷いは即ち敗北よ。最速、最短、最善――すべてを出し切って、私を超えてごらんなさい！」',
+    pal:{k:ink,s:skin,d:shade,h:'#f5d76e',g:'#ffe066',w:wht,t:'#fffbd6',a:'#f2effa',c:'#7c4dcc',l:'#b68cff',m:'#4d2b8a'},
+    rows:['..kwkkggkkwk.t','.kwwkhhhhkwwkt','..kkhsssshhkwt','..khskssksdkwt','..khsssssskkwt','..khhgwwghkgwt','.kllaaccallggk','.klkacggcalkgk','..kkacccca.kkk','..kllccccallk.','..kccgwwgcck..','...kmmkkmmk...','...kggkkggk...','...kkk..kkk...']
+  },
+  {
+    id:'hero-zenon',name:'不敗の覇王 ゼノン',role:'最終章 三英傑・覇王',group:'最終章：黄金の刻',badge:'3',accent:'#d99a1e',
+    line:'「ほう……四季を越えてここまで登り詰めたか。よかろう、我ら三英傑のすべてを以て、お前を新たな王として試してやろう！」',
+    pal:{k:ink,g:'#ffd24c',o:'#b37412',y:'#ffdf5c',m:'#261c24',c:'#8f2424',l:'#d9483b'},
+    rows:['k.kgk.kk.kgk..','kgkggkggkggk..','kgkmmggggmmk..','kgkmymmmmymk..','kgkmmmmmmmmk..','kggkooggookgk.','kgkggcggcgggk.','kkkgkcccckggk.','..kmmcllcmmmk.','..kmmggggmmmk.','..kcckmmkcck..','..kmmk..kmmk..','..kggk..kggk..','..kkk....kkk..']
+  }
+];
+
+const WEAPONS=[
+  {
+    name:'棍棒',id:'weapon-club',sfx:'atk_club',dmg:1,range:'line1',rangeLabel:'同マス・直線1',cost:{wood:1},
+    desc:'同じマス＋上下左右1マスの敵に攻撃。低コストで作製可能。',
+    pal:{k:'#1b140d',d:'#5e3718',m:'#8f592b',l:'#bd8045',h:'#e3b278',s:'#cfd8df',w:'#ffffff'},
+    rows:['................','.........kkkk...','........klhhdk..','.......kllhsldk.','......klmlmmddk.','.....kslmmmdsk..','.....klmmmdmdk..','....klmmmdddk...','....klmmddkk....','...klmddkk......','..klmdkk........','..kmdk..........','.kmdk...........','.kdk............','..k.............','................']
+  },
+  {
+    name:'弓矢',id:'weapon-bow',sfx:'atk_bow',dmg:1,range:'line3',rangeLabel:'同マス・直線3',cost:{wood:1,squirrel:1},
+    desc:'同じマス＋上下左右1〜3マスの直線上にいる敵に攻撃。',
+    pal:{k:'#1b140d',d:'#6b3f1d',m:'#9c6131',l:'#c98b4c',s:'#e8e0cc',a:'#d6e2ec',w:'#ffffff',r:'#d94336',f:'#ff7b6b'},
+    rows:['................','........kkk..kk.','.......klmk.kawk','......klmskkaak.','.....klms.kaak..','....klms.kaak...','....kms.kaak....','....kmskaak.....','....kmsaak......','....kmaak.......','....kaakms......','...krfk.kms.....','..krfk...klmkk..','..kfk.....klmk..','...........kk...','................']
+  },
+  {
+    name:'ハンマー',id:'weapon-hammer',sfx:'atk_hammer',dmg:1,range:'line1',rangeLabel:'同マス・直線1＋吹飛',cost:{iron:2},
+    desc:'同じマス＋上下左右1マスの敵に攻撃し、壁または川の手前まで吹き飛ばす。',
+    pal:{k:'#1b140d',i:'#687580',m:'#9aa8b5',l:'#cfdbe6',w:'#ffffff',d:'#5e3718',b:'#8f592b',h:'#bf8349'},
+    rows:['................','.....kkkkkkkk...','....kwwllllmik..','....kwllllmmik..','....kllllmmmik..','....klllmmmmik..','....kmmmmiiiik..','.....kkkbbkkk...','.......kbbk.....','.......khbk.....','.......khdk.....','.......khdk.....','.......khdk.....','.......kbdk.....','.......kddk.....','........kk......']
+  },
+  {
+    name:'剣',id:'weapon-sword',sfx:'atk_sword',dmg:2,range:'same',rangeLabel:'同マス限定',cost:{iron:1,wood:1,squirrel:1},
+    desc:'同じマスの敵のみに攻撃。威力2の近接武器。',
+    pal:{k:'#1b140d',w:'#ffffff',l:'#dce8f2',m:'#9db2c4',s:'#627585',g:'#f2c144',o:'#b57a1c',b:'#2e5ca8',r:'#e04343'},
+    rows:['................','............kkk.','...........kwwk.','..........kwwlk.','.........kwwlmk.','........kwwlmk..','.......kwwlmk...','......kwwlmk....','...kk.kwlmk.....','...kgkkwmk......','....kgggk.......','....kogggk......','...kbbkkgk......','..krbk..kk......','..krk...........','................']
+  },
+  {
+    name:'爆弾',id:'weapon-bomb',sfx:'atk_bomb',dmg:1,range:'bomb',rangeLabel:'直線3マス先・十字5マス',cost:{powder:2,wood:1},
+    desc:'上下左右いずれか3マス先へ投擲し、着弾点と隣接4マスの十字5マスにいる敵全員に攻撃。',
+    pal:{k:'#1b140d',d:'#292a30',m:'#434650',l:'#6b707e',w:'#e6eef5',c:'#c99c57',y:'#fff078',o:'#ff8524',r:'#e63c24'},
+    rows:['................','...........y.o..','..........oyr...','.........kcr.y..','........kck.....','......kkckk.....','.....kmmmmmk....','....kmmwlmmmk...','...kmmwllmmmmk..','...kmmllmmmmmk..','...kmmmmmmmmdk..','...kmmmmmmmddk..','....kmmmmmddk...','.....kmmdddk....','......kkkkk.....','................']
+  },
+  {
+    name:'魔法の杖',id:'weapon-magic',sfx:'atk_magic',dmg:2,range:'line4',rangeLabel:'同マス・直線4',cost:{crystal:2,iron:1},
+    desc:'同じマス＋上下左右1〜4マスの直線上にいる敵に威力2で攻撃。',
+    pal:{k:'#1b140d',w:'#ffffff',c:'#7cf5ff',b:'#2cb6d4',d:'#1a6d8a',g:'#f2c144',o:'#b3771b',m:'#7d4c24',l:'#ab6f3a'},
+    rows:['................','...........w....','........kk.ck...','.......kcwcck...','......kcwwcbk.w.','......kccbbdk...','.......kbbdk....','......kgkdk.....','.....kgogk......','.....kkmlk......','......kmlk......','.....kmlk.......','....kmlk........','...kmlk.........','..kmmk..........','..kkk...........']
+  },
+  {
+    name:'銃砲',id:'weapon-gun',sfx:'atk_gun',dmg:2,range:'diag',rangeLabel:'同マス・斜め無制限',cost:{crystal:1,powder:1,iron:1},
+    desc:'同じマス＋斜め4方向の直線上にいる敵に距離無制限で威力2の攻撃。',
+    pal:{k:'#1b140d',d:'#39424a',m:'#677480',l:'#a4b3bf',w:'#e8f2fa',g:'#e6b33c',b:'#7a4822',h:'#ad6e3b',y:'#fff082',o:'#ff7b29'},
+    rows:['................','................','............y...','...........oyy..','....kkkkkkkk.o..','...kwwllllmgk...','..kwllllmmmgk...','..kmmmmmmmmgk...','..kdddddddddk...','..khhbkkkkkk....','.khhbdk..kgk....','.khbdk...kk.....','.kbdk...........','.kdk............','..k.............','................']
+  }
+];
+
+const UI_SVG_ICONS=[
+  {name:'王冠エンブレム',where:'タイトル・勝利モーダル',viewBox:'0 0 16 11',svg:`<svg viewBox="0 0 16 11" shape-rendering="crispEdges"><rect x="1" y="9" width="14" height="2" fill="#3a1e0c"/><rect x="2" y="8" width="12" height="2" fill="#b86b14"/><rect x="1" y="3" width="2" height="6" fill="#ffd95a"/><rect x="7" y="1" width="2" height="8" fill="#ffe98a"/><rect x="13" y="3" width="2" height="6" fill="#ffd95a"/><rect x="3" y="5" width="4" height="4" fill="#f3b229"/><rect x="9" y="5" width="4" height="4" fill="#f3b229"/><rect x="2" y="7" width="12" height="2" fill="#ffd95a"/><rect x="7" y="4" width="2" height="2" fill="#5ce1e6"/><rect x="3" y="6" width="2" height="1" fill="#e84a4a"/><rect x="11" y="6" width="2" height="1" fill="#a86ef2"/><rect x="1" y="2" width="2" height="1" fill="#fff7c2"/><rect x="7" y="0" width="2" height="1" fill="#fff7c2"/><rect x="13" y="2" width="2" height="1" fill="#fff7c2"/></svg>`},
+  {name:'ストーリー王冠',where:'タイトルメニュー',viewBox:'0 0 12 12',svg:`<svg viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="1" y="9" width="10" height="2" fill="#3a1e0c"/><rect x="1" y="4" width="2" height="5" fill="#ffd95a"/><rect x="5" y="2" width="2" height="7" fill="#ffe98a"/><rect x="9" y="4" width="2" height="5" fill="#ffd95a"/><rect x="3" y="6" width="2" height="3" fill="#f3b229"/><rect x="7" y="6" width="2" height="3" fill="#f3b229"/><rect x="2" y="8" width="8" height="1" fill="#ffd95a"/><rect x="5" y="5" width="2" height="2" fill="#5ce1e6"/></svg>`},
+  {name:'フリー対戦の剣',where:'タイトルメニュー',viewBox:'0 0 12 12',svg:`<svg viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="9" y="1" width="2" height="2" fill="#fff7c2"/><rect x="7" y="3" width="2" height="2" fill="#e6eef5"/><rect x="5" y="5" width="2" height="2" fill="#c7d6e3"/><rect x="3" y="7" width="2" height="2" fill="#ffd15c"/><rect x="2" y="6" width="1" height="2" fill="#c47e23"/><rect x="4" y="8" width="2" height="1" fill="#c47e23"/><rect x="1" y="9" width="2" height="2" fill="#6b3e1b"/></svg>`},
+  {name:'つづきから巻物',where:'タイトルメニュー',viewBox:'0 0 12 12',svg:`<svg viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="2" y="1" width="8" height="10" fill="#f2dfb0"/><rect x="3" y="3" width="6" height="1" fill="#5d4628"/><rect x="3" y="5" width="6" height="1" fill="#5d4628"/><rect x="3" y="7" width="4" height="1" fill="#5d4628"/><rect x="1" y="2" width="1" height="8" fill="#8f6632"/><rect x="10" y="2" width="1" height="8" fill="#8f6632"/></svg>`},
+  {name:'CPU観戦の瞳',where:'タイトルメニュー',viewBox:'0 0 12 12',svg:`<svg viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="3" y="3" width="6" height="6" fill="#d9ebff"/><rect x="1" y="5" width="2" height="2" fill="#d9ebff"/><rect x="9" y="5" width="2" height="2" fill="#d9ebff"/><rect x="4" y="4" width="4" height="4" fill="#3a7de0"/><rect x="5" y="5" width="2" height="2" fill="#101c33"/><rect x="5" y="4" width="1" height="1" fill="#ffffff"/></svg>`},
+  {name:'あそびかたの本',where:'タイトルメニュー',viewBox:'0 0 12 12',svg:`<svg viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="2" y="1" width="8" height="10" fill="#b96d3b"/><rect x="3" y="2" width="6" height="8" fill="#f7ebd0"/><rect x="4" y="4" width="4" height="1" fill="#4f3723"/><rect x="4" y="6" width="4" height="1" fill="#4f3723"/><rect x="1" y="2" width="1" height="8" fill="#6b3a1b"/></svg>`}
+];
+
+const SFX_DEFS=[
+  {key:'ui_click',     label:'UIクリック',       cat:'ui',     src:'assets/sfx/ui_click.ogg',      vol:0.42, pool:3, desc:'メニュー選択・ボタン操作・音量調整'},
+  {key:'game_start',   label:'ゲーム開始',       cat:'ui',     src:'assets/sfx/game_start.ogg',    vol:0.65, pool:2, desc:'フリー対戦・ストーリーバトル開始時'},
+  {key:'turn_start',   label:'ターン開始',       cat:'ui',     src:'assets/sfx/turn_start.ogg',    vol:0.35, pool:2, desc:'ターンカットイン表示時'},
+  {key:'roulette_tick',label:'ルーレット回転音', cat:'ui',     src:'assets/sfx/roulette_tick.ogg', vol:0.30, pool:4, desc:'スロットルーレット回転中のティック音'},
+  {key:'roulette_land',label:'ルーレット決定音', cat:'ui',     src:'assets/sfx/roulette_land.ogg', vol:0.30, pool:2, desc:'スロットルーレット停止・出目確定時'},
+  {key:'step',         label:'歩行（平地）',     cat:'move',   src:'assets/sfx/step.ogg',          vol:0.48, pool:4, desc:'草原・森・村・祠への通常移動'},
+  {key:'step_mountain',label:'歩行（山岳）',     cat:'move',   src:'assets/sfx/step_mountain.ogg', vol:0.55, pool:3, desc:'鉄・火薬・水晶の山マスへの移動'},
+  {key:'tool_shoe',    label:'道具：靴',         cat:'move',   src:'assets/sfx/tool_shoe.ogg',     vol:0.60, pool:2, desc:'靴を使用して移動力+3'},
+  {key:'tool_rope',    label:'道具：ロープ',     cat:'move',   src:'assets/sfx/tool_rope.ogg',     vol:0.62, pool:2, desc:'ロープで川越え / 爆弾投擲時の風切り音'},
+  {key:'gather',       label:'素材採取（成功）', cat:'gather', src:'assets/sfx/gather.ogg',        vol:0.62, pool:3, desc:'森・山・救済マスで素材を獲得'},
+  {key:'gather_miss',  label:'素材採取（外れ）', cat:'gather', src:'assets/sfx/gather_miss.ogg',   vol:0.48, pool:2, desc:'採取ルーレット外れ'},
+  {key:'craft',        label:'クラフト作成',     cat:'gather', src:'assets/sfx/craft.ogg',         vol:0.68, pool:3, desc:'村で武器・道具を作成'},
+  {key:'discard',      label:'アイテム破棄',     cat:'gather', src:'assets/sfx/discard.ogg',       vol:0.52, pool:2, desc:'装備上限超過時の破棄'},
+  {key:'atk_club',     label:'攻撃：棍棒',       cat:'attack', src:'assets/sfx/atk_club.ogg',      vol:0.74, pool:2, desc:'棍棒の振り下ろし打撃'},
+  {key:'atk_hammer',   label:'攻撃：ハンマー',   cat:'attack', src:'assets/sfx/atk_hammer.ogg',    vol:0.80, pool:2, desc:'ハンマー強打＋吹き飛ばし'},
+  {key:'atk_sword',    label:'攻撃：剣',         cat:'attack', src:'assets/sfx/atk_sword.ogg',     vol:0.72, pool:2, desc:'剣の交差斬撃'},
+  {key:'atk_bow',      label:'攻撃：弓矢',       cat:'attack', src:'assets/sfx/atk_bow.ogg',       vol:0.68, pool:2, desc:'弓矢の発射音'},
+  {key:'atk_magic',    label:'攻撃：魔法の杖',   cat:'attack', src:'assets/sfx/atk_magic.ogg',     vol:0.68, pool:2, desc:'魔法弾の詠唱・発射'},
+  {key:'atk_gun',      label:'攻撃：銃砲',       cat:'attack', src:'assets/sfx/atk_gun.ogg',       vol:0.80, pool:2, desc:'銃砲の砲撃音'},
+  {key:'atk_bomb',     label:'攻撃：爆弾（爆発）',cat:'attack',src:'assets/sfx/atk_bomb.ogg',      vol:0.85, pool:2, desc:'爆弾着弾時の十字爆発'},
+  {key:'hit',          label:'遠距離ヒット',     cat:'event',  src:'assets/sfx/hit.ogg',           vol:0.70, pool:3, desc:'弓矢・魔法・銃砲の着弾ヒット'},
+  {key:'ko',           label:'KO撃破',           cat:'event',  src:'assets/sfx/ko.ogg',            vol:0.75, pool:2, desc:'プレイヤーHP0・撃破時'},
+  {key:'crown',        label:'王冠イベント',     cat:'event',  src:'assets/sfx/crown.ogg',         vol:0.72, pool:2, desc:'5ラウンド毎の王冠の恵み発動'},
+  {key:'victory',      label:'勝利ファンファーレ',cat:'event', src:'assets/sfx/victory.ogg',       vol:0.78, pool:2, desc:'勝者決定・勝利モーダル表示'}
+];
+const SFX_MAP=Object.fromEntries(SFX_DEFS.map(d=>[d.key,d]));
+
+/* =========================================================================
+   2. PIXEL ART RENDERING HELPERS
+   ========================================================================= */
+function drawPixelArtToCanvas(canvas,rows,palette,scale=1,showGrid=false){
+  const h=rows.length,w=rows[0].length;
+  canvas.width=w*scale;
+  canvas.height=h*scale;
+  const ctx=canvas.getContext('2d');
+  ctx.imageSmoothingEnabled=false;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for(let y=0;y<h;y++){
+    const row=rows[y];
+    for(let x=0;x<w;x++){
+      const col=palette[row[x]];
+      if(col){
+        ctx.fillStyle=col;
+        ctx.fillRect(x*scale,y*scale,scale,scale);
+      }
+    }
+  }
+  if(showGrid&&scale>=6){
+    ctx.strokeStyle='rgba(255,255,255,0.14)';
+    ctx.lineWidth=1;
+    for(let x=1;x<w;x++){
+      ctx.beginPath();ctx.moveTo(x*scale+.5,0);ctx.lineTo(x*scale+.5,h*scale);ctx.stroke();
+    }
+    for(let y=1;y<h;y++){
+      ctx.beginPath();ctx.moveTo(0,y*scale+.5);ctx.lineTo(w*scale,y*scale+.5);ctx.stroke();
+    }
+  }
+}
+
+function makePixelDataUrl(rows,palette,scale=1){
+  const c=document.createElement('canvas');
+  drawPixelArtToCanvas(c,rows,palette,scale,false);
+  return c.toDataURL('image/png');
+}
+
+function getEffectiveTileDef(tileKey,themeKey){
+  const base=BASE_TILE_DEFS[tileKey];
+  const ov=(SEASONAL_TILE_OVERRIDES[themeKey]||{})[tileKey];
+  return {
+    key:tileKey,
+    label:base.label,
+    rows:(ov&&ov.rows)||base.rows,
+    pal:(ov&&ov.pal)||base.pal,
+    isOverridden:!!ov,
+    hasCustomShape:!!(ov&&ov.rows)
+  };
+}
+
+function extractUsedPalette(rows,palette){
+  const counts={};
+  for(const r of rows){
+    for(const ch of r){
+      const col=palette[ch];
+      if(col){counts[ch]=(counts[ch]||0)+1;}
+    }
+  }
+  return Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([ch,cnt])=>({ch,col:palette[ch],cnt}));
+}
+
+function triggerDownload(dataUrl,filename){
+  const a=document.createElement('a');
+  a.href=dataUrl;
+  a.download=filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  showToast(`PNGを保存しました: ${filename}`);
+}
+
+let toastTimer=null;
+function showToast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove('show'),2200);
+}
+
+function copyColor(hex){
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(hex).then(()=>showToast(`カラーコードをコピーしました: ${hex}`)).catch(()=>showToast(hex));
+  }else{
+    showToast(hex);
+  }
+}
+
+/* =========================================================================
+   3. TAB NAVIGATION & GLOBAL STATE
+   ========================================================================= */
+let currentTab='tiles';
+let currentTheme='default';
+let selectedTileKey='tile-forest';
+let stageBgMode='checker';
+let cellTestState='current';
+let selectedCharId='hero-0';
+
+function switchTab(tabId){
+  currentTab=tabId;
+  document.querySelectorAll('#mainTabs .tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tabId));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+tabId));
+  if(tabId==='tiles')syncBoardPreviewEnv();
+  if(tabId==='weapons')syncTitlePreview();
+  if(tabId==='fx'){renderFxBoard();startParticlePreview();}
+  if(tabId==='sound')startVizLoop();
+}
+
+function setStageBg(mode,btn){
+  stageBgMode=mode;
+  document.querySelectorAll('#tileBgBar .pill-btn').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  renderTileGrid();
+  renderTileInspector();
+}
+
+function bgClass(){
+  return stageBgMode==='checker'?'bg-checker':(stageBgMode==='light'?'bg-light':'bg-dark');
+}
+
+/* =========================================================================
+   4. TAB 1: TILES & 13x13 SEASONAL BOARD
+   ========================================================================= */
+function initTileThemeBar(){
+  const bar=document.getElementById('tileThemeBar');
+  bar.innerHTML=THEMES.map(t=>`<button class="pill-btn ${t.key===currentTheme?'active':''}" onclick="selectTileTheme('${t.key}')">${t.label}</button>`).join('');
+}
+
+function selectTileTheme(themeKey){
+  currentTheme=themeKey;
+  initTileThemeBar();
+  renderTileGrid();
+  renderTileInspector();
+  renderMiniBoard();
+  syncBoardPreviewEnv();
+}
+
+function renderTileGrid(){
+  const grid=document.getElementById('tileGrid');
+  grid.innerHTML='';
+  for(const key of Object.keys(BASE_TILE_DEFS)){
+    const def=getEffectiveTileDef(key,currentTheme);
+    const card=document.createElement('div');
+    card.className='asset-card'+(key===selectedTileKey?' selected':'');
+    card.onclick=()=>{selectedTileKey=key;renderTileGrid();renderTileInspector();};
+    const frame=document.createElement('div');
+    frame.className='sprite-frame '+bgClass();
+    const cv=document.createElement('canvas');
+    drawPixelArtToCanvas(cv,def.rows,def.pal,5,false);
+    frame.appendChild(cv);
+    card.appendChild(frame);
+    const nm=document.createElement('div');
+    nm.className='asset-name';
+    nm.textContent=def.label;
+    card.appendChild(nm);
+    const mt=document.createElement('div');
+    mt.className='asset-meta';
+    mt.textContent=`--${key}`+(def.hasCustomShape?' ★専用ドット':'');
+    card.appendChild(mt);
+    grid.appendChild(card);
+  }
+}
+
+function renderTileInspector(){
+  const box=document.getElementById('tileInspector');
+  const def=getEffectiveTileDef(selectedTileKey,currentTheme);
+  const showGrid=document.getElementById('tileGridToggle').checked;
+  const themeObj=THEMES.find(t=>t.key===currentTheme)||THEMES[0];
+  const usedPal=extractUsedPalette(def.rows,def.pal);
+
+  box.innerHTML='';
+  const wrap=document.createElement('div');
+  wrap.className='inspector-canvas-wrap '+bgClass();
+  const cv=document.createElement('canvas');
+  drawPixelArtToCanvas(cv,def.rows,def.pal,12,showGrid);
+  wrap.appendChild(cv);
+  box.appendChild(wrap);
+
+  const info=document.createElement('div');
+  info.className='kv-table';
+  info.innerHTML=
+    `<div class="kv-k">タイル名</div><div class="kv-v">${def.label}</div>`+
+    `<div class="kv-k">CSS変数</div><div class="kv-v">--${def.key}</div>`+
+    `<div class="kv-k">解像度</div><div class="kv-v">${def.rows[0].length} × ${def.rows.length} px</div>`+
+    `<div class="kv-k">適用テーマ</div><div class="kv-v">${themeObj.label} (${def.hasCustomShape?'形状+配色変更':(def.isOverridden?'季節パレット変更':'ベース定義')})</div>`;
+  box.appendChild(info);
+
+  const palTitle=document.createElement('div');
+  palTitle.style.cssText='width:100%;font-size:11px;color:var(--ink-dim);font-weight:700';
+  palTitle.textContent=`使用カラーパレット（${usedPal.length}色・クリックでHEXコピー）`;
+  box.appendChild(palTitle);
+
+  const palDiv=document.createElement('div');
+  palDiv.className='palette-list';
+  for(const item of usedPal){
+    const sw=document.createElement('button');
+    sw.className='swatch';
+    sw.title=`文字 '${item.ch}' (${item.cnt}px) — クリックでコピー`;
+    sw.onclick=()=>copyColor(item.col);
+    sw.innerHTML=`<span class="swatch-dot" style="background:${item.col}"></span><span>${item.col}</span><span style="color:var(--ink-dim)">(${item.cnt})</span>`;
+    palDiv.appendChild(sw);
+  }
+  box.appendChild(palDiv);
+}
+
+function downloadSelectedTile(){
+  const def=getEffectiveTileDef(selectedTileKey,currentTheme);
+  const url=makePixelDataUrl(def.rows,def.pal,8);
+  triggerDownload(url,`${def.key}_${currentTheme}.png`);
+}
+
+function cellKey(x,y){return letters[x]+(y+1);}
+function typeAt(x,y){const t=special[cellKey(x,y)]||'normal';return t.startsWith('start')?'normal':t;}
+
+function setCellTestState(st,btn){
+  cellTestState=st;
+  document.querySelectorAll('#cellStateBar .pill-btn').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+}
+
+function renderMiniBoard(){
+  const shell=document.getElementById('boardShell');
+  shell.className='board-shell theme-'+currentTheme;
+  const board=document.getElementById('miniBoard');
+  const crownActive=document.getElementById('boardCrownToggle').checked;
+  const showHeroes=document.getElementById('boardHeroesToggle').checked;
+
+  const urlCache={};
+  for(const k of Object.keys(BASE_TILE_DEFS)){
+    const def=getEffectiveTileDef(k,currentTheme);
+    urlCache[k]=`url("${makePixelDataUrl(def.rows,def.pal,2)}")`;
+  }
+  const heroUrls=CHARACTERS.slice(0,4).map(h=>`url("${makePixelDataUrl(h.rows,h.pal,2)}")`);
+  const chBossMap={
+    '3':[CHARACTERS[0],CHARACTERS[4],CHARACTERS[5],CHARACTERS[6]],
+    '4':[CHARACTERS[0],CHARACTERS[7],CHARACTERS[8],CHARACTERS[9]]
+  };
+  const boardHeroes=chBossMap[currentTheme]?chBossMap[currentTheme].map(h=>`url("${makePixelDataUrl(h.rows,h.pal,2)}")`):heroUrls;
+
+  board.innerHTML='<div></div>';
+  letters.forEach(l=>{board.innerHTML+=`<div class="blabel">${l}</div>`;});
+  for(let y=0;y<C;y++){
+    board.innerHTML+=`<div class="blabel">${y+1}</div>`;
+    for(let x=0;x<C;x++){
+      const t=typeAt(x,y);
+      const ck=cellKey(x,y);
+      const mk=t==='mountain'?(mountainKinds[ck]||'iron'):'';
+      let tileName='tile-normal0';
+      if(t==='normal')tileName='tile-normal'+((x*7+y*13)%3);
+      else if(t==='water')tileName='tile-water';
+      else if(t==='forest')tileName='tile-forest';
+      else if(t==='mountain')tileName='tile-mountain-'+mk;
+      else if(t==='village')tileName='tile-village';
+      else if(t==='crown')tileName=crownActive?'tile-crown':'tile-crown-empty';
+
+      const btn=document.createElement('button');
+      btn.className='mcell';
+      btn.style.backgroundImage=urlCache[tileName];
+      btn.title=`${ck} (${tileName})`;
+      btn.onclick=()=>onMiniCellClick(btn);
+
+      if(mk){
+        const ml=document.createElement('span');
+        ml.className='mlabel';
+        ml.textContent=mk==='iron'?'鉄':mk==='powder'?'火':'水';
+        btn.appendChild(ml);
+      }
+      if(showHeroes){
+        const hi=starts.findIndex(([sx,sy])=>sx===x&&sy===y);
+        if(hi>=0){
+          const tk=document.createElement('span');
+          tk.className='mtoken'+(hi===0?' bob':'');
+          tk.style.backgroundImage=boardHeroes[hi];
+          btn.appendChild(tk);
+        }
+      }
+      board.appendChild(btn);
+    }
+  }
+}
+
+function onMiniCellClick(el){
+  if(cellTestState==='shake'){
+    el.classList.remove('hit-shake');
+    void el.offsetWidth;
+    el.classList.add('hit-shake');
+    playSfx('hit');
+    setTimeout(()=>el.classList.remove('hit-shake'),260);
+    return;
+  }
+  const cls='st-'+cellTestState;
+  const had=el.classList.contains(cls);
+  el.classList.remove('st-current','st-reachable','st-rope','st-range','st-target');
+  if(!had)el.classList.add(cls);
+  playSfx('ui_click');
+}
+
+const SEASON_PARTICLE_PRESETS=[
+  {name:'第1章：新緑の春（桜の花びら・若葉）',bg:'linear-gradient(145deg,#152d1d,#2b4e30 55%,#1b3523)',count:28,colors:['#ffd1dc','#ffb5c8','#fff0f5','#c6f296'],vx:[0.12,0.28],vy:[0.13,0.26],sway:0.16,alpha:[0.45,0.85],shape:'petal'},
+  {name:'第2章：陽炎の夏（火の粉・熱気）',bg:'linear-gradient(145deg,#2a1912,#4e2e1d 55%,#2e2116)',count:24,colors:['#ffe074','#ffa647','#ff7a3d','#fff5bd'],vx:[-0.07,0.07],vy:[-0.32,-0.14],sway:0.12,alpha:[0.35,0.82],shape:'spark'},
+  {name:'第3章：紅葉の秋（舞い散る落ち葉）',bg:'linear-gradient(145deg,#281518,#4c2320 50%,#3b2a19)',count:30,colors:['#e85a32','#f29a35','#ffd054','#c73828'],vx:[-0.26,-0.09],vy:[0.16,0.32],sway:0.20,alpha:[0.55,0.92],shape:'leaf'},
+  {name:'第4章：白銀の冬（降る雪・蒼い結晶）',bg:'linear-gradient(145deg,#0f1c2b,#1c3650 55%,#14283a)',count:38,colors:['#ffffff','#e3f8ff','#aeeeff','#d4ecff'],vx:[-0.06,0.06],vy:[0.15,0.30],sway:0.14,alpha:[0.50,0.92],shape:'snow'},
+  {name:'最終章：黄金の刻（舞い上がる金粒子）',bg:'linear-gradient(145deg,#21160b,#4d3313 50%,#291d0e)',count:34,colors:['#fff8c4','#ffd859','#ffba3b','#ffffff'],vx:[-0.05,0.05],vy:[-0.28,-0.12],sway:0.10,alpha:[0.35,0.90],shape:'gold'}
+];
+
+let boardEnvRaf=null;
+function syncBoardPreviewEnv(){
+  if(boardEnvRaf){cancelAnimationFrame(boardEnvRaf);boardEnvRaf=null;}
+  const c=document.getElementById('boardEnvCanvas');
+  const ctx=c.getContext('2d');
+  const theme=THEMES.find(t=>t.key===currentTheme);
+  const enabled=document.getElementById('boardEnvToggle').checked;
+  if(!enabled||!theme||theme.envIdx<0||currentTab!=='tiles'){
+    ctx.clearRect(0,0,c.width,c.height);
+    return;
+  }
+  const rect=c.getBoundingClientRect();
+  c.width=Math.max(80,Math.ceil((rect.width||500)/3));
+  c.height=Math.max(80,Math.ceil((rect.height||500)/3));
+  const cfg=SEASON_PARTICLE_PRESETS[theme.envIdx];
+  const rand=(a,b)=>a+Math.random()*(b-a);
+  const pts=Array.from({length:cfg.count},(_,i)=>({
+    x:Math.random()*c.width,y:Math.random()*c.height,
+    vx:rand(cfg.vx[0],cfg.vx[1]),vy:rand(cfg.vy[0],cfg.vy[1]),
+    phase:Math.random()*Math.PI*2,speed:rand(0.03,0.07),
+    size:(cfg.shape==='snow'||cfg.shape==='gold')?(Math.random()<0.7?1:2):(Math.random()<0.65?2:1),
+    col:cfg.colors[i%cfg.colors.length]
+  }));
+  const tick=()=>{
+    if(currentTab!=='tiles'){boardEnvRaf=null;return;}
+    ctx.clearRect(0,0,c.width,c.height);
+    for(const pt of pts){
+      pt.phase+=pt.speed;
+      pt.x+=pt.vx+Math.sin(pt.phase)*cfg.sway;
+      pt.y+=pt.vy;
+      if(pt.vy>0&&pt.y>c.height+3){pt.y=-3;pt.x=Math.random()*c.width;}
+      else if(pt.vy<0&&pt.y<-3){pt.y=c.height+3;pt.x=Math.random()*c.width;}
+      if(pt.x<-3)pt.x=c.width+2;else if(pt.x>c.width+3)pt.x=-2;
+      ctx.globalAlpha=cfg.alpha[0]+(cfg.alpha[1]-cfg.alpha[0])*(0.5+0.5*Math.sin(pt.phase*1.3));
+      ctx.fillStyle=pt.col;
+      const rx=Math.round(pt.x),ry=Math.round(pt.y);
+      if(cfg.shape==='petal'||cfg.shape==='leaf'){
+        const flip=Math.cos(pt.phase)>=0;
+        ctx.fillRect(rx,ry,flip?pt.size:1,flip?1:pt.size);
+      }else if(cfg.shape==='gold'&&pt.size===2&&Math.sin(pt.phase*1.5)>0.6){
+        ctx.fillRect(rx-1,ry,3,1);ctx.fillRect(rx,ry-1,1,3);
+      }else{
+        ctx.fillRect(rx,ry,pt.size,pt.size);
+      }
+    }
+    ctx.globalAlpha=1;
+    boardEnvRaf=requestAnimationFrame(tick);
+  };
+  boardEnvRaf=requestAnimationFrame(tick);
+}
+
+/* =========================================================================
+   5. TAB 2: CHARACTERS
+   ========================================================================= */
+function renderCharGrid(){
+  const grid=document.getElementById('charGrid');
+  const bob=document.getElementById('charBobToggle').checked;
+  const showBadge=document.getElementById('charBadgeToggle').checked;
+  const bgSel=document.getElementById('charTileBgSel').value;
+  let tileBgUrl='';
+  if(bgSel!=='checker'&&BASE_TILE_DEFS[bgSel]){
+    const td=getEffectiveTileDef(bgSel,currentTheme);
+    tileBgUrl=`url("${makePixelDataUrl(td.rows,td.pal,4)}")`;
+  }
+
+  grid.innerHTML='';
+  for(const ch of CHARACTERS){
+    const card=document.createElement('div');
+    card.className='char-card'+(ch.id===selectedCharId?' selected':'');
+    card.style.setProperty('--caccent',ch.accent);
+    card.onclick=()=>{selectedCharId=ch.id;renderCharGrid();renderCharInspector();};
+
+    const top=document.createElement('div');
+    top.className='char-top';
+
+    const stage=document.createElement('div');
+    stage.className='char-stage'+(bob?' bob':'')+(bgSel==='checker'?' bg-checker':'');
+    if(tileBgUrl)stage.style.backgroundImage=tileBgUrl;
+    const cv=document.createElement('canvas');
+    drawPixelArtToCanvas(cv,ch.rows,ch.pal,4,false);
+    stage.appendChild(cv);
+    if(showBadge){
+      const b=document.createElement('span');
+      b.className='char-badge';
+      b.style.background=ch.accent;
+      b.textContent=ch.badge;
+      stage.appendChild(b);
+    }
+
+    const meta=document.createElement('div');
+    meta.style.minWidth='0';
+    meta.innerHTML=
+      `<div class="char-role">${ch.role}</div>`+
+      `<div class="char-name">${ch.name}</div>`+
+      `<div class="char-sub">--${ch.id} / ${ch.group}</div>`;
+    top.appendChild(stage);
+    top.appendChild(meta);
+    card.appendChild(top);
+
+    const ln=document.createElement('div');
+    ln.className='char-line';
+    ln.textContent=ch.line;
+    card.appendChild(ln);
+
+    grid.appendChild(card);
+  }
+}
+
+function renderCharInspector(){
+  const box=document.getElementById('charInspector');
+  const ch=CHARACTERS.find(c=>c.id===selectedCharId)||CHARACTERS[0];
+  const showGrid=document.getElementById('charGridToggle').checked;
+  const usedPal=extractUsedPalette(ch.rows,ch.pal);
+
+  box.innerHTML='';
+  const wrap=document.createElement('div');
+  wrap.className='inspector-canvas-wrap bg-checker';
+  wrap.style.borderColor=ch.accent;
+  const cv=document.createElement('canvas');
+  drawPixelArtToCanvas(cv,ch.rows,ch.pal,13,showGrid);
+  wrap.appendChild(cv);
+  box.appendChild(wrap);
+
+  const info=document.createElement('div');
+  info.className='kv-table';
+  info.innerHTML=
+    `<div class="kv-k">名前</div><div class="kv-v">${ch.name}</div>`+
+    `<div class="kv-k">CSS変数</div><div class="kv-v">--${ch.id}</div>`+
+    `<div class="kv-k">登場区分</div><div class="kv-v">${ch.group} (${ch.role})</div>`+
+    `<div class="kv-k">解像度</div><div class="kv-v">${ch.rows[0].length} × ${ch.rows.length} px</div>`+
+    `<div class="kv-k">テーマ色</div><div class="kv-v"><span class="swatch-dot" style="display:inline-block;vertical-align:middle;margin-right:5px;background:${ch.accent}"></span>${ch.accent}</div>`;
+  box.appendChild(info);
+
+  const palTitle=document.createElement('div');
+  palTitle.style.cssText='width:100%;font-size:11px;color:var(--ink-dim);font-weight:700';
+  palTitle.textContent=`使用カラーパレット（${usedPal.length}色・クリックでコピー）`;
+  box.appendChild(palTitle);
+
+  const palDiv=document.createElement('div');
+  palDiv.className='palette-list';
+  for(const item of usedPal){
+    const sw=document.createElement('button');
+    sw.className='swatch';
+    sw.onclick=()=>copyColor(item.col);
+    sw.innerHTML=`<span class="swatch-dot" style="background:${item.col}"></span><span>${item.col}</span><span style="color:var(--ink-dim)">(${item.cnt})</span>`;
+    palDiv.appendChild(sw);
+  }
+  box.appendChild(palDiv);
+}
+
+function downloadSelectedChar(){
+  const ch=CHARACTERS.find(c=>c.id===selectedCharId)||CHARACTERS[0];
+  triggerDownload(makePixelDataUrl(ch.rows,ch.pal,10),`${ch.id}.png`);
+}
+
+/* =========================================================================
+   6. TAB 3: WEAPONS, SVG ICONS & TITLE BACKGROUND
+   ========================================================================= */
+function buildRangeMiniSvg(range){
+  const N=9,mid=4;
+  let rects='';
+  for(let y=0;y<N;y++){
+    for(let x=0;x<N;x++){
+      const dx=x-mid,dy=y-mid,ax=Math.abs(dx),ay=Math.abs(dy);
+      let hit=false;
+      if(range==='same')hit=(ax===0&&ay===0);
+      else if(range==='line1')hit=(dx===0||dy===0)&&ax+ay<=1;
+      else if(range==='line3')hit=(dx===0||dy===0)&&ax+ay<=3;
+      else if(range==='line4')hit=(dx===0||dy===0)&&ax+ay<=4;
+      else if(range==='diag')hit=(ax===ay);
+      else if(range==='bomb'){
+        for(const d of cardinalDirs){
+          const cx=d.dx*3,cy=d.dy*3;
+          if(Math.abs(dx-cx)+Math.abs(dy-cy)<=1){hit=true;break;}
+        }
+      }
+      const isSelf=(dx===0&&dy===0);
+      const fill=isSelf?(hit?'#ffd859':'#8ab398'):(hit?'#e35d44':'#2f4537');
+      rects+=`<rect x="${x*4+1}" y="${y*4+1}" width="3" height="3" fill="${fill}"/>`;
+      if(isSelf)rects+=`<rect x="${x*4+2}" y="${y*4+2}" width="1" height="1" fill="#1b140d"/>`;
+    }
+  }
+  return `<svg viewBox="0 0 ${N*4+1} ${N*4+1}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
+}
+
+function renderWeaponsAndIcons(){
+  const wg=document.getElementById('weaponGrid');
+  wg.innerHTML='';
+  for(const w of WEAPONS){
+    const card=document.createElement('div');
+    card.className='weapon-card';
+
+    const head=document.createElement('div');
+    head.className='weapon-head';
+    const art=document.createElement('div');
+    art.className='weapon-art bg-checker';
+    const cv=document.createElement('canvas');
+    drawPixelArtToCanvas(cv,w.rows,w.pal,3,false);
+    art.appendChild(cv);
+
+    const mid=document.createElement('div');
+    mid.style.flex='1';
+    mid.innerHTML=
+      `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b style="font-size:15px">${w.name}</b><span class="dmg-pill">威力 ${w.dmg}</span></div>`+
+      `<div style="font-size:11px;color:var(--cyan);font-family:monospace">--${w.id}</div>`+
+      `<div style="font-size:11px;color:var(--gold);margin-top:2px">射程: ${w.rangeLabel}</div>`;
+
+    const rSvg=document.createElement('div');
+    rSvg.className='weapon-range-svg';
+    rSvg.title='射程範囲（黄=自分 / 赤=攻撃範囲）';
+    rSvg.innerHTML=buildRangeMiniSvg(w.range);
+
+    head.appendChild(art);head.appendChild(mid);head.appendChild(rSvg);
+    card.appendChild(head);
+
+    const desc=document.createElement('div');
+    desc.style.cssText='font-size:11px;color:var(--ink-dim)';
+    desc.textContent=w.desc;
+    card.appendChild(desc);
+
+    const costRow=document.createElement('div');
+    costRow.className='cost-row';
+    for(const [rk,rv] of Object.entries(w.cost)){
+      costRow.innerHTML+=`<span class="cost-chip"><span class="cost-dot" style="background:${RES_COLORS[rk]}"></span>${resNames[rk]} ×${rv}</span>`;
+    }
+    card.appendChild(costRow);
+
+    const acts=document.createElement('div');
+    acts.className='toolbar';
+    acts.innerHTML=
+      `<button class="btn sm gold" onclick="playSfx('${w.sfx}')">🔊 攻撃SE</button>`+
+      `<button class="btn sm primary" onclick="jumpToWeaponFx('${w.name}')">✨ FXを見る</button>`+
+      `<button class="btn sm ghost" onclick="downloadWeapon('${w.id}')">⬇ PNG</button>`;
+    card.appendChild(acts);
+    wg.appendChild(card);
+  }
+
+  const sg=document.getElementById('svgIconGrid');
+  sg.innerHTML=UI_SVG_ICONS.map(ic=>
+    `<div class="svg-card">`+
+      `<div class="svg-box bg-checker">${ic.svg}</div>`+
+      `<div class="asset-name">${ic.name}</div>`+
+      `<div class="asset-meta">${ic.where} (${ic.viewBox.split(' ').slice(2).join('×')})</div>`+
+    `</div>`
+  ).join('');
+
+  // Load title_bg.jpg natural size
+  const img=new Image();
+  img.onload=()=>{
+    document.getElementById('titleImgInfo').textContent=`ファイル: assets/title_bg.jpg / 解像度: ${img.naturalWidth} × ${img.naturalHeight} px / アスペクト比: ${(img.naturalWidth/img.naturalHeight).toFixed(2)}:1`;
+  };
+  img.onerror=()=>{
+    document.getElementById('titleImgInfo').textContent='⚠ assets/title_bg.jpg を読み込めませんでした（同じディレクトリに assets/title_bg.jpg があるか確認してください）';
+  };
+  img.src='assets/title_bg.jpg';
+}
+
+function downloadWeapon(id){
+  const w=WEAPONS.find(x=>x.id===id);
+  if(w)triggerDownload(makePixelDataUrl(w.rows,w.pal,8),`${w.id}.png`);
+}
+
+function jumpToWeaponFx(weaponName){
+  fxSelectedWeapon=weaponName;
+  switchTab('fx');
+  initFxWeaponBar();
+  setDefaultTargetForWeapon(weaponName);
+  renderFxBoard();
+  setTimeout(()=>triggerSelectedFx(),120);
+}
+
+let titlePtRaf=null;
+function syncTitlePreview(){
+  document.getElementById('titleVig').style.display=document.getElementById('titleVigToggle').checked?'block':'none';
+  document.getElementById('titleScan').style.display=document.getElementById('titleScanToggle').checked?'block':'none';
+  document.getElementById('titleLogo').style.display=document.getElementById('titleLogoToggle').checked?'flex':'none';
+
+  if(titlePtRaf){cancelAnimationFrame(titlePtRaf);titlePtRaf=null;}
+  const c=document.getElementById('titlePreviewCanvas');
+  const ctx=c.getContext('2d');
+  if(!document.getElementById('titlePtToggle').checked||currentTab!=='weapons'){
+    ctx.clearRect(0,0,c.width,c.height);
+    return;
+  }
+  const r=c.getBoundingClientRect();
+  c.width=Math.max(120,Math.ceil((r.width||640)/3));
+  c.height=Math.max(70,Math.ceil((r.height||360)/3));
+  const colors=['#fff3a1','#ffd452','#ff9e42','#88f2ff','#c8ff9e'];
+  const pts=Array.from({length:34},()=>({
+    x:Math.random()*c.width,y:Math.random()*c.height,
+    vx:(Math.random()-.5)*0.16,vy:-(0.12+Math.random()*0.28),
+    size:Math.random()<0.75?1:2,phase:Math.random()*Math.PI*2,
+    speed:0.03+Math.random()*0.05,color:colors[Math.floor(Math.random()*colors.length)]
+  }));
+  const tick=()=>{
+    if(currentTab!=='weapons'){titlePtRaf=null;return;}
+    ctx.clearRect(0,0,c.width,c.height);
+    for(const pt of pts){
+      pt.x+=pt.vx;pt.y+=pt.vy;pt.phase+=pt.speed;
+      if(pt.y<-4){pt.y=c.height+2;pt.x=Math.random()*c.width;}
+      if(pt.x<-4)pt.x=c.width+2;if(pt.x>c.width+4)pt.x=-2;
+      ctx.globalAlpha=0.25+0.65*(0.5+0.5*Math.sin(pt.phase));
+      ctx.fillStyle=pt.color;
+      ctx.fillRect(Math.round(pt.x),Math.round(pt.y),pt.size,pt.size);
+    }
+    ctx.globalAlpha=1;
+    titlePtRaf=requestAnimationFrame(tick);
+  };
+  titlePtRaf=requestAnimationFrame(tick);
+}
+
+/* =========================================================================
+   7. TAB 4: ATTACK FX STAGE & PARTICLE GALLERY
+   ========================================================================= */
+const FX_W=9, FX_H=7;
+let fxSelectedWeapon='剣';
+let fxAttacker=[2,3];
+let fxDefender=[5,3];
+let fxSpeed=1;
+let fxDmg=2;
+let fxLoopTimer=null;
+let fxActiveList=[];
+let fxRafId=null;
+
+function initFxWeaponBar(){
+  const bar=document.getElementById('fxWeaponBar');
+  bar.innerHTML=WEAPONS.map(w=>`<button class="pill-btn ${w.name===fxSelectedWeapon?'active':''}" onclick="selectFxWeapon('${w.name}')">${w.name}</button>`).join('');
+}
+
+function setDefaultTargetForWeapon(wName){
+  fxAttacker=[2,3];
+  if(wName==='剣')fxDefender=[2,3];
+  else if(wName==='棍棒'||wName==='ハンマー')fxDefender=[3,3];
+  else if(wName==='弓矢')fxDefender=[5,3];
+  else if(wName==='魔法の杖')fxDefender=[6,3];
+  else if(wName==='銃砲')fxDefender=[6,0];
+  else if(wName==='爆弾')fxDefender=[5,3];
+}
+
+function selectFxWeapon(wName){
+  fxSelectedWeapon=wName;
+  initFxWeaponBar();
+  setDefaultTargetForWeapon(wName);
+  renderFxBoard();
+  triggerSelectedFx();
+}
+
+function setFxSpeed(spd,btn){
+  fxSpeed=spd;
+  document.querySelectorAll('#fxSpeedBar .pill-btn').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+}
+
+function setFxDmg(d,btn){
+  fxDmg=d;
+  document.querySelectorAll('#fxDmgBar .pill-btn').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+}
+
+function renderFxBoard(){
+  const board=document.getElementById('fxBoard');
+  const tNorm=makePixelDataUrl(BASE_TILE_DEFS['tile-normal0'].rows,BASE_TILE_DEFS['tile-normal0'].pal,2);
+  const tNorm2=makePixelDataUrl(BASE_TILE_DEFS['tile-normal2'].rows,BASE_TILE_DEFS['tile-normal2'].pal,2);
+  const tFor=makePixelDataUrl(BASE_TILE_DEFS['tile-forest'].rows,BASE_TILE_DEFS['tile-forest'].pal,2);
+  const tWat=makePixelDataUrl(BASE_TILE_DEFS['tile-water'].rows,BASE_TILE_DEFS['tile-water'].pal,2);
+  const heroA=makePixelDataUrl(CHARACTERS[0].rows,CHARACTERS[0].pal,2);
+  const heroD=makePixelDataUrl(CHARACTERS[9].rows,CHARACTERS[9].pal,2);
+
+  board.innerHTML='';
+  for(let y=0;y<FX_H;y++){
+    for(let x=0;x<FX_W;x++){
+      const cell=document.createElement('button');
+      cell.className='fx-cell';
+      cell.id=`fxc-${x}-${y}`;
+      let bg=tNorm;
+      if((x===0&&y===0)||(x===8&&y===6)||(x===7&&y===5))bg=tWat;
+      else if((x===1&&y===1)||(x===7&&y===1)||(x===1&&y===5))bg=tFor;
+      else if((x+y)%4===0)bg=tNorm2;
+      cell.style.backgroundImage=`url("${bg}")`;
+
+      const isA=(x===fxAttacker[0]&&y===fxAttacker[1]);
+      const isD=(x===fxDefender[0]&&y===fxDefender[1]);
+      if(isA)cell.classList.add('attacker');
+      if(isD)cell.classList.add('defender');
+      if(fxSelectedWeapon==='爆弾'&&Math.abs(x-fxDefender[0])+Math.abs(y-fxDefender[1])<=1){
+        cell.classList.add('bomb-zone');
+      }
+
+      if(isA){
+        cell.innerHTML+=`<span class="fx-sprite" style="background-image:url('${heroA}')"></span><span class="fx-tag" style="color:#7cf5ff">ATK</span>`;
+      }
+      if(isD&&!isA){
+        cell.innerHTML+=`<span class="fx-sprite" style="background-image:url('${heroD}')"></span><span class="fx-tag" style="color:#ff9c8f">TGT</span>`;
+      }else if(isD&&isA){
+        cell.innerHTML+=`<span class="fx-tag" style="left:auto;right:2px;color:#ff9c8f">同マス</span>`;
+      }
+
+      cell.onclick=()=>{
+        fxDefender=[x,y];
+        renderFxBoard();
+        triggerSelectedFx();
+      };
+      board.appendChild(cell);
+    }
+  }
+}
+
+function fxPxLine(ctx,x0,y0,x1,y1,col,size=1){
+  x0=Math.round(x0);y0=Math.round(y0);x1=Math.round(x1);y1=Math.round(y1);
+  let dx=Math.abs(x1-x0),dy=Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1,err=dx-dy;
+  ctx.fillStyle=col;
+  while(true){
+    ctx.fillRect(x0-Math.floor(size/2),y0-Math.floor(size/2),size,size);
+    if(x0===x1&&y0===y1)break;
+    const e2=2*err;
+    if(e2>-dy){err-=dy;x0+=sx;}
+    if(e2<dx){err+=dx;y0+=sy;}
+  }
+}
+function fxPxSpark(ctx,cx,cy,rad,col){
+  cx=Math.round(cx);cy=Math.round(cy);rad=Math.max(1,Math.round(rad));
+  ctx.fillStyle=col;
+  ctx.fillRect(cx-rad,cy,rad*2+1,1);
+  ctx.fillRect(cx,cy-rad,1,rad*2+1);
+}
+function fxPxRing(ctx,cx,cy,rad,col){
+  cx=Math.round(cx);cy=Math.round(cy);rad=Math.round(rad);
+  if(rad<=0)return;
+  ctx.fillStyle=col;
+  const steps=Math.max(12,rad*6);
+  for(let i=0;i<steps;i++){
+    const a=(i/steps)*Math.PI*2;
+    ctx.fillRect(cx+Math.round(Math.cos(a)*rad),cy+Math.round(Math.sin(a)*rad),1,1);
+  }
+}
+function fxPxBurst(ctx,cx,cy,t,maxR,colors,count=8){
+  const r=t*maxR;
+  for(let i=0;i<count;i++){
+    const a=(i/count)*Math.PI*2+(i%2?0.25:0);
+    const px=Math.round(cx+Math.cos(a)*r);
+    const py=Math.round(cy+Math.sin(a)*r);
+    ctx.fillStyle=colors[i%colors.length];
+    const sz=t<0.45?2:1;
+    ctx.fillRect(px,py,sz,sz);
+  }
+}
+function fxPxDmgPop(ctx,cx,cy,dmg,ko,t){
+  const rise=Math.round(t*10);
+  const x=Math.round(cx),y=Math.round(cy-6-rise);
+  const txt=ko?`-${dmg} KO!`:`-${dmg}`;
+  ctx.save();
+  ctx.font='bold 8px "Press Start 2P","DotGothic16",monospace';
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle='#180c08';
+  for(const [ox,oy] of [[-1,0],[1,0],[0,-1],[0,1],[1,1]])ctx.fillText(txt,x+ox,y+oy);
+  ctx.fillStyle=ko?'#ffe36e':(dmg>=2?'#ff785a':'#fff5c4');
+  ctx.fillText(txt,x,y);
+  ctx.restore();
+}
+
+function triggerSelectedFx(weaponOverride=null){
+  const weapon=weaponOverride||fxSelectedWeapon;
+  const canvas=document.getElementById('fxStageCanvas');
+  const boardEl=document.getElementById('fxBoard');
+  const br=boardEl.getBoundingClientRect();
+  if(br.width<20)return;
+  const PX=3;
+  canvas.width=Math.max(1,Math.ceil(br.width/PX));
+  canvas.height=Math.max(1,Math.ceil(br.height/PX));
+
+  const cellPt=(gx,gy)=>{
+    const el=document.getElementById(`fxc-${gx}-${gy}`);
+    if(!el)return {x:canvas.width/2,y:canvas.height/2,cs:16};
+    const r=el.getBoundingClientRect();
+    return {x:(r.left-br.left+r.width/2)/PX,y:(r.top-br.top+r.height/2)/PX,cs:r.width/PX};
+  };
+
+  const from=cellPt(fxAttacker[0],fxAttacker[1]);
+  const to=cellPt(fxDefender[0],fxDefender[1]);
+  const withSound=document.getElementById('fxSoundToggle').checked;
+  const ko=document.getElementById('fxKoToggle').checked;
+  const knock=document.getElementById('fxKnockToggle').checked;
+
+  let knockFrom=null,knockTo=null;
+  if(weapon==='ハンマー'&&knock){
+    knockFrom=to;
+    const dx=Math.sign(fxDefender[0]-fxAttacker[0])||1;
+    const dy=Math.sign(fxDefender[1]-fxAttacker[1]);
+    const kx=Math.max(0,Math.min(FX_W-1,fxDefender[0]+dx*3));
+    const ky=Math.max(0,Math.min(FX_H-1,fxDefender[1]+dy*3));
+    knockTo=cellPt(kx,ky);
+  }
+
+  const bombCells=[];
+  if(weapon==='爆弾'){
+    for(const [ox,oy] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]){
+      const nx=fxDefender[0]+ox,ny=fxDefender[1]+oy;
+      if(nx>=0&&nx<FX_W&&ny>=0&&ny<FX_H)bombCells.push(cellPt(nx,ny));
+    }
+  }
+
+  const baseDur=weapon==='爆弾'?580:(weapon==='ハンマー'&&knockTo?540:(weapon==='魔法の杖'||weapon==='弓矢'||weapon==='銃砲'?460:400));
+  const dur=Math.max(120,Math.round(baseDur/fxSpeed));
+  const impactAt=(weapon==='弓矢'||weapon==='魔法の杖'||weapon==='銃砲')?0.46:(weapon==='爆弾'?0.42:0.32);
+
+  if(withSound){
+    const launchMap={'棍棒':'atk_club','ハンマー':'atk_hammer','剣':'atk_sword','弓矢':'atk_bow','魔法の杖':'atk_magic','銃砲':'atk_gun','爆弾':'tool_rope'};
+    const lk=launchMap[weapon];
+    if(lk)playSfx(lk,{volMul:weapon==='爆弾'?0.55:1});
+  }
+
+  fxActiveList.push({
+    weapon,from,to,knockFrom,knockTo,bombCells,
+    hits:[{pt:to,pos:[...fxDefender],dmg:fxDmg,ko}],
+    t0:performance.now(),dur,impactAt,shaken:false,withSound
+  });
+
+  if(!fxRafId){
+    const ctx=canvas.getContext('2d');
+    ctx.imageSmoothingEnabled=false;
+    const step=now=>{
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      for(let i=fxActiveList.length-1;i>=0;i--){
+        const fx=fxActiveList[i];
+        const p=(now-fx.t0)/fx.dur;
+        if(p>=1){fxActiveList.splice(i,1);continue;}
+        if(!fx.shaken&&p>=fx.impactAt){
+          fx.shaken=true;
+          for(const h of fx.hits){
+            const cel=document.getElementById(`fxc-${h.pos[0]}-${h.pos[1]}`);
+            if(cel){
+              cel.classList.remove('hit-shake');void cel.offsetWidth;cel.classList.add('hit-shake');
+              setTimeout(()=>cel.classList.remove('hit-shake'),260);
+            }
+          }
+          if(fx.withSound){
+            if(fx.weapon==='爆弾')playSfx('atk_bomb');
+            else if(fx.weapon==='弓矢'||fx.weapon==='魔法の杖'||fx.weapon==='銃砲')playSfx('hit');
+            if(fx.hits.some(h=>h.ko))setTimeout(()=>playSfx('ko'),120);
+          }
+        }
+        const cs=fx.to.cs||16;
+        const w=fx.weapon;
+        if(w==='棍棒'){
+          if(p<0.45){
+            const u=p/0.45,ang=-2.2+u*2.6;
+            const pivotX=fx.to.x-cs*0.25,pivotY=fx.to.y+cs*0.18;
+            const tipX=pivotX+Math.cos(ang)*cs*0.68,tipY=pivotY+Math.sin(ang)*cs*0.68;
+            fxPxLine(ctx,pivotX,pivotY,tipX,tipY,'#6e411d',2);
+            fxPxLine(ctx,pivotX+(tipX-pivotX)*0.5,pivotY+(tipY-pivotY)*0.5,tipX,tipY,'#c28546',3);
+            ctx.fillStyle='#ffe894';ctx.fillRect(Math.round(tipX),Math.round(tipY),2,2);
+          }
+          if(p>=0.28){
+            const u=Math.min(1,(p-0.28)/0.55);
+            fxPxBurst(ctx,fx.to.x,fx.to.y,u,cs*0.65,['#fff8c4','#ffd859','#d99141'],8);
+            if(u<0.45)fxPxSpark(ctx,fx.to.x,fx.to.y,Math.round(cs*0.35*(1-u)),'#ffffff');
+          }
+        }else if(w==='ハンマー'){
+          if(p<0.38){
+            const u=p/0.38,hy=fx.to.y-cs*0.95*(1-u*u);
+            fxPxLine(ctx,fx.to.x,hy-5,fx.to.x,hy+2,'#784824',2);
+            ctx.fillStyle='#343b42';ctx.fillRect(Math.round(fx.to.x-5),Math.round(hy-7),10,5);
+            ctx.fillStyle='#b8c4cf';ctx.fillRect(Math.round(fx.to.x-4),Math.round(hy-6),8,3);
+            ctx.fillStyle='#ffffff';ctx.fillRect(Math.round(fx.to.x-4),Math.round(hy-6),3,1);
+          }
+          if(p>=0.30){
+            const u=Math.min(1,(p-0.30)/0.52);
+            fxPxRing(ctx,fx.to.x,fx.to.y,u*cs*0.78,u<0.4?'#fff7bd':'#e0c98d');
+            fxPxBurst(ctx,fx.to.x,fx.to.y,u,cs*0.72,['#ffffff','#ffe073','#b5c1cc'],10);
+          }
+          if(fx.knockFrom&&fx.knockTo&&p>=0.34){
+            const u=Math.min(1,(p-0.34)/0.52);
+            const kx=fx.knockFrom.x+(fx.knockTo.x-fx.knockFrom.x)*u;
+            const ky=fx.knockFrom.y+(fx.knockTo.y-fx.knockFrom.y)*u;
+            fxPxLine(ctx,fx.knockFrom.x,fx.knockFrom.y,kx,ky,'rgba(245,232,196,0.75)',1);
+            for(let s=0;s<4;s++){
+              const su=Math.max(0,u-s*0.14);
+              const px=fx.knockFrom.x+(fx.knockTo.x-fx.knockFrom.x)*su;
+              const py=fx.knockFrom.y+(fx.knockTo.y-fx.knockFrom.y)*su;
+              ctx.fillStyle=s===0?'#fff7d6':'#cfc2a3';
+              ctx.fillRect(Math.round(px-1),Math.round(py-1),2,2);
+            }
+            if(u>0.82)fxPxBurst(ctx,fx.knockTo.x,fx.knockTo.y,(u-0.82)/0.18,cs*0.42,['#ebe2c8','#b8aa8a'],6);
+          }
+        }else if(w==='剣'){
+          const r=cs*0.52;
+          if(p<0.55){
+            const u=Math.min(1,p/0.35);
+            fxPxLine(ctx,fx.to.x-r,fx.to.y-r,fx.to.x-r+2*r*u,fx.to.y-r+2*r*u,'#8ce6ff',3);
+            fxPxLine(ctx,fx.to.x-r,fx.to.y-r,fx.to.x-r+2*r*u,fx.to.y-r+2*r*u,'#ffffff',1);
+          }
+          if(p>=0.18&&p<0.72){
+            const u=Math.min(1,(p-0.18)/0.34);
+            fxPxLine(ctx,fx.to.x+r,fx.to.y-r,fx.to.x+r-2*r*u,fx.to.y-r+2*r*u,'#ffe680',3);
+            fxPxLine(ctx,fx.to.x+r,fx.to.y-r,fx.to.x+r-2*r*u,fx.to.y-r+2*r*u,'#ffffff',1);
+          }
+          if(p>=0.30){
+            const u=Math.min(1,(p-0.30)/0.55);
+            fxPxBurst(ctx,fx.to.x,fx.to.y,u,cs*0.62,['#ffffff','#b8f3ff','#ffe47a'],8);
+          }
+        }else if(w==='弓矢'){
+          if(p<0.52){
+            const u=p/0.52;
+            const ax=fx.from.x+(fx.to.x-fx.from.x)*u,ay=fx.from.y+(fx.to.y-fx.from.y)*u;
+            const dx=fx.to.x-fx.from.x,dy=fx.to.y-fx.from.y,len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len;
+            fxPxLine(ctx,ax-ux*7,ay-uy*7,ax-ux*1,ay-uy*1,'#a86c36',2);
+            fxPxLine(ctx,ax-ux*9,ay-uy*9,ax-ux*6,ay-uy*6,'#f5f2e6',2);
+            ctx.fillStyle='#e2ecf5';ctx.fillRect(Math.round(ax-1),Math.round(ay-1),3,3);
+            ctx.fillStyle='#ffffff';ctx.fillRect(Math.round(ax),Math.round(ay),1,1);
+          }
+          if(p>=0.46){
+            const u=Math.min(1,(p-0.46)/0.48);
+            fxPxBurst(ctx,fx.to.x,fx.to.y,u,cs*0.58,['#ffffff','#ffe070','#d4924e'],8);
+            if(u<0.4)fxPxSpark(ctx,fx.to.x,fx.to.y,4,'#ffffff');
+          }
+        }else if(w==='魔法の杖'){
+          if(p<0.54){
+            const u=p/0.54;
+            const bx=fx.from.x+(fx.to.x-fx.from.x)*u,by=fx.from.y+(fx.to.y-fx.from.y)*u;
+            fxPxLine(ctx,fx.from.x+(fx.to.x-fx.from.x)*Math.max(0,u-0.35),fx.from.y+(fx.to.y-fx.from.y)*Math.max(0,u-0.35),bx,by,'#48d8f0',3);
+            fxPxLine(ctx,fx.from.x+(fx.to.x-fx.from.x)*Math.max(0,u-0.25),fx.from.y+(fx.to.y-fx.from.y)*Math.max(0,u-0.25),bx,by,'#e6ffff',1);
+            fxPxSpark(ctx,bx,by,3,'#ffffff');
+            ctx.fillStyle='#8cf5ff';ctx.fillRect(Math.round(bx-2),Math.round(by-2),4,4);
+            ctx.fillStyle='#ffffff';ctx.fillRect(Math.round(bx-1),Math.round(by-1),2,2);
+          }
+          if(p>=0.46){
+            const u=Math.min(1,(p-0.46)/0.50);
+            fxPxRing(ctx,fx.to.x,fx.to.y,u*cs*0.82,u<0.5?'#9ef8ff':'#42b8d4');
+            fxPxBurst(ctx,fx.to.x,fx.to.y,u,cs*0.78,['#ffffff','#80f4ff','#c58cff'],10);
+            if(u<0.5)fxPxSpark(ctx,fx.to.x,fx.to.y,Math.round(cs*0.42*(1-u)),'#ffffff');
+          }
+        }else if(w==='銃砲'){
+          if(p<0.24){
+            const u=p/0.24;
+            fxPxSpark(ctx,fx.from.x,fx.from.y,Math.round(5*(1-u*0.5)),'#fff4a3');
+            fxPxBurst(ctx,fx.from.x,fx.from.y,u,cs*0.4,['#ff9a36','#ffe375','#d9d0c5'],6);
+          }
+          if(p<0.50){
+            const u=p/0.50;
+            const gx=fx.from.x+(fx.to.x-fx.from.x)*u,gy=fx.from.y+(fx.to.y-fx.from.y)*u;
+            const tx=fx.from.x+(fx.to.x-fx.from.x)*Math.max(0,u-0.28),ty=fx.from.y+(fx.to.y-fx.from.y)*Math.max(0,u-0.28);
+            fxPxLine(ctx,tx,ty,gx,gy,'#ff8c2b',2);
+            fxPxLine(ctx,tx+(gx-tx)*0.5,ty+(gy-ty)*0.5,gx,gy,'#fff7b8',1);
+            ctx.fillStyle='#2a2626';ctx.fillRect(Math.round(gx-2),Math.round(gy-2),4,4);
+            ctx.fillStyle='#ffd257';ctx.fillRect(Math.round(gx-1),Math.round(gy-1),2,2);
+          }
+          if(p>=0.44){
+            const u=Math.min(1,(p-0.44)/0.52);
+            fxPxRing(ctx,fx.to.x,fx.to.y,u*cs*0.72,u<0.45?'#ffae36':'#756760');
+            fxPxBurst(ctx,fx.to.x,fx.to.y,u,cs*0.72,['#fff6b8','#ff7a29','#5c524d'],10);
+          }
+        }else if(w==='爆弾'){
+          if(p<0.44){
+            const u=p/0.44,arc=Math.sin(u*Math.PI)*cs*1.35;
+            const bx=fx.from.x+(fx.to.x-fx.from.x)*u,by=fx.from.y+(fx.to.y-fx.from.y)*u-arc;
+            ctx.fillStyle='rgba(0,0,0,0.28)';ctx.fillRect(Math.round(bx-2),Math.round(fx.from.y+(fx.to.y-fx.from.y)*u),4,2);
+            ctx.fillStyle='#1c191a';ctx.fillRect(Math.round(bx-3),Math.round(by-3),6,6);
+            ctx.fillStyle='#4a4447';ctx.fillRect(Math.round(bx-2),Math.round(by-2),2,2);
+            ctx.fillStyle='#c9a15b';ctx.fillRect(Math.round(bx+1),Math.round(by-4),2,1);
+            ctx.fillStyle=((Math.floor(now/45)%2)===0)?'#fff699':'#ff6622';ctx.fillRect(Math.round(bx+2),Math.round(by-6),2,2);
+          }
+          if(p>=0.40){
+            const u=Math.min(1,(p-0.40)/0.58);
+            for(const bc of fx.bombCells){
+              const r=Math.max(1,Math.round(cs*0.48*(u<0.35?(u/0.35):(1-(u-0.35)*0.55))));
+              ctx.fillStyle=u<0.3?'#ff8024':(u<0.65?'#d9441e':'#5e4f4b');
+              ctx.fillRect(Math.round(bc.x-r),Math.round(bc.y-r),r*2,r*2);
+              const ir=Math.max(1,Math.round(r*0.6));
+              ctx.fillStyle=u<0.25?'#fffbe0':(u<0.55?'#ffd447':'#917c73');
+              ctx.fillRect(Math.round(bc.x-ir),Math.round(bc.y-ir),ir*2,ir*2);
+            }
+            fxPxBurst(ctx,fx.to.x,fx.to.y,u,cs*1.25,['#fff9c4','#ffbb33','#e64c24','#6e5d58'],12);
+          }
+        }
+        if(p>=fx.impactAt){
+          const dp=Math.min(1,(p-fx.impactAt)/(1-fx.impactAt));
+          for(const h of fx.hits)fxPxDmgPop(ctx,h.pt.x,h.pt.y,h.dmg,h.ko,dp);
+        }
+      }
+      if(fxActiveList.length){
+        fxRafId=requestAnimationFrame(step);
+      }else{
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        fxRafId=null;
+      }
+    };
+    fxRafId=requestAnimationFrame(step);
+  }
+}
+
+function toggleFxLoop(){
+  clearInterval(fxLoopTimer);
+  fxLoopTimer=null;
+  if(document.getElementById('fxLoopToggle').checked){
+    triggerSelectedFx();
+    fxLoopTimer=setInterval(()=>{
+      if(currentTab==='fx')triggerSelectedFx();
+    },Math.max(450,Math.round(950/fxSpeed)));
+  }
+}
+
+let fxSeqTimers=[];
+function playAllWeaponFxSequence(){
+  fxSeqTimers.forEach(clearTimeout);
+  fxSeqTimers=[];
+  WEAPONS.forEach((w,idx)=>{
+    const t=setTimeout(()=>{
+      if(currentTab!=='fx')return;
+      fxSelectedWeapon=w.name;
+      initFxWeaponBar();
+      setDefaultTargetForWeapon(w.name);
+      renderFxBoard();
+      triggerSelectedFx(w.name);
+    },idx*Math.max(550,Math.round(820/fxSpeed)));
+    fxSeqTimers.push(t);
+  });
+}
+
+// Particle gallery
+let particleMode='ch0';
+let particleDemoRaf=null;
+function setParticlePreview(mode,btn){
+  particleMode=mode;
+  document.querySelectorAll('#particleModeBar .pill-btn').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  startParticlePreview();
+}
+
+function startParticlePreview(){
+  if(particleDemoRaf){cancelAnimationFrame(particleDemoRaf);particleDemoRaf=null;}
+  if(currentTab!=='fx')return;
+  const box=document.getElementById('particleBox');
+  const c=document.getElementById('particleDemoCanvas');
+  const cap=document.getElementById('particleCaption');
+  const ctx=c.getContext('2d');
+  const r=box.getBoundingClientRect();
+  c.width=Math.max(100,Math.ceil((r.width||460)/3));
+  c.height=Math.max(60,Math.ceil((r.height||210)/3));
+
+  const rand=(a,b)=>a+Math.random()*(b-a);
+  let pts=[],cfg=null;
+  if(particleMode.startsWith('ch')){
+    const idx=Number(particleMode.slice(2))||0;
+    cfg=SEASON_PARTICLE_PRESETS[idx];
+    box.style.background=cfg.bg;
+    cap.textContent=cfg.name;
+    pts=Array.from({length:cfg.count},(_,i)=>({
+      x:Math.random()*c.width,y:Math.random()*c.height,
+      vx:rand(cfg.vx[0],cfg.vx[1]),vy:rand(cfg.vy[0],cfg.vy[1]),
+      phase:Math.random()*Math.PI*2,speed:rand(0.03,0.07),
+      size:(cfg.shape==='snow'||cfg.shape==='gold')?(Math.random()<0.7?1:2):(Math.random()<0.65?2:1),
+      col:cfg.colors[i%cfg.colors.length]
+    }));
+  }else if(particleMode==='title'){
+    box.style.background='linear-gradient(180deg,#12202b,#1c303a)';
+    cap.textContent='タイトル画面：浮遊光パーティクル';
+    const colors=['#fff3a1','#ffd452','#ff9e42','#88f2ff','#c8ff9e'];
+    pts=Array.from({length:36},()=>({
+      x:Math.random()*c.width,y:Math.random()*c.height,
+      vx:(Math.random()-.5)*0.16,vy:-(0.12+Math.random()*0.28),
+      size:Math.random()<0.75?1:2,phase:Math.random()*Math.PI*2,
+      speed:0.03+Math.random()*0.05,col:colors[Math.floor(Math.random()*colors.length)]
+    }));
+  }else{
+    box.style.background='linear-gradient(145deg,#17241e,#293f32)';
+    cap.textContent='勝利モーダル：紙吹雪（Victory Confetti）';
+    const pal=['#d53b3b','#ffd859','#fff6bf','#66e8ff','#8ef09a','#ffffff'];
+    pts=Array.from({length:52},(_,i)=>({
+      x:Math.random()*c.width,y:Math.random()*c.height,
+      vx:(Math.random()-0.5)*0.45,vy:0.42+Math.random()*0.68,
+      w:Math.random()<0.6?2:3,h:Math.random()<0.6?2:1,
+      phase:Math.random()*Math.PI*2,speed:0.06+Math.random()*0.08,
+      col:pal[i%pal.length]
+    }));
+  }
+
+  const tick=()=>{
+    if(currentTab!=='fx'){particleDemoRaf=null;return;}
+    ctx.clearRect(0,0,c.width,c.height);
+    if(cfg){
+      for(const pt of pts){
+        pt.phase+=pt.speed;pt.x+=pt.vx+Math.sin(pt.phase)*cfg.sway;pt.y+=pt.vy;
+        if(pt.vy>0&&pt.y>c.height+3){pt.y=-3;pt.x=Math.random()*c.width;}
+        else if(pt.vy<0&&pt.y<-3){pt.y=c.height+3;pt.x=Math.random()*c.width;}
+        if(pt.x<-3)pt.x=c.width+2;else if(pt.x>c.width+3)pt.x=-2;
+        ctx.globalAlpha=cfg.alpha[0]+(cfg.alpha[1]-cfg.alpha[0])*(0.5+0.5*Math.sin(pt.phase*1.3));
+        ctx.fillStyle=pt.col;
+        const rx=Math.round(pt.x),ry=Math.round(pt.y);
+        if(cfg.shape==='petal'||cfg.shape==='leaf'){
+          const flip=Math.cos(pt.phase)>=0;ctx.fillRect(rx,ry,flip?pt.size:1,flip?1:pt.size);
+        }else if(cfg.shape==='gold'&&pt.size===2&&Math.sin(pt.phase*1.5)>0.6){
+          ctx.fillRect(rx-1,ry,3,1);ctx.fillRect(rx,ry-1,1,3);
+        }else{ctx.fillRect(rx,ry,pt.size,pt.size);}
+      }
+      ctx.globalAlpha=1;
+    }else if(particleMode==='title'){
+      for(const pt of pts){
+        pt.x+=pt.vx;pt.y+=pt.vy;pt.phase+=pt.speed;
+        if(pt.y<-4){pt.y=c.height+2;pt.x=Math.random()*c.width;}
+        if(pt.x<-4)pt.x=c.width+2;if(pt.x>c.width+4)pt.x=-2;
+        ctx.globalAlpha=0.25+0.65*(0.5+0.5*Math.sin(pt.phase));
+        ctx.fillStyle=pt.col;ctx.fillRect(Math.round(pt.x),Math.round(pt.y),pt.size,pt.size);
+      }
+      ctx.globalAlpha=1;
+    }else{
+      for(const pt of pts){
+        pt.phase+=pt.speed;pt.x+=pt.vx+Math.sin(pt.phase)*0.22;pt.y+=pt.vy;
+        if(pt.y>c.height+3){pt.y=-3;pt.x=Math.random()*c.width;}
+        if(pt.x<-3)pt.x=c.width+2;if(pt.x>c.width+3)pt.x=-2;
+        ctx.fillStyle=pt.col;
+        const flipH=Math.abs(Math.cos(pt.phase))<0.35?1:pt.h;
+        ctx.fillRect(Math.round(pt.x),Math.round(pt.y),pt.w,flipH);
+      }
+    }
+    particleDemoRaf=requestAnimationFrame(tick);
+  };
+  particleDemoRaf=requestAnimationFrame(tick);
+}
+
+let cutinTimer=null,noticeTimer=null;
+function triggerDemoCutin(){
+  const el=document.getElementById('demoCutin');
+  document.getElementById('demoCutinSm').textContent='ROUND 5';
+  document.getElementById('demoCutinBg').textContent='アレン のターン';
+  el.classList.add('show');
+  playSfx('turn_start');
+  clearTimeout(cutinTimer);
+  cutinTimer=setTimeout(()=>el.classList.remove('show'),950);
+}
+function triggerDemoNotice(text,color,sfxKey){
+  const el=document.getElementById('demoNotice');
+  el.textContent=text;
+  el.style.background=color;
+  el.classList.add('show');
+  if(sfxKey)playSfx(sfxKey);
+  clearTimeout(noticeTimer);
+  noticeTimer=setTimeout(()=>el.classList.remove('show'),1100);
+}
+
+/* =========================================================================
+   8. TAB 5: SOUND STUDIO & AUDIO ENGINE
+   ========================================================================= */
+let masterVolume=0.75;
+let isMuted=false;
+let sfxPlaybackRate=1.0;
+let sfxCategory='all';
+const audioState={}; // key -> {audio, duration, loaded, error, activeCount, lastPlayTime}
+let activePlayingList=[];
+let playAllTimer=null;
+let isPlayingAll=false;
+let seqTimers=[];
+
+// Use Web Audio Analyser only over HTTP/HTTPS (on file:// MediaElementAudioSourceNode can be silenced by browser CORS tainting)
+const CAN_USE_WEBAUDIO=(location.protocol==='http:'||location.protocol==='https:');
+let audioCtx=null,analyser=null,vizData=null,vizRaf=null;
+
+function ensureAudioContext(){
+  if(!CAN_USE_WEBAUDIO)return null;
+  if(!audioCtx){
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return null;
+    audioCtx=new AC();
+    analyser=audioCtx.createAnalyser();
+    analyser.fftSize=128;
+    analyser.connect(audioCtx.destination);
+    vizData=new Uint8Array(analyser.frequencyBinCount);
+  }
+  if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
+  return audioCtx;
+}
+
+function initAudioEntries(){
+  document.getElementById('vizModeNote').textContent=CAN_USE_WEBAUDIO
+    ?'リアルタイム周波数アナライザー有効 (HTTP)'
+    :'ローカル直接表示モード (file://) — 再生レベルアニメーション表示';
+
+  for(const def of SFX_DEFS){
+    const meta={duration:null,loaded:false,error:false,pool:[],cursor:0,lastPlayTime:0};
+    const probe=new Audio(def.src);
+    probe.preload='metadata';
+    probe.addEventListener('loadedmetadata',()=>{
+      meta.duration=probe.duration;
+      meta.loaded=true;
+      updateSfxCardMeta(def.key);
+    });
+    probe.addEventListener('error',()=>{
+      meta.error=true;
+      updateSfxCardMeta(def.key);
+    });
+    audioState[def.key]=meta;
+  }
+}
+
+function getPoolAudio(key){
+  const def=SFX_MAP[key];
+  const st=audioState[key];
+  if(!def||!st)return null;
+  if(!st.pool.length){
+    for(let i=0;i<def.pool;i++){
+      const a=new Audio(def.src);
+      a.preload='auto';
+      if(CAN_USE_WEBAUDIO){
+        try{
+          const ctx=ensureAudioContext();
+          if(ctx&&analyser){
+            const srcNode=ctx.createMediaElementSource(a);
+            srcNode.connect(analyser);
+          }
+        }catch(_){}
+      }
+      st.pool.push(a);
+    }
+  }
+  const a=st.pool[st.cursor%st.pool.length];
+  st.cursor=(st.cursor+1)%st.pool.length;
+  return a;
+}
+
+function playSfx(key,opts={}){
+  const def=SFX_MAP[key];
+  if(!def)return;
+  if(isMuted||masterVolume<=0)return;
+  if(CAN_USE_WEBAUDIO)ensureAudioContext();
+  const a=getPoolAudio(key);
+  if(!a)return;
+  const useGameVol=document.getElementById('sfxUseGameVol')?document.getElementById('sfxUseGameVol').checked:true;
+  const baseVol=useGameVol?def.vol:1.0;
+  const gain=Math.max(0,Math.min(1,baseVol*(opts.volMul??1)*masterVolume));
+  try{
+    a.pause();
+    a.currentTime=0;
+    a.volume=gain;
+    a.playbackRate=opts.rate||sfxPlaybackRate||1.0;
+    const p=a.play();
+    if(p&&typeof p.catch==='function')p.catch(()=>{});
+    audioState[key].lastPlayTime=performance.now();
+    activePlayingList.push({key,audio:a,start:performance.now(),estDur:(audioState[key].duration||0.45)/(a.playbackRate||1)});
+    const nowEl=document.getElementById('vizNow');
+    if(nowEl)nowEl.textContent=`${def.label} (${def.key}.ogg)`;
+    markSfxCardPlaying(key,a);
+  }catch(_){}
+}
+
+function markSfxCardPlaying(key,audioEl){
+  const card=document.getElementById('sfx-card-'+key);
+  const fill=document.getElementById('sfx-bar-'+key);
+  if(!card||!fill)return;
+  card.classList.add('playing');
+  const tick=()=>{
+    if(audioEl.paused||audioEl.ended){
+      fill.style.width='0%';
+      card.classList.remove('playing');
+      return;
+    }
+    const dur=audioEl.duration||0.5;
+    fill.style.width=Math.min(100,(audioEl.currentTime/dur)*100).toFixed(1)+'%';
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+function stopAllSfx(){
+  isPlayingAll=false;
+  clearTimeout(playAllTimer);
+  seqTimers.forEach(clearTimeout);
+  seqTimers=[];
+  const btn=document.getElementById('playAllSfxBtn');
+  if(btn)btn.textContent='▶ 全24種を順番に試聴';
+  for(const st of Object.values(audioState)){
+    for(const a of st.pool){try{a.pause();a.currentTime=0;}catch(_){}}
+  }
+  activePlayingList=[];
+  document.querySelectorAll('.sfx-card.playing').forEach(el=>el.classList.remove('playing'));
+  document.querySelectorAll('.sfx-bar-fill').forEach(el=>el.style.width='0%');
+  document.getElementById('vizNow').textContent='停止';
+}
+
+function togglePlayAllSfx(){
+  if(isPlayingAll){stopAllSfx();return;}
+  const list=getFilteredSfxDefs();
+  if(!list.length)return;
+  isPlayingAll=true;
+  document.getElementById('playAllSfxBtn').textContent='⏹ 連続試聴を停止';
+  let idx=0;
+  const next=()=>{
+    if(!isPlayingAll||idx>=list.length){
+      isPlayingAll=false;
+      document.getElementById('playAllSfxBtn').textContent='▶ 全24種を順番に試聴';
+      return;
+    }
+    const def=list[idx++];
+    playSfx(def.key);
+    const durMs=Math.max(420,Math.round(((audioState[def.key].duration||0.5)/sfxPlaybackRate)*1000)+260);
+    playAllTimer=setTimeout(next,durMs);
+  };
+  next();
+}
+
+function playSfxSequence(kind){
+  seqTimers.forEach(clearTimeout);
+  seqTimers=[];
+  const plan={
+    roulette:[
+      [0,'roulette_tick'],[90,'roulette_tick'],[190,'roulette_tick'],[310,'roulette_tick'],[460,'roulette_tick'],[650,'roulette_land']
+    ],
+    walk_gather:[
+      [0,'step'],[220,'step'],[440,'step'],[720,'gather']
+    ],
+    mountain_miss:[
+      [0,'step_mountain'],[300,'step_mountain'],[620,'gather_miss']
+    ],
+    craft_flow:[
+      [0,'ui_click'],[220,'craft'],[650,'discard']
+    ],
+    bow_ko:[
+      [0,'atk_bow'],[230,'hit'],[380,'ko']
+    ],
+    bomb_ko:[
+      [0,'tool_rope',{volMul:0.55}],[250,'atk_bomb'],[420,'ko']
+    ],
+    crown_win:[
+      [0,'crown'],[720,'victory']
+    ]
+  }[kind]||[];
+  for(const [ms,k,o] of plan){
+    seqTimers.push(setTimeout(()=>playSfx(k,o||{}),ms));
+  }
+}
+
+function setMasterVol(pct){
+  masterVolume=Math.max(0,Math.min(100,Number(pct)||0))/100;
+  document.getElementById('masterVolVal').textContent=Math.round(masterVolume*100)+'%';
+  renderSfxGrid();
+}
+function toggleMute(){
+  isMuted=!isMuted;
+  const btn=document.getElementById('muteBtn');
+  btn.textContent=isMuted?'🔇 OFF':'🔊 ON';
+  btn.className='btn sm '+(isMuted?'ghost':'gold');
+  if(!isMuted)playSfx('ui_click');
+}
+function setSfxRate(r,btn){
+  sfxPlaybackRate=r;
+  document.querySelectorAll('#sfxRateBar .pill-btn').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+}
+function setSfxCat(cat,btn){
+  sfxCategory=cat;
+  document.querySelectorAll('#sfxCatBar .pill-btn').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  renderSfxGrid();
+}
+
+function getFilteredSfxDefs(){
+  const q=(document.getElementById('sfxSearch').value||'').trim().toLowerCase();
+  return SFX_DEFS.filter(d=>{
+    if(sfxCategory!=='all'&&d.cat!==sfxCategory)return false;
+    if(!q)return true;
+    return d.key.toLowerCase().includes(q)||d.label.toLowerCase().includes(q)||d.desc.toLowerCase().includes(q);
+  });
+}
+
+const CAT_LABELS={ui:'UI・進行',move:'移動・道具',gather:'採取・作成',attack:'攻撃',event:'ヒット・勝利'};
+
+function renderSfxGrid(){
+  const grid=document.getElementById('sfxGrid');
+  const list=getFilteredSfxDefs();
+  const useGameVol=document.getElementById('sfxUseGameVol').checked;
+  if(!list.length){
+    grid.innerHTML='<div style="color:var(--ink-dim);font-size:13px;padding:12px">該当する効果音がありません。</div>';
+    return;
+  }
+  grid.innerHTML=list.map(d=>{
+    const st=audioState[d.key]||{};
+    const effVol=Math.round((useGameVol?d.vol:1)*masterVolume*100);
+    const durText=st.error?'読込エラー':(st.duration!=null?st.duration.toFixed(2)+'s':'--');
+    return (
+      `<div id="sfx-card-${d.key}" class="sfx-card ${st.error?'error':''}">`+
+        `<div class="sfx-head">`+
+          `<div><div class="sfx-title">${d.label}</div><div class="sfx-key">${d.key}.ogg</div></div>`+
+          `<span class="sfx-cat">${CAT_LABELS[d.cat]}</span>`+
+        `</div>`+
+        `<div class="sfx-desc">${d.desc}</div>`+
+        `<div class="sfx-meta-row">`+
+          `<span>設定vol: ${Math.round(d.vol*100)}% (実効 ${effVol}%)</span>`+
+          `<span id="sfx-dur-${d.key}">長さ: ${durText} / pool:${d.pool}</span>`+
+        `</div>`+
+        `<div class="sfx-bar-track"><div id="sfx-bar-${d.key}" class="sfx-bar-fill"></div></div>`+
+        `<div class="sfx-actions">`+
+          `<button class="btn sm primary" style="flex:1;justify-content:center" onclick="playSfx('${d.key}')">▶ 再生</button>`+
+          `<button class="btn sm ghost" title="ピッチ高めで再生" onclick="playSfx('${d.key}',{rate:1.25})">×1.25</button>`+
+          `<button class="btn sm ghost" title="ピッチ低めで再生" onclick="playSfx('${d.key}',{rate:0.8})">×0.8</button>`+
+        `</div>`+
+      `</div>`
+    );
+  }).join('');
+}
+
+function updateSfxCardMeta(key){
+  const el=document.getElementById('sfx-dur-'+key);
+  const card=document.getElementById('sfx-card-'+key);
+  const st=audioState[key];
+  const def=SFX_MAP[key];
+  if(!el||!st||!def)return;
+  if(st.error){
+    el.textContent='読込エラー';
+    if(card)card.classList.add('error');
+  }else if(st.duration!=null){
+    el.textContent=`長さ: ${st.duration.toFixed(2)}s / pool:${def.pool}`;
+  }
+}
+
+function startVizLoop(){
+  if(vizRaf)return;
+  const cv=document.getElementById('vizCanvas');
+  const ctx=cv.getContext('2d');
+  const draw=now=>{
+    if(currentTab!=='sound'){vizRaf=null;return;}
+    const w=cv.width,h=cv.height;
+    ctx.fillStyle='#070d0a';
+    ctx.fillRect(0,0,w,h);
+    // Subtle center line
+    ctx.fillStyle='#192a20';
+    ctx.fillRect(0,Math.floor(h/2),w,1);
+
+    if(CAN_USE_WEBAUDIO&&analyser&&vizData){
+      analyser.getByteFrequencyData(vizData);
+      const bars=40;
+      const bw=Math.floor((w-16)/bars);
+      for(let i=0;i<bars;i++){
+        const v=vizData[i]/255;
+        const bh=Math.max(2,Math.round(v*(h-12)));
+        ctx.fillStyle=v>0.65?'#ffd859':(v>0.3?'#4ad88d':'#2a6e4c');
+        ctx.fillRect(8+i*bw,h-6-bh,bw-2,bh);
+      }
+    }else{
+      // Fallback animated envelope meter for file://
+      activePlayingList=activePlayingList.filter(it=>(now-it.start)<Math.max(280,it.estDur*1000));
+      let energy=0;
+      for(const it of activePlayingList){
+        const p=(now-it.start)/Math.max(280,it.estDur*1000);
+        energy=Math.max(energy,Math.sin(Math.min(1,p)*Math.PI));
+      }
+      const bars=40;
+      const bw=Math.floor((w-16)/bars);
+      for(let i=0;i<bars;i++){
+        const wave=0.35+0.65*Math.abs(Math.sin(now*0.015+i*0.42));
+        const v=energy*wave;
+        const bh=Math.max(2,Math.round(v*(h-14)));
+        ctx.fillStyle=v>0.65?'#ffd859':(v>0.25?'#4ad88d':'#1f4733');
+        ctx.fillRect(8+i*bw,h-6-bh,bw-2,bh);
+      }
+    }
+    vizRaf=requestAnimationFrame(draw);
+  };
+  vizRaf=requestAnimationFrame(draw);
+}
+
+/* =========================================================================
+   9. INITIALIZE
+   ========================================================================= */
+function init(){
+  initTileThemeBar();
+  renderTileGrid();
+  renderTileInspector();
+  renderMiniBoard();
+  syncBoardPreviewEnv();
+
+  renderCharGrid();
+  renderCharInspector();
+
+  renderWeaponsAndIcons();
+
+  initFxWeaponBar();
+  setDefaultTargetForWeapon(fxSelectedWeapon);
+  renderFxBoard();
+
+  initAudioEntries();
+  renderSfxGrid();
+
+  window.addEventListener('resize',()=>{
+    if(currentTab==='tiles')syncBoardPreviewEnv();
+    if(currentTab==='weapons')syncTitlePreview();
+    if(currentTab==='fx')startParticlePreview();
+  });
+}
+init();
+</script>
+</body>
+</html>

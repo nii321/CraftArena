@@ -1,0 +1,19 @@
+{
+  "adaptiveRollout": 1,
+  "rolloutTopK": 8,
+  "rolloutBudget": 64,
+  "rolloutCount": 8,
+  "rolloutMinPerCand": 2,
+  "rolloutMaxPerCand": 24,
+  "rolloutHorizon": 6,
+  "ucbC": 14,
+  "pruneMinSamples": 3,
+  "pruneZ": 1.65,
+  "pruneSigmaFloor": 8,
+  "heuristicPrior": 0.12,
+  "timeBudgetMs": 220,
+  "duelTopK": 8,
+  "duelUse2ndPly": 1,
+  "duel2ndPlyRolls": 4,
+  "duelPrior": 0.08
+}
