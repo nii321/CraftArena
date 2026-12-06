@@ -1,0 +1,15 @@
+Sound Effects Credits
+=====================
+Most sound effects in this directory are sourced from Kenney (https://kenney.nl)
+under the Creative Commons Zero (CC0 1.0 Universal / Public Domain) license:
+- RPG Audio
+- Impact Sounds
+- Interface Sounds
+- Music Jingles (8-Bit)
+- Digital Audio
+- Sci-Fi Sounds
+
+victory.ogg:
+- "Classic fanfare lick" (fanfare_4.ogg) by fvcalderan via OpenGameArt.org
+  (https://opengameart.org/content/classic-fanfare-lick)
+  License: CC0 1.0 Universal (Public Domain)
