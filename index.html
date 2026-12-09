@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>素材サバイバル 4人対戦版</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2410,6 +2410,688 @@ body.story-env-4 .cell.crown{box-shadow:inset 0 0 12px rgba(255,226,102,.85)}
 @media(max-width:480px){
   .mode-switch,.crown-pick-grid{grid-template-columns:1fr}
 }
+/* ===== Dedicated Zero-Scroll Mobile UI ===== */
+button,.cell,.m-pchip,.m-res-bar,.m-ticker{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#mHeader,#mPlayerStrip,#mResBar,#mControlDock{display:none}
+.m-board-stage-wrap{display:contents}
+
+/* Mobile Sheet & Craft Modal shared styles */
+.modal.mobile-sheet-modal,.modal.mobile-craft-modal,.modal.mobile-menu-modal{
+  padding:10px;
+  align-items:end;
+}
+.modal.mobile-sheet-modal .dialog,
+.modal.mobile-craft-modal .dialog,
+.modal.mobile-menu-modal .dialog{
+  max-width:520px;
+  width:100%;
+  max-height:86dvh;
+  padding:12px 13px calc(12px + env(safe-area-inset-bottom,0px));
+  border-radius:14px 14px 8px 8px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  animation:mSheetUp .18s cubic-bezier(.2,.85,.3,1) both;
+}
+@keyframes mSheetUp{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.m-sheet-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:8px;flex:none;
+}
+.m-sheet-head h2{margin:0;font-size:16px;display:flex;align-items:center;gap:6px}
+.m-sheet-close{
+  border:0;border-radius:8px;padding:6px 11px;font-size:12px;font-weight:800;
+  background:#647267;color:#fff;cursor:pointer;
+}
+.m-sheet-tabs{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:5px;
+  margin-bottom:9px;flex:none;
+}
+.m-sheet-tab{
+  border:1.5px solid #c5b99b;border-radius:8px;padding:7px 4px;
+  background:#ebe3cc;color:#333d35;font-size:12px;font-weight:800;
+  cursor:pointer;text-align:center;white-space:nowrap;
+}
+.m-sheet-tab.active{
+  background:#2d593e;border-color:#1e3f2b;color:#fff8dc;
+  box-shadow:0 2px 6px rgba(0,0,0,.18);
+}
+.m-sheet-body{
+  flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+}
+.m-sheet-players{
+  display:grid;grid-template-columns:1fr 1fr;gap:7px;
+}
+.m-sheet-players .pcard{padding:8px 9px;border-left-width:5px}
+.m-sheet-players .pcard-name{font-size:12.5px}
+.m-sheet-players .pcard-hp{padding:3px 6px;margin-bottom:5px}
+.m-sheet-players .pcard-hp-hearts{font-size:14px}
+.m-sheet-players .item-chip{font-size:10.5px;padding:2px 5px}
+.m-sheet-players .pcard.focused-pick{box-shadow:0 0 0 3px #d8a62a,0 4px 12px rgba(0,0,0,.22)}
+.m-menu-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;
+}
+.m-menu-btn{
+  border:0;border-radius:10px;padding:12px 10px;font-size:13px;font-weight:800;
+  background:#355b43;color:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.m-menu-btn.sub{background:#5d6b61}
+.m-menu-btn.gold{background:#a77a13}
+.m-menu-btn.danger{background:#9d3d32}
+.m-menu-sfx{
+  display:flex;align-items:center;gap:10px;
+  background:#ebe3cc;border:1px solid #cfc3a4;border-radius:10px;
+  padding:9px 11px;
+}
+.m-menu-sfx input[type="range"]{flex:1;accent-color:#a77a13;height:24px}
+
+/* Mobile Craft Sheet */
+.m-craft-res-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:4px;
+  background:#ebe3cc;border:1px solid #cfc3a4;border-radius:8px;
+  padding:6px 8px;margin-bottom:7px;flex:none;flex-wrap:wrap;
+}
+.m-craft-res-chips{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.m-craft-res-pill{
+  display:inline-flex;align-items:center;gap:3px;
+  font-size:11px;font-weight:800;padding:2px 6px;border-radius:5px;
+  background:#fbf7ea;border:1px solid #cbc0a4;color:#243128;
+}
+.m-craft-res-pill.zero{opacity:.48}
+.m-craft-cap{font-size:11px;font-weight:800;color:#4f4739}
+.m-craft-cap.over{color:#b63226}
+.m-craft-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+}
+.m-craft-item{
+  border:2px solid #c5b89a;border-radius:9px;padding:6px 5px;
+  background:#ece4cd;color:#233027;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  text-align:center;position:relative;transition:transform .08s,filter .1s;
+}
+.m-craft-item.can{
+  background:linear-gradient(180deg,#eef8ec 0%,#d7eed7 100%);
+  border-color:#2f7d4c;box-shadow:0 2px 0 #1f5432;
+}
+.m-craft-item.can:active{transform:translateY(1px)}
+.m-craft-item:disabled{opacity:.46;cursor:not-allowed}
+.m-craft-art{
+  width:32px;height:32px;border-radius:6px;background:#1f3026;
+  border:1.5px solid #2b2117;display:grid;place-items:center;
+  font-size:18px;line-height:1;
+}
+.m-craft-art-img{
+  width:26px;height:26px;background-size:contain;background-position:center;
+  background-repeat:no-repeat;image-rendering:pixelated;
+}
+.m-craft-name{font-size:12px;font-weight:900;line-height:1.15;color:#1f2c23}
+.m-craft-stat{font-size:9.5px;font-weight:700;color:#5c4d3b;line-height:1.1}
+.m-craft-cost{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:1px}
+.m-craft-cost span{
+  font-size:9.5px;font-weight:800;padding:1px 4px;border-radius:4px;
+  background:#fffaf0;border:1px solid #cfc2a4;color:#2a342c;
+}
+.m-craft-cost span.lack{background:#f7e2de;border-color:#d89c92;color:#992b21}
+.m-craft-over-tag{
+  position:absolute;top:2px;right:3px;font-size:8.5px;font-weight:900;
+  padding:1px 4px;border-radius:4px;background:#b93829;color:#fff;
+}
+
+/* ===== Active Mobile Breakpoint (Portrait phones <= 820px & Landscape phones <= 520px height) ===== */
+@media (max-width:820px), (max-height:520px) and (orientation:landscape) and (max-width:960px){
+  html,body{
+    height:100dvh;
+    width:100vw;
+    overflow:hidden;
+    overscroll-behavior:none;
+    margin:0;
+    padding:0;
+  }
+  header,
+  .arena-left,
+  .arena-right,
+  .control-dock{
+    display:none!important;
+  }
+  .app{
+    display:block;
+    width:100%;
+    height:100dvh;
+    max-width:none;
+    padding:0;
+    margin:0;
+    overflow:hidden;
+  }
+  .arena-center{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto auto minmax(0,1fr) auto;
+    width:100%;
+    max-width:100vw;
+    height:100dvh;
+    gap:3px;
+    padding:calc(3px + env(safe-area-inset-top,0px)) 4px calc(4px + env(safe-area-inset-bottom,0px));
+    overflow:hidden;
+  }
+
+  /* 1. Mobile Top HUD Bar */
+  #mHeader{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:6px;
+    background:#0e1712ee;
+    border:1px solid #3c5444;
+    border-radius:10px;
+    padding:4px 7px;
+    min-height:36px;
+    min-width:0;
+    max-width:100%;
+    overflow:hidden;
+  }
+  .m-hud-left{
+    display:flex;align-items:center;gap:6px;min-width:0;flex:1;
+  }
+  .m-turn-dot{
+    width:11px;height:11px;border-radius:50%;flex:none;
+    border:2px solid #fff;box-shadow:0 0 6px rgba(255,255,255,.35);
+  }
+  .m-turn-name{
+    font-family:"DotGothic16",system-ui,sans-serif;
+    font-size:14px;font-weight:800;color:#fff8e6;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .m-hud-pill{
+    font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:6px;
+    background:#24382c;color:#f7d77f;border:1px solid #496653;white-space:nowrap;flex:none;
+  }
+  .m-hud-pill.real{background:#9b6d11;color:#fff8dc;border-color:#f0cf6e}
+  .m-hud-pill.crown-soon{background:#7d5d14;color:#ffe97a;border-color:#ffd859}
+  .m-hud-right{display:flex;align-items:center;gap:4px;flex:none}
+  .m-icon-btn{
+    border:1px solid #496653;border-radius:8px;
+    background:#213529;color:#f5edd6;
+    height:30px;min-width:32px;padding:0 7px;
+    font-size:12px;font-weight:800;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;gap:3px;
+  }
+  .m-icon-btn:active{filter:brightness(1.2);transform:scale(.96)}
+  .m-icon-btn.accent{background:#8b6414;border-color:#e5bd5a;color:#fffdf0}
+
+  /* 2. Mobile 4-Player Status Strip */
+  #mPlayerStrip{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:3px;
+    min-width:0;
+    max-width:100%;
+    overflow:hidden;
+  }
+  .m-pchip{
+    background:#f4eedb;
+    color:#233027;
+    border-radius:8px;
+    border:1.5px solid #2c3e32;
+    border-top:3.5px solid var(--pcol,#888);
+    padding:3px 4px;
+    display:flex;
+    flex-direction:column;
+    gap:1px;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+    min-width:0;
+    transition:transform .1s,box-shadow .12s;
+  }
+  .m-pchip.active{
+    background:#fffbe9;
+    border-color:var(--pcol,#30844e);
+    box-shadow:0 0 0 2px #ffd859,0 3px 10px rgba(0,0,0,.35);
+  }
+  .m-pchip.dead{
+    opacity:.42;
+    filter:grayscale(.75);
+  }
+  .m-pchip-top{
+    display:flex;align-items:center;gap:3px;min-width:0;
+  }
+  .m-pchip-sprite{
+    width:15px;height:15px;flex:none;
+    background-size:contain;background-position:center;background-repeat:no-repeat;
+    image-rendering:pixelated;
+  }
+  .m-pchip-name{
+    font-size:10.5px;font-weight:900;line-height:1.1;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;
+  }
+  .m-pchip-mid{
+    display:flex;align-items:center;justify-content:space-between;gap:2px;
+    line-height:1;
+  }
+  .m-pchip-hearts{font-size:11px;letter-spacing:-1px;white-space:nowrap}
+  .m-pchip-pos{
+    font-size:9px;font-weight:800;color:#4a4337;
+    background:#e4dcc3;padding:1px 3px;border-radius:3px;
+  }
+  .m-pchip-gear{
+    display:flex;align-items:center;justify-content:space-between;gap:2px;
+    font-size:9px;font-weight:800;color:#554d3e;line-height:1.15;
+    white-space:nowrap;overflow:hidden;
+  }
+  .m-pchip-gear span{overflow:hidden;text-overflow:ellipsis}
+
+  /* 3. Mobile Current Player Resource Bar */
+  #mResBar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:4px;
+    background:#17271eee;
+    border:1px solid #3f5a48;
+    border-radius:8px;
+    padding:3px 6px;
+    cursor:pointer;
+    min-height:24px;
+    min-width:0;
+    max-width:100%;
+    overflow:hidden;
+  }
+  .m-res-items{
+    display:flex;align-items:center;gap:3px;flex:1;min-width:0;
+    justify-content:space-between;
+  }
+  .m-res-item{
+    display:inline-flex;align-items:center;gap:2px;
+    font-size:10.5px;font-weight:800;color:#f5edd6;white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .m-res-item.zero{opacity:.62}
+  .m-res-item.maxed{color:#ffe066}
+  .m-res-dot{
+    width:6px;height:6px;border-radius:2px;flex:none;
+    box-shadow:0 0 0 1px rgba(0,0,0,.45);
+  }
+  .m-res-lbl{font-size:9px;color:#c9d6cc;font-weight:700}
+  .m-res-bag{
+    font-size:9.5px;font-weight:800;color:#ffe69b;
+    background:#263d2f;border:1px solid #4d6a57;border-radius:5px;
+    padding:1px 4px;white-space:nowrap;flex:none;
+  }
+  .m-res-bag.over{background:#9d3d32;border-color:#ff9e8f;color:#fff}
+
+  /* 4. Mobile Board Area (exact dynamic square, zero overflow) */
+  .m-board-stage-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:0;
+    min-width:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+  }
+  .boardWrap{
+    padding:4px;
+    border-width:2px;
+    border-radius:8px;
+    box-shadow:0 0 0 1.5px #c9ab67,0 4px 16px rgba(0,0,0,.45);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    flex:none;
+  }
+  .board-stage{
+    width:100%;
+    height:100%;
+  }
+  .board{
+    grid-template-columns:15px repeat(13,minmax(0,1fr));
+    grid-template-rows:15px repeat(13,minmax(0,1fr));
+    gap:1px;
+    width:100%;
+    height:100%;
+    min-width:0;
+    aspect-ratio:auto;
+  }
+  .board .label{
+    font-size:7px;
+    letter-spacing:0;
+  }
+  .cell{
+    border-radius:2px;
+  }
+  .cell .coord{display:none}
+  .mountain-label{
+    font-size:7px;
+    line-height:1.05;
+    padding:0 2px;
+    bottom:0;right:0;
+    border-width:1px;
+  }
+  .token-sprite{
+    width:92%;height:92%;max-width:none;max-height:none;
+  }
+  .tokens.multi .token-sprite{
+    width:48%;height:48%;max-width:none;max-height:none;
+  }
+  .token-badge{
+    width:11px;height:11px;font-size:6px;right:-1px;bottom:-1px;
+  }
+  .tokens.multi .token-badge{
+    width:8px;height:8px;font-size:5px;
+  }
+  .cell.current{
+    box-shadow:inset 0 0 0 2.5px #fff8d6,0 0 0 1.5px #1c140a;
+  }
+  .cell.reachable{
+    box-shadow:inset 0 0 0 2.5px #57f29b,inset 0 0 8px rgba(87,242,155,.5);
+  }
+  .cell.rope-reachable{
+    box-shadow:inset 0 0 0 2.5px #4cd8ff,inset 0 0 8px rgba(76,216,255,.55);
+  }
+  .crown-gauge{border-width:2px}
+
+  /* 5. Mobile Context-Aware Bottom Control Dock */
+  #mControlDock{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    background:#f4eedb;
+    color:#233027;
+    border-radius:12px;
+    border:2px solid #2b2117;
+    box-shadow:0 0 0 1.5px #d7be7a,0 4px 16px rgba(0,0,0,.4);
+    padding:6px 8px;
+    flex:none;
+    min-width:0;
+    max-width:100%;
+    overflow:hidden;
+  }
+  .m-ticker{
+    display:flex;align-items:center;justify-content:space-between;gap:6px;
+    background:#1c2d22;color:#eaf1ec;
+    border-radius:6px;padding:3px 8px;
+    font-size:11px;line-height:1.25;cursor:pointer;
+    min-width:0;max-width:100%;overflow:hidden;
+  }
+  .m-ticker-text{
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;
+  }
+  .m-ticker-phase{
+    font-size:10px;font-weight:800;padding:1px 6px;border-radius:4px;
+    background:#375e45;color:#fff8d6;flex:none;white-space:nowrap;
+  }
+  .m-dock-body{
+    display:flex;align-items:center;gap:7px;height:98px;
+  }
+  /* Roll Phase */
+  .m-roll-wrap{
+    display:flex;flex-direction:column;gap:5px;width:100%;justify-content:center;
+  }
+  .m-big-cta{
+    width:100%;border:0;border-radius:10px;padding:13px 12px;
+    font-family:"DotGothic16",system-ui,sans-serif;
+    font-size:18px;font-weight:900;letter-spacing:.05em;
+    color:#fffdf2;cursor:pointer;
+    background:linear-gradient(180deg,#d89a25 0%,#b06716 100%);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.32),0 3px 0 #6e3e0c;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .m-big-cta:active{transform:translateY(2px);box-shadow:0 1px 0 #6e3e0c}
+  .m-big-cta.green{
+    background:linear-gradient(180deg,#347b4e 0%,#245938 100%);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 3px 0 #153621;
+  }
+  .m-big-cta.danger{
+    background:linear-gradient(180deg,#c94336 0%,#982a20 100%);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 3px 0 #5c1711;
+  }
+  .m-sub-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .m-sub-btn{
+    border:1.5px solid #bfb394;border-radius:8px;padding:6px 8px;
+    background:#e8e0c8;color:#27342b;font-size:11.5px;font-weight:800;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:4px;
+  }
+  /* Move Phase: D-Pad + Tools */
+  .m-move-grid{
+    display:grid;
+    grid-template-columns:minmax(142px,158px) 1fr;
+    gap:7px;
+    width:100%;
+    align-items:center;
+  }
+  .m-dpad{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    grid-template-rows:repeat(3,30px);
+    gap:3px;
+    align-items:stretch;
+  }
+  .m-dir-btn{
+    border:1.5px solid #233b2c;border-radius:7px;
+    background:#2f6c47;color:#fffdf2;
+    font-size:12px;font-weight:900;line-height:1;
+    cursor:pointer;padding:0 2px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    box-shadow:0 2px 0 #183623;
+  }
+  .m-dir-btn:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+  .m-dir-btn.rope{
+    background:#217a9c;border-color:#154e66;box-shadow:0 2px 0 #103c4f;
+  }
+  .m-dir-btn:disabled{
+    background:#d6ceb7;border-color:#bab199;color:#857d6e;
+    box-shadow:none;opacity:.55;cursor:not-allowed;
+  }
+  .m-dir-sub{font-size:8.5px;font-weight:800;line-height:1;opacity:.92}
+  .m-dpad-center{
+    border-radius:7px;background:#e4dcc3;border:1.5px solid #bfb395;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    line-height:1;color:#243128;
+  }
+  .m-dpad-center b{font-size:15px;font-family:"DotGothic16",monospace;color:#1e5c37}
+  .m-dpad-center small{font-size:8px;font-weight:800;color:#5e5546}
+  .m-move-side{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:5px;
+    align-content:center;
+  }
+  .m-act-btn{
+    border:0;border-radius:8px;padding:8px 6px;
+    font-size:12px;font-weight:800;color:#fff;cursor:pointer;
+    background:#355b43;
+    display:flex;align-items:center;justify-content:center;gap:4px;
+    min-height:38px;line-height:1.15;text-align:center;
+  }
+  .m-act-btn:disabled{opacity:.38;cursor:not-allowed}
+  .m-act-btn.gold{background:#b57b16}
+  .m-act-btn.cyan{background:#237596}
+  .m-act-btn.sub{background:#647267}
+  .m-act-btn.danger{background:#b5362b}
+  .m-act-btn.pulse{
+    box-shadow:0 0 0 2px #ffd859,0 3px 10px rgba(196,55,45,.42);
+    animation:atkBtnPulse 1.4s ease-in-out infinite;
+  }
+  .m-act-btn.span2{grid-column:1/-1}
+
+  /* Action Phase */
+  .m-action-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:6px;
+    width:100%;
+    align-content:center;
+  }
+  .m-action-grid.three{grid-template-columns:1fr 1fr 1fr}
+  .m-action-grid .m-act-btn{min-height:54px;font-size:13.5px;padding:8px 6px}
+  .m-badge{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:17px;height:17px;padding:0 4px;border-radius:999px;
+    background:#fff4cc;color:#8f2119;font-size:10.5px;font-weight:900;
+  }
+  .m-badge.green{background:#d7f7e0;color:#17592d}
+
+  /* CPU Turn Dock */
+  .m-cpu-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    width:100%;
+  }
+  .m-cpu-info{
+    display:flex;align-items:center;gap:8px;min-width:0;flex:1;
+  }
+  .m-cpu-avatar{
+    width:38px;height:38px;border-radius:8px;background:#1f3026;
+    border:2px solid var(--pcol,#888);display:grid;place-items:center;flex:none;
+  }
+  .m-cpu-avatar-img{
+    width:30px;height:30px;background-size:contain;background-position:center;
+    background-repeat:no-repeat;image-rendering:pixelated;
+    animation:heroBob .8s steps(2,end) infinite;
+  }
+  .m-cpu-txt{min-width:0}
+  .m-cpu-txt b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .m-cpu-txt small{display:block;font-size:11px;color:#5c5445}
+  .m-cpu-btns{display:flex;gap:5px;flex:none}
+  .m-cpu-btns .m-act-btn{min-height:36px;padding:6px 9px;font-size:11.5px}
+
+  /* Real-Mode Human Move Dock */
+  .m-real-wrap{display:flex;flex-direction:column;gap:5px;width:100%;justify-content:center}
+  .m-real-hint{font-size:11.5px;font-weight:800;color:#275938;text-align:center}
+  .m-real-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+  .m-real-btns .m-act-btn{min-height:42px;font-size:11.5px;padding:6px 4px}
+
+  /* Notices & Cutin on mobile */
+  .cutin{padding:14px 8px;top:40%}
+  .cutin .big{font-size:22px}
+  .cutin .small{font-size:12px}
+  .game-notice{min-width:210px;max-width:90vw;padding:12px 16px;font-size:20px;top:26%}
+
+  /* Title Screen Mobile Zero-Scroll */
+  .title-screen{
+    height:100dvh;
+    padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px));
+  }
+  .title-corner-bar{display:none}
+  .title-top{margin-top:4px}
+  .title-emblem{width:40px;height:28px;margin-bottom:4px}
+  .title-kicker{font-size:9px;margin-bottom:4px}
+  .title-logo-shadow,.title-logo-fill{font-size:clamp(30px,9.5vw,52px)}
+  .title-subtitle-ribbon{margin-top:6px;padding:4px 10px;font-size:11px;gap:6px;letter-spacing:.08em}
+  .title-menu-box{padding:10px 10px 9px}
+  .title-menu-grid{grid-template-columns:1fr 1fr;gap:7px}
+  .title-menu-grid .pixel-btn.story{grid-column:1/-1}
+  .title-menu-grid .pixel-btn.primary,
+  .title-menu-grid .pixel-btn.continue,
+  .title-menu-grid .pixel-btn.spectate,
+  .title-menu-grid .pixel-btn.rules{grid-column:auto}
+  .pixel-btn{font-size:14px;padding:11px 8px;gap:5px}
+  .pixel-btn .cursor-tri{display:none}
+  .title-menu-foot{margin-top:7px;padding-top:6px;font-size:10.5px;justify-content:center;text-align:center}
+  .title-menu-foot>span:last-child{display:none}
+
+  /* Existing Modals Mobile Fit */
+  .modal{padding:8px;overflow:hidden}
+  .dialog{
+    padding:12px 11px;
+    width:100%;
+    max-width:calc(100vw - 16px);
+    max-height:calc(100dvh - 16px);
+    overflow-x:hidden;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .dialog h2{font-size:16px;margin-bottom:6px}
+  .mode-switch{gap:6px;margin-bottom:7px}
+  .mode-btn{padding:6px 8px}
+  .mode-btn b{font-size:12px}
+  .mode-btn small{font-size:10px}
+  .setup-grid{gap:4px;margin-bottom:6px}
+  .setup-grid button{padding:6px 2px;font-size:10.5px}
+  .setup-slots{gap:4px;margin:6px 0}
+  .setup-row{
+    grid-template-columns:30px minmax(0,1fr) minmax(0,1.2fr);
+    gap:5px;padding:5px 6px;font-size:11.5px;min-width:0;
+  }
+  .setup-row input[type="text"],.setup-row select{
+    padding:5px 5px;font-size:11.5px;min-width:0;width:100%;max-width:100%;
+  }
+  .setup-bar{margin:5px 0 7px;font-size:11px;gap:5px}
+  .modal.attack-modal .dialog{padding:12px 13px;max-height:88dvh}
+  .atk-modal-head h2{font-size:16px}
+  .atk-step-label{margin:7px 0 4px;font-size:11.5px}
+  .atk-step-label small{display:none}
+  .atk-weapon-grid{grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px;margin-bottom:7px}
+  .atk-weapon-card{padding:7px 5px 6px;gap:3px}
+  .atk-weapon-key{display:none}
+  .atk-weapon-art{width:44px;height:44px;margin-top:10px}
+  .atk-weapon-art-img{width:36px;height:36px}
+  .atk-weapon-name{font-size:12px}
+  .atk-weapon-meta{font-size:9.5px}
+  .atk-weapon-desc{font-size:10.5px;padding:5px 7px;gap:7px;margin-bottom:6px}
+  .atk-weapon-desc-mini{width:32px;height:32px;flex:0 0 32px}
+  .atk-target-grid{grid-template-columns:1fr;gap:6px;margin-bottom:8px}
+  .atk-target-card{padding:7px 8px}
+  .atk-target-hero{width:34px;height:34px;flex:0 0 34px}
+  .atk-target-hero-img{width:28px;height:28px}
+  .atk-bomb-grid{gap:6px;margin-bottom:8px}
+  .atk-bomb-card{padding:7px 8px}
+  .atk-modal-foot{padding-top:7px}
+  .modal.recipe-modal .dialog,.modal.help-modal .dialog{padding:13px 12px}
+  .recipe-scroll,.help-scroll{max-height:66dvh}
+  .recipe-row{grid-template-columns:38px 38px 1fr;gap:7px;padding:7px 8px}
+  .recipe-mini,.recipe-weapon-art{width:38px;height:38px}
+  .recipe-mini svg,.recipe-weapon-art-img{width:32px;height:32px}
+  .recipe-name{font-size:12.5px}
+  .recipe-desc{font-size:11px}
+  .resource-grid{grid-template-columns:repeat(3,1fr)}
+  .modal.story-modal .dialog,.modal.victory-modal .dialog{padding:13px 13px 12px;max-height:88dvh}
+  .victory-hero-frame{width:70px;height:70px}
+  .victory-hero-img{width:54px;height:54px}
+  .victory-title{font-size:22px}
+  .story-px-btn{font-size:12.5px;padding:8px 10px}
+  .story-px-btn.gold{font-size:13.5px;padding:9px 13px}
+  .story-actions{gap:6px}
+  .real-dice-btn{padding:8px 4px}
+  .real-dice-num{font-size:24px}
+  .real-opt-row{flex-wrap:wrap;font-size:12px;padding:7px 8px}
+  .dir-pad{gap:6px;margin:8px 0 10px}
+  .dir-btn{padding:8px 4px;font-size:13.5px}
+}
+
+/* Landscape Mobile Override (Board on Left, HUD + Controls on Right — Zero Scroll!) */
+@media (max-height:520px) and (orientation:landscape) and (max-width:960px){
+  .arena-center{
+    grid-template-columns:auto minmax(230px,1fr);
+    grid-template-rows:auto auto auto minmax(0,1fr);
+    column-gap:6px;
+    row-gap:3px;
+    padding:4px calc(6px + env(safe-area-inset-right,0px)) 4px calc(6px + env(safe-area-inset-left,0px));
+  }
+  .m-board-stage-wrap{
+    grid-column:1;
+    grid-row:1 / -1;
+    width:auto;
+    height:100%;
+  }
+  #mHeader{grid-column:2;grid-row:1}
+  #mPlayerStrip{grid-column:2;grid-row:2}
+  #mResBar{grid-column:2;grid-row:3}
+  #mControlDock{grid-column:2;grid-row:4;justify-content:space-between;min-height:0}
+  .m-dock-body{flex:1;height:auto;align-items:center;min-height:0}
+  .m-dpad{grid-template-rows:repeat(3,28px)}
+  .m-action-grid .m-act-btn{min-height:42px;font-size:12.5px}
+  .title-screen{flex-direction:row;gap:14px;justify-content:center;align-items:center}
+  .title-top{margin-top:0;flex:0 0 42%}
+  .title-bottom{flex:1;max-width:440px}
+  .title-logo-shadow,.title-logo-fill{font-size:clamp(26px,4.8vw,42px)}
+  .title-menu-foot{display:none}
+}
 </style></head>
 <body>
 <div id="titleScreen" class="title-screen" role="dialog" aria-label="タイトル画面">
@@ -2557,7 +3239,13 @@ body.story-env-4 .cell.crown{box-shadow:inset 0 0 12px rgba(255,226,102,.85)}
     </div>
   </aside>
   <main class="arena-center">
-    <section class="boardWrap"><div class="board-stage"><div id="board" class="board"></div><canvas id="storyEnvCanvas" class="story-env-canvas"></canvas><canvas id="fxCanvas" class="fx-canvas"></canvas></div></section>
+    <div id="mHeader" aria-label="モバイルヘッダー"></div>
+    <div id="mPlayerStrip" aria-label="全プレイヤー状況"></div>
+    <div id="mResBar" aria-label="所持素材" onclick="openMobileInfoSheet('res')"></div>
+    <div class="m-board-stage-wrap" id="mBoardStageWrap">
+      <section class="boardWrap" id="boardWrap"><div class="board-stage"><div id="board" class="board"></div><canvas id="storyEnvCanvas" class="story-env-canvas"></canvas><canvas id="fxCanvas" class="fx-canvas"></canvas></div></section>
+    </div>
+    <div id="mControlDock" aria-label="モバイル操作パネル"></div>
     <div class="card control-dock">
       <div class="turn-bar-top">
         <div class="turn-bar-title">
@@ -2604,7 +3292,7 @@ body.story-env-4 .cell.crown{box-shadow:inset 0 0 12px rgba(255,226,102,.85)}
     </div>
   </aside>
 </div>
-<div id="gameNotice" class="game-notice"></div><div id="turnCutin" class="cutin"><div class="small" id="cutinRound"></div><div class="big" id="cutinPlayer"></div></div><canvas id="victoryConfetti" class="victory-confetti"></canvas><div id="modal" class="modal"><div class="dialog"><div id="modalContent"></div></div></div>
+<div id="gameNotice" class="game-notice"></div><div id="turnCutin" class="cutin"><div class="small" id="cutinRound"></div><div class="big" id="cutinPlayer"></div></div><canvas id="victoryConfetti" class="victory-confetti"></canvas><div id="mobileSheet" class="modal" style="z-index:38"><div class="dialog"><div id="mobileSheetContent"></div></div></div><div id="modal" class="modal"><div class="dialog"><div id="modalContent"></div></div></div>
 <script>
 const C=13, letters='ABCDEFGHIJKLM'.split('');
 const special={
@@ -2636,7 +3324,7 @@ let cpuBusy=false;
 window.cpuFastMode=false;
 window.showWinChart=true;
 window.MaterialSurvivalAIs=window.MaterialSurvivalAIs||{};
-function toggleCpuSpeed(){window.cpuFastMode=!window.cpuFastMode;const btn=document.getElementById('speedBtn');if(btn){btn.textContent=window.cpuFastMode?'速度: 高速':'速度: 通常';btn.className='action '+(window.cpuFastMode?'gold':'secondary')}SFX.play('ui_click');}
+function toggleCpuSpeed(){window.cpuFastMode=!window.cpuFastMode;const btn=document.getElementById('speedBtn');if(btn){btn.textContent=window.cpuFastMode?'速度: 高速':'速度: 通常';btn.className='action '+(window.cpuFastMode?'gold':'secondary')}if(typeof renderMobileUI==='function')renderMobileUI();if(typeof mobileSheetMode!=='undefined'&&mobileSheetMode==='menu')renderMobileMenu();SFX.play('ui_click');}
 function toggleWinChart(){
   window.showWinChart=!window.showWinChart;
   const btn=document.getElementById('chartBtn');
@@ -2747,6 +3435,16 @@ const SFX=(()=>{
       rng.value=String(Math.round(volume*100));
       rng.disabled=!enabled;
     }
+    const mBtn=document.getElementById('mSfxBtn');
+    const mRng=document.getElementById('mSfxVol');
+    if(mBtn){
+      mBtn.textContent=enabled?'🔊 SE: ON':'🔇 SE: OFF';
+      mBtn.className='action '+(enabled?'gold':'secondary');
+    }
+    if(mRng){
+      mRng.value=String(Math.round(volume*100));
+      mRng.disabled=!enabled;
+    }
   }
   window.addEventListener('pointerdown',preloadAll,{once:true,passive:true});
   window.addEventListener('keydown',preloadAll,{once:true,passive:true});
@@ -2807,19 +3505,8 @@ function recordWinProbPoint(reset=false){
     winner:isWin
   });
 }
-function renderWinChart(){
-  const card=document.getElementById('winChartCard');
-  const chartBtnEl=document.getElementById('chartBtn');
-  if(chartBtnEl)chartBtnEl.style.display='';
-  if(!card)return;
-  card.style.display=window.showWinChart?'block':'none';
-  if(!window.showWinChart||!state)return;
-  const legendEl=document.getElementById('winLegend');
-  const svgEl=document.getElementById('winChartSvg');
-  const metaEl=document.getElementById('winChartMeta');
-  const tipEl=document.getElementById('winChartTip');
-  if(!legendEl||!svgEl)return;
-
+function renderWinChartInto(legendEl,svgEl,metaEl,tipEl,hoverId='winChartHoverLine'){
+  if(!state||!legendEl||!svgEl)return;
   const live=evalWinProbsForUI(state);
   if(!live){
     legendEl.innerHTML='<div class="note" style="grid-column:1/-1">v10.0 ValueNet 読込待機中…</div>';
@@ -2830,7 +3517,6 @@ function renderWinChart(){
     recordWinProbPoint(false);
   }
   const hist=state.winHistory||[];
-  // ターン途中の変化（攻撃・作製・獲得）も現在値としてリアルタイム反映
   const pts=hist.slice();
   const last=pts[pts.length-1];
   const liveRounded=live.map(v=>Math.round(v*10)/10);
@@ -2842,8 +3528,6 @@ function renderWinChart(){
   legendEl.innerHTML=state.players.map((q,i)=>
     `<div class="win-legend-item ${q.alive?'':'dead'}"><span class="win-legend-name"><span class="win-dot" style="background:${playerColor(q,i)}"></span>${q.name}</span><b>${live[i].toFixed(1)}%</b></div>`
   ).join('');
-  const titleEl=document.getElementById('winChartTitle');
-  if(titleEl)titleEl.textContent='勝率推移';
   if(metaEl)metaEl.textContent=`R${state.round} / ${hist.length}手`;
 
   const W=340,H=148,padL=28,padR=10,padT=10,padB=20;
@@ -2853,23 +3537,18 @@ function renderWinChart(){
   const yAt=val=>padT+plotH*(1-Math.max(0,Math.min(100,val))/100);
 
   let html='';
-  // 水平グリッド (0, 25, 50, 75, 100%)
   for(const g of [0,25,50,75,100]){
     const y=yAt(g).toFixed(1);
     const stroke=g===50?'#ffffff33':'#ffffff1a';
     html+=`<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="${stroke}" stroke-width="1"/>`;
     html+=`<text x="${padL-4}" y="${(+y+3).toFixed(1)}" text-anchor="end" fill="#a8beb0" font-size="8.5">${g}</text>`;
   }
-
-  // 王冠イベント発生位置（5の倍数ラウンド終了 → 次ラウンド開始への遷移位置）
   for(let i=1;i<n;i++){
     if(Math.floor((pts[i].round-1)/5)>Math.floor((pts[i-1].round-1)/5)){
       const x=xAt(i).toFixed(1);
       html+=`<line x1="${x}" y1="${padT}" x2="${x}" y2="${H-padB}" stroke="#efd76b77" stroke-width="1" stroke-dasharray="2,2"/>`;
     }
   }
-
-  // X軸ラウンドラベル（重なり防止）
   const maxTicks=6;
   const tickStep=Math.max(1,Math.ceil(Math.max(1,n-1)/maxTicks));
   const drawnX=[];
@@ -2881,8 +3560,6 @@ function renderWinChart(){
       html+=`<text x="${x.toFixed(1)}" y="${H-5}" text-anchor="middle" fill="#a8beb0" font-size="8.5">R${pts[i].round}</text>`;
     }
   }
-
-  // 4人分の折れ線（履歴実線＋現在ターン内変化は点線）
   const solidCount=hasLiveDiff?n-1:n;
   for(let pi=0;pi<4;pi++){
     const col=playerWinLineColor(state.players[pi],pi);
@@ -2904,29 +3581,61 @@ function renderWinChart(){
       html+=`<circle cx="${lx}" cy="${ly}" r="${r}" fill="${col}" stroke="#1c2d22" stroke-width="1"/>`;
     }
   }
-  html+=`<line id="winChartHoverLine" x1="0" y1="${padT}" x2="0" y2="${H-padB}" stroke="#ffffff88" stroke-width="1" stroke-dasharray="2,2" style="display:none"/>`;
+  html+=`<line id="${hoverId}" x1="0" y1="${padT}" x2="0" y2="${H-padB}" stroke="#ffffff88" stroke-width="1" stroke-dasharray="2,2" style="display:none"/>`;
   svgEl.innerHTML=html;
 
-  // ホバーで任意ターンの4人勝率を確認
-  svgEl.onmousemove=ev=>{
+  const showAtClientX=clientX=>{
     if(!tipEl||n===0)return;
     const rect=svgEl.getBoundingClientRect();
-    const rx=((ev.clientX-rect.left)/Math.max(1,rect.width))*W;
+    const rx=((clientX-rect.left)/Math.max(1,rect.width))*W;
     let bestI=0,bestD=1e9;
     for(let i=0;i<n;i++){const d=Math.abs(xAt(i)-rx);if(d<bestD){bestD=d;bestI=i;}}
     const pt=pts[bestI];
-    const hl=document.getElementById('winChartHoverLine');
+    const hl=document.getElementById(hoverId);
     if(hl){const x=xAt(bestI).toFixed(1);hl.setAttribute('x1',x);hl.setAttribute('x2',x);hl.style.display='block';}
     const label=pt.winner?'決着':pt.isLive?`R${pt.round} 現在`:`R${pt.round} (${state.players[pt.current]?.name||'P'+(pt.current+1)}手番)`;
     const vals=state.players.map((q,i)=>`<span style="color:${playerWinLineColor(q,i)};font-weight:700">${q.name} ${pt.probs[i].toFixed(1)}%</span>`).join(' / ');
     tipEl.innerHTML=`<div><b>${label}</b></div><div>${vals}</div>`;
     tipEl.style.display='block';
   };
-  svgEl.onmouseleave=()=>{
+  const hideTip=()=>{
     if(tipEl)tipEl.style.display='none';
-    const hl=document.getElementById('winChartHoverLine');
+    const hl=document.getElementById(hoverId);
     if(hl)hl.style.display='none';
   };
+  svgEl.onmousemove=ev=>showAtClientX(ev.clientX);
+  svgEl.onmouseleave=hideTip;
+  svgEl.ontouchstart=ev=>{if(ev.touches&&ev.touches[0])showAtClientX(ev.touches[0].clientX);};
+  svgEl.ontouchmove=ev=>{if(ev.touches&&ev.touches[0])showAtClientX(ev.touches[0].clientX);};
+  svgEl.ontouchend=hideTip;
+}
+function renderWinChart(){
+  const card=document.getElementById('winChartCard');
+  const chartBtnEl=document.getElementById('chartBtn');
+  if(chartBtnEl)chartBtnEl.style.display='';
+  if(card){
+    card.style.display=window.showWinChart?'block':'none';
+    if(window.showWinChart&&state){
+      const titleEl=document.getElementById('winChartTitle');
+      if(titleEl)titleEl.textContent='勝率推移';
+      renderWinChartInto(
+        document.getElementById('winLegend'),
+        document.getElementById('winChartSvg'),
+        document.getElementById('winChartMeta'),
+        document.getElementById('winChartTip'),
+        'winChartHoverLine'
+      );
+    }
+  }
+  if(typeof mobileSheetMode!=='undefined'&&mobileSheetMode==='info'&&mobileInfoTab==='chart'){
+    renderWinChartInto(
+      document.getElementById('mWinLegend'),
+      document.getElementById('mWinChartSvg'),
+      document.getElementById('mWinChartMeta'),
+      document.getElementById('mWinChartTip'),
+      'mWinChartHoverLine'
+    );
+  }
 }
 const CPU_ROSTER=[
   {id:'v10.0',shortLabel:'v10',label:'v10(藤井聡太)'},
@@ -4945,7 +5654,7 @@ if(attackBtnEl){
   attackBtnEl.classList.toggle('atk-btn-ready',canOpenAtk&&hitEnemyCount>0);
   attackBtnEl.innerHTML=canOpenAtk&&hitEnemyCount>0?`⚔️ 攻撃<span class="atk-count-badge">${hitEnemyCount}</span>`:'⚔️ 攻撃';
 }
-let village=state.phase==='action'&&!state.attacked&&typeAt(...p.pos)==='village';craftCard.style.display=village?'block':'none';if(village)renderCraft();const logModalEl=document.getElementById('logModalList');if(logModalEl){logModalEl.innerHTML=state.logs.slice(-120).map(x=>`<div>• ${escHtml(x)}</div>`).join('');logModalEl.scrollTop=logModalEl.scrollHeight;}renderWinChart();syncStoryEnvironment();
+let village=state.phase==='action'&&!state.attacked&&typeAt(...p.pos)==='village';craftCard.style.display=village?'block':'none';if(village)renderCraft();const logModalEl=document.getElementById('logModalList');if(logModalEl){logModalEl.innerHTML=state.logs.slice(-120).map(x=>`<div>• ${escHtml(x)}</div>`).join('');logModalEl.scrollTop=logModalEl.scrollHeight;}renderWinChart();syncStoryEnvironment();if(typeof renderMobileUI==='function')renderMobileUI();
 }
 function neighbors([x,y]){return [[x+1,y],[x-1,y],[x,y+1],[x,y-1]].filter(([a,b])=>a>=0&&b>=0&&a<C&&b<C)}
 function getRopeTargets([x,y]){const res=[];if(typeAt(x,y)==='water')return res;for(const d of cardinalDirs){const wx=x+d.dx,wy=y+d.dy;if(wx<0||wx>=C||wy<0||wy>=C||typeAt(wx,wy)!=='water')continue;const tx=x+d.dx*2,ty=y+d.dy*2;if(tx<0||tx>=C||ty<0||ty>=C||typeAt(tx,ty)==='water')continue;res.push({pos:[tx,ty],cost:typeAt(tx,ty)==='mountain'?2:1,over:[wx,wy],dir:d})}return res}
@@ -5071,7 +5780,7 @@ async function moveTo(x,y){
   if(p.isCPU&&!cpuBusy)return;
   if(state.phase!=='move')return;
   if(state.realMode&&!p.isCPU){openRealMoveModal(x,y);return;}
-  let r=canStep(p.pos,[x,y]);if(!r.ok)return alert(r.msg);const preStepState=!p.isCPU?JSON.stringify(state):null,preStepHistLen=history.length;snapshot();if(preStepState)stepHistory.push({state:preStepState,histLen:preStepHistLen});p.pos=[x,y];state.moves-=r.cost;if(r.isRope){let idx=p.tools.indexOf('ロープ');if(idx>=0){p.tools.splice(idx,1);const st=ensurePlayerStats(p);st.usedTools['ロープ']=(st.usedTools['ロープ']||0)+1;}state.tool=null;SFX.play('tool_rope');log(`${p.name}がロープを使用し、川を越えて${key(x,y)}へ移動（移動力-${r.cost}）。`);showGameNotice('🪢 ロープで対岸へ移動','#356b8c')}else{const fastCpu=!!(window.cpuFastMode&&p.isCPU);SFX.play(typeAt(x,y)==='mountain'?'step_mountain':'step',{minGap:fastCpu?90:0,volMul:fastCpu?0.6:1});log(`${p.name}が${key(x,y)}へ移動。`)}if(state.moves<=0){state.phase='action';render();await resolveSquare();scheduleAutoEnd();return}render()
+  let r=canStep(p.pos,[x,y]);if(!r.ok){if(typeof isMobileLayout==='function'&&isMobileLayout()){showGameNotice(r.msg,'#87372a');return;}return alert(r.msg);}const preStepState=!p.isCPU?JSON.stringify(state):null,preStepHistLen=history.length;snapshot();if(preStepState)stepHistory.push({state:preStepState,histLen:preStepHistLen});p.pos=[x,y];state.moves-=r.cost;if(r.isRope){let idx=p.tools.indexOf('ロープ');if(idx>=0){p.tools.splice(idx,1);const st=ensurePlayerStats(p);st.usedTools['ロープ']=(st.usedTools['ロープ']||0)+1;}state.tool=null;SFX.play('tool_rope');log(`${p.name}がロープを使用し、川を越えて${key(x,y)}へ移動（移動力-${r.cost}）。`);showGameNotice('🪢 ロープで対岸へ移動','#356b8c')}else{const fastCpu=!!(window.cpuFastMode&&p.isCPU);SFX.play(typeAt(x,y)==='mountain'?'step_mountain':'step',{minGap:fastCpu?90:0,volMul:fastCpu?0.6:1});log(`${p.name}が${key(x,y)}へ移動。`)}if(state.moves<=0){state.phase='action';render();await resolveSquare();scheduleAutoEnd();return}render()
 }
 async function stopMoving(){if(state.players[state.current].isCPU&&!cpuBusy)return;if(state.phase!=='move')return;let p=state.players[state.current];let edgeStop=((p.pos[0]===0&&p.pos[1]===12)||(p.pos[0]===12&&p.pos[1]===0))&&state.moves===1;if(typeAt(...p.pos)!=='village'&&!edgeStop)return alert('移動力が余っている状態で止まれるのは村、または残り移動力1のA13・M1だけです');SFX.play('ui_click');stepHistory=[];snapshot();state.moves=0;state.phase='action';await resolveSquare();render();scheduleAutoEnd()}
 async function resolveSquare(){
@@ -5994,6 +6703,7 @@ function showTitleScreen(){
   gameSessionId++;
   cpuBusy=false;
   modal.classList.remove('show','roulette-mode','no-blur','dir-modal','recipe-modal','victory-modal','real-modal','attack-modal','help-modal','story-modal');
+  if(typeof closeMobileSheet==='function')closeMobileSheet(true);
   refreshTitleSaveState();
   refreshTitleStoryState();
   el.classList.remove('hidden');
@@ -6005,6 +6715,7 @@ function hideTitleScreen(){
   if(!el)return;
   el.classList.add('hidden');
   stopTitleParticles();
+  if(typeof scheduleFitMobileBoard==='function')scheduleFitMobileBoard();
 }
 function openSetupFromTitle(){SFX.play('ui_click');showStartMenu();}
 function continueFromTitle(){SFX.play('ui_click');loadGame();}
@@ -6284,7 +6995,515 @@ function showHelp(){
 }
 function isModalLocked(){return !!(modal.classList.contains('roulette-mode')||window.finishCrownResource||realCrownPending||(realDicePending&&!realDicePending.cancellable));}
 function closeModal(){if(isModalLocked())return;if(realDicePending&&realDicePending.cancellable){cancelRealDice();return;}stopVictoryConfetti();discardModalOpen=false;hammerDirPending=null;attackModalPending=null;realMovePending=null;clearRealTargetHighlight();clearAttackBoardHighlights();modal.classList.remove('show','roulette-mode','no-blur','dir-modal','recipe-modal','victory-modal','real-modal','attack-modal','help-modal','story-modal')}modal.addEventListener('click',e=>{if(e.target===modal&&!isModalLocked())closeModal()});
-initPixelSprites();buildBoard();state=initial();render();
+
+/* ===== Dedicated Mobile UI Engine ===== */
+const MOBILE_MQ=window.matchMedia('(max-width:820px), (max-height:520px) and (orientation:landscape) and (max-width:960px)');
+const MOBILE_LANDSCAPE_MQ=window.matchMedia('(max-height:520px) and (orientation:landscape) and (max-width:960px)');
+function isMobileLayout(){return MOBILE_MQ.matches;}
+let mobileSheetMode=null; // 'info' | 'craft' | 'menu' | null
+let mobileInfoTab='players';
+let mobileFocusPlayer=-1;
+
+function fitMobileBoard(){
+  const bw=document.getElementById('boardWrap');
+  const wrap=document.getElementById('mBoardStageWrap');
+  if(!bw||!wrap)return;
+  if(!isMobileLayout()){
+    bw.style.width='';
+    bw.style.height='';
+    return;
+  }
+  let size=0;
+  if(MOBILE_LANDSCAPE_MQ.matches){
+    const vh=Math.max(180,window.innerHeight-8);
+    const maxW=Math.floor(window.innerWidth*0.56);
+    size=Math.max(180,Math.floor(Math.min(vh,maxW)));
+  }else{
+    const r=wrap.getBoundingClientRect();
+    const availW=Math.max(0,Math.min(r.width,window.innerWidth-8)-2);
+    const availH=Math.max(0,r.height-2);
+    size=Math.max(160,Math.floor(Math.min(availW,availH)));
+  }
+  if(size>0){
+    bw.style.width=size+'px';
+    bw.style.height=size+'px';
+  }
+}
+let mobileResizeRaf=null;
+function scheduleFitMobileBoard(){
+  if(mobileResizeRaf)cancelAnimationFrame(mobileResizeRaf);
+  mobileResizeRaf=requestAnimationFrame(()=>{
+    mobileResizeRaf=null;
+    fitMobileBoard();
+  });
+}
+window.addEventListener('resize',scheduleFitMobileBoard);
+window.addEventListener('orientationchange',()=>setTimeout(fitMobileBoard,80));
+if(typeof ResizeObserver!=='undefined'){
+  const mWrapEl=document.getElementById('mBoardStageWrap');
+  if(mWrapEl){
+    new ResizeObserver(scheduleFitMobileBoard).observe(mWrapEl);
+  }
+}
+
+function mobileTerrainHint(x,y){
+  const t=typeAt(x,y);
+  if(t==='forest')return '🌲';
+  if(t==='village')return '🏠';
+  if(t==='crown')return '👑';
+  if(t==='water')return '〰';
+  if(t==='mountain'){
+    const mk=mountainKinds[key(x,y)]||'iron';
+    return (mk==='powder'?'🔥':mk==='crystal'?'💎':'⛰')+'2';
+  }
+  return '';
+}
+function mobileDirInfo(p,dx,dy){
+  const ropeMode=state.tool==='ロープ';
+  if(ropeMode){
+    const hit=getRopeTargets(p.pos).find(t=>t.dir.dx===dx&&t.dir.dy===dy);
+    if(!hit)return {ok:false,sub:'',rope:true};
+    const ok=hit.cost<=state.moves;
+    return {ok,tx:hit.pos[0],ty:hit.pos[1],sub:'🪢'+hit.cost,rope:true};
+  }
+  const tx=p.pos[0]+dx,ty=p.pos[1]+dy;
+  if(tx<0||tx>=C||ty<0||ty>=C)return {ok:false,sub:'',rope:false};
+  const step=canStep(p.pos,[tx,ty],false);
+  return {ok:step.ok,tx,ty,sub:mobileTerrainHint(tx,ty),rope:false};
+}
+function moveMobileDir(dx,dy){
+  if(!state||state.winner||cpuBusy)return;
+  const p=state.players[state.current];
+  if(!p||p.isCPU||state.phase!=='move'||state.realMode)return;
+  const info=mobileDirInfo(p,dx,dy);
+  if(info.ok){
+    moveTo(info.tx,info.ty);
+  }
+}
+
+function renderMobileUI(){
+  const hdr=document.getElementById('mHeader');
+  const strip=document.getElementById('mPlayerStrip');
+  const rbar=document.getElementById('mResBar');
+  const dock=document.getElementById('mControlDock');
+  if(!state||!hdr||!strip||!rbar||!dock)return;
+
+  const p=state.players[state.current];
+  const pCol=playerColor(p,state.current);
+  const isReal=!!state.realMode;
+  const isHumanTurn=!p.isCPU&&!state.winner;
+  const ov=hasOverflow(p);
+  const crownRound=state.round%5===0;
+
+  // 1. Top HUD Bar
+  const turnLabel=isStoryMode()
+    ?escHtml(p.storyTitle||p.name)
+    :`${escHtml(p.name)}${p.isCPU?' ('+escHtml(aiShortLabel(p.aiVersion))+')':''}`;
+  const modePill=isReal
+    ?'<span class="m-hud-pill real">🎲リアル</span>'
+    :(isStoryMode()?`<span class="m-hud-pill">${escHtml(getStoryChapter(state.storyChapter).numLabel)}</span>`:'');
+  hdr.innerHTML=
+    `<div class="m-hud-left">`+
+      `<span class="m-turn-dot" style="background:${pCol}"></span>`+
+      `<span class="m-turn-name">${turnLabel}</span>`+
+      `<span class="m-hud-pill ${crownRound?'crown-soon':''}">${crownRound?'👑 ':''}R${state.round}</span>`+
+      `${modePill}`+
+    `</div>`+
+    `<div class="m-hud-right">`+
+      `<button type="button" class="m-icon-btn" onclick="openMobileInfoSheet('players')" aria-label="全員の詳細">📊</button>`+
+      `<button type="button" class="m-icon-btn" onclick="showRecipes()" aria-label="レシピ">📖</button>`+
+      `<button type="button" class="m-icon-btn accent" onclick="openMobileMenu()" aria-label="メニュー">☰</button>`+
+    `</div>`;
+
+  // 2. 4-Player Status Strip
+  strip.innerHTML=state.players.map((q,i)=>{
+    const col=playerColor(q,i);
+    const act=i===state.current&&q.alive&&!state.winner;
+    let hearts='';
+    for(let h=0;h<3;h++)hearts+=h<q.heart?'<span class="hp-heart-on">♥</span>':'<span class="hp-heart-off">♡</span>';
+    const qOver=hasOverflow(q);
+    const gearText=q.alive
+      ?`<span>⚔${q.weapons.length} 🧰${q.tools.length}${qOver?'!':''}</span><span>📦${sumRes(q)}</span>`
+      :'<span>脱落</span>';
+    return `<div class="m-pchip ${act?'active':''} ${!q.alive?'dead':''}" style="--pcol:${col}" onclick="openMobileInfoSheet('players',${i})">`+
+      `<div class="m-pchip-top">`+
+        `<span class="m-pchip-sprite" style="background-image:${playerSpriteVar(q,i)}"></span>`+
+        `<span class="m-pchip-name">${escHtml(q.name)}</span>`+
+      `</div>`+
+      `<div class="m-pchip-mid">`+
+        `<span class="m-pchip-hearts">${hearts}</span>`+
+        `<span class="m-pchip-pos">${key(...q.pos)}</span>`+
+      `</div>`+
+      `<div class="m-pchip-gear">${gearText}</div>`+
+    `</div>`;
+  }).join('');
+
+  // 3. Active Player Resource Bar
+  const shortResNames={squirrel:'ツタ',wood:'木',iron:'鉄',powder:'火',crystal:'水'};
+  const resHtml=RES_KEYS.map(k=>{
+    const v=p.res[k]||0;
+    const cls=v===0?'zero':(v>=8?'maxed':'');
+    return `<span class="m-res-item ${cls}"><span class="m-res-dot" style="background:${RES_COLORS[k]}"></span><span class="m-res-lbl">${shortResNames[k]}</span><b>${v}</b></span>`;
+  }).join('');
+  rbar.innerHTML=
+    `<div class="m-res-items">${resHtml}</div>`+
+    `<span class="m-res-bag ${ov?'over':''}">⚔${p.weapons.length}/3 🧰${p.tools.length}/2</span>`;
+
+  // 4. Context-Aware Bottom Control Dock
+  const latestLog=state.logs&&state.logs.length?state.logs[state.logs.length-1]:'ゲーム開始';
+  const phaseLabel=state.winner
+    ?'決着'
+    :(p.isCPU?'CPU思考中':(isReal&&state.phase==='move'?'移動先タップ':({roll:'サイコロ',move:`移動 残${state.moves}`,action:'行動／終了'})[state.phase]));
+
+  let bodyHtml='';
+  if(state.winner){
+    const winIdx=state.players.findIndex(q=>q.alive);
+    const resultAction=isStoryMode()
+      ?`openStoryCurrentModal()`
+      :`showVictoryCelebration(${winIdx>=0?winIdx:0})`;
+    bodyHtml=
+      `<div class="m-action-grid">`+
+        `<button type="button" class="m-act-btn gold span2" onclick="${resultAction}">🏆 ${isStoryMode()?(state.storyDefeat?'再挑戦／章選択':'次の章へ／結果を見る'):'結果・戦績を見る'}</button>`+
+        `<button type="button" class="m-act-btn" onclick="newGame()">🔄 もう一度</button>`+
+        `<button type="button" class="m-act-btn sub" onclick="returnToTitle()">🏠 タイトル</button>`+
+      `</div>`;
+  }else if(p.isCPU){
+    const cpuSub=state.phase==='roll'?'サイコロ待機中…':(state.phase==='move'?`出目 ${state.roll??'-'} ／ 残り移動 ${state.moves}`:'行動を選択中…');
+    bodyHtml=
+      `<div class="m-cpu-bar">`+
+        `<div class="m-cpu-info">`+
+          `<div class="m-cpu-avatar" style="--pcol:${pCol}"><div class="m-cpu-avatar-img" style="background-image:${playerSpriteVar(p,state.current)}"></div></div>`+
+          `<div class="m-cpu-txt"><b>${turnLabel}</b><small>${cpuSub}</small></div>`+
+        `</div>`+
+        `<div class="m-cpu-btns">`+
+          `<button type="button" class="m-act-btn ${window.cpuFastMode?'gold':'sub'}" onclick="toggleCpuSpeed()">⚡ ${window.cpuFastMode?'高速':'通常'}</button>`+
+          `<button type="button" class="m-act-btn" onclick="openMobileInfoSheet('chart')">📈 勝率</button>`+
+        `</div>`+
+      `</div>`;
+  }else if(state.phase==='roll'){
+    bodyHtml=
+      `<div class="m-roll-wrap">`+
+        `<button type="button" class="m-big-cta" onclick="rollDice()">🎲 サイコロを振る</button>`+
+        `<div class="m-sub-row">`+
+          `<button type="button" class="m-sub-btn" onclick="openMobileInfoSheet('players')">👥 全員の装備・素材</button>`+
+          `<button type="button" class="m-sub-btn" onclick="openMobileInfoSheet('chart')">📈 勝率グラフ</button>`+
+        `</div>`+
+      `</div>`;
+  }else if(state.phase==='move'&&isReal){
+    const hasShoe=p.tools.includes('靴')&&!state.shoeUsed;
+    const ropeCount=p.tools.filter(t=>t==='ロープ').length;
+    const shoeLbl=realMoveOpts.shoe?'👟 靴:予定':'👟 靴';
+    const ropeLbl=realMoveOpts.ropes>0?`🪢 ×${realMoveOpts.ropes}`:'🪢 ロープ';
+    bodyHtml=
+      `<div class="m-real-wrap">`+
+        `<div class="m-real-hint">📍 盤面の移動先マスをタップして確定</div>`+
+        `<div class="m-real-btns">`+
+          `<button type="button" class="m-act-btn ${realMoveOpts.shoe?'gold':'sub'}" ${hasShoe?'':'disabled'} onclick="selectTool('靴')">${shoeLbl}</button>`+
+          `<button type="button" class="m-act-btn ${realMoveOpts.ropes>0?'cyan':'sub'}" ${ropeCount>0?'':'disabled'} onclick="selectTool('ロープ')">${ropeLbl}</button>`+
+          `<button type="button" class="m-act-btn gold" ${state.rescueUsed?'disabled':''} onclick="triggerRealHumanRescue()">${state.rescueUsed?'🎁 救済済':'🎁 出目1'}</button>`+
+        `</div>`+
+      `</div>`;
+  }else if(state.phase==='move'){
+    const dUp=mobileDirInfo(p,0,-1);
+    const dDn=mobileDirInfo(p,0,1);
+    const dLt=mobileDirInfo(p,-1,0);
+    const dRt=mobileDirInfo(p,1,0);
+    const dirBtn=(sym,dx,dy,info)=>
+      `<button type="button" class="m-dir-btn ${info.rope?'rope':''}" ${info.ok?'':'disabled'} onclick="moveMobileDir(${dx},${dy})" aria-label="移動">`+
+        `<span>${sym}</span>${info.sub?`<span class="m-dir-sub">${info.sub}</span>`:''}`+
+      `</button>`;
+    const canShoe=p.tools.includes('靴')&&!state.shoeUsed;
+    const ropeActive=state.tool==='ロープ';
+    const canRope=canUseRope(p);
+    const canBack=stepHistory.length>0&&!state.attacked;
+    const edgeStop=((p.pos[0]===0&&p.pos[1]===12)||(p.pos[0]===12&&p.pos[1]===0))&&state.moves===1;
+    const canStop=typeAt(...p.pos)==='village'||edgeStop;
+    const stopLbl=typeAt(...p.pos)==='village'?'🏠 村で止まる':'⏹ ここで停止';
+    bodyHtml=
+      `<div class="m-move-grid">`+
+        `<div class="m-dpad">`+
+          `<div></div>${dirBtn('▲',0,-1,dUp)}<div></div>`+
+          `${dirBtn('◀',-1,0,dLt)}<div class="m-dpad-center"><b>${state.moves}</b><small>残移動</small></div>${dirBtn('▶',1,0,dRt)}`+
+          `<div></div>${dirBtn('▼',0,1,dDn)}<div></div>`+
+        `</div>`+
+        `<div class="m-move-side">`+
+          `<button type="button" class="m-act-btn ${canShoe?'gold':'sub'}" ${canShoe?'':'disabled'} onclick="selectTool('靴')">👟 靴 +3</button>`+
+          `<button type="button" class="m-act-btn ${ropeActive?'cyan pulse':(canRope?'cyan':'sub')}" ${canRope||ropeActive?'':'disabled'} onclick="selectTool('ロープ')">${ropeActive?'🪢 解除':'🪢 ロープ'}</button>`+
+          `<button type="button" class="m-act-btn sub" ${canBack?'':'disabled'} onclick="stepBack()">↩ 1歩戻る</button>`+
+          `<button type="button" class="m-act-btn ${canStop?'gold pulse':'sub'}" ${canStop?'':'disabled'} onclick="stopMoving()">${stopLbl}</button>`+
+        `</div>`+
+      `</div>`;
+  }else{
+    // Action phase (Human)
+    const inVillage=!state.attacked&&typeAt(...p.pos)==='village';
+    const craftableCnt=inVillage?Object.values(recipes).filter(r=>Object.entries(r.cost).every(([k,v])=>p.res[k]>=v)).length:0;
+    const canOpenAtk=!state.attacked&&p.weapons.length>0&&!ov;
+    const hitEnemyCount=canOpenAtk?state.players.filter((q,i)=>i!==state.current&&q.alive&&p.weapons.some(w=>weaponCanHit(p,q,w))).length:0;
+    const canBack=stepHistory.length>0&&!state.attacked;
+    if(ov){
+      bodyHtml=
+        `<div class="m-roll-wrap">`+
+          `<button type="button" class="m-big-cta danger" onclick="openDiscardModal()">🎒 持ち物上限超過！整理する</button>`+
+          `<div class="m-sub-row">`+
+            (inVillage?`<button type="button" class="m-sub-btn" onclick="openMobileCraftModal()">🏠 村で作製</button>`:`<button type="button" class="m-sub-btn" onclick="openMobileInfoSheet('players')">👥 装備確認</button>`)+
+            `<button type="button" class="m-sub-btn" ${canBack?'':'disabled'} onclick="stepBack()">↩ 1歩戻る</button>`+
+          `</div>`+
+        `</div>`;
+    }else if(inVillage){
+      bodyHtml=
+        `<div class="m-action-grid three">`+
+          `<button type="button" class="m-act-btn ${craftableCnt>0?'gold pulse':''}" onclick="openMobileCraftModal()">🔨 作製${craftableCnt>0?`<span class="m-badge green">${craftableCnt}</span>`:''}</button>`+
+          `<button type="button" class="m-act-btn danger ${hitEnemyCount>0?'pulse':''}" ${canOpenAtk?'':'disabled'} onclick="openAttackModal()">⚔️ 攻撃${hitEnemyCount>0?`<span class="m-badge">${hitEnemyCount}</span>`:''}</button>`+
+          `<button type="button" class="m-act-btn" onclick="endTurn()">✅ 終了</button>`+
+        `</div>`;
+    }else{
+      bodyHtml=
+        `<div class="m-action-grid ${canBack?'three':''}">`+
+          `<button type="button" class="m-act-btn danger ${hitEnemyCount>0?'pulse':''}" ${canOpenAtk?'':'disabled'} onclick="openAttackModal()">⚔️ 攻撃${hitEnemyCount>0?`<span class="m-badge">${hitEnemyCount}</span>`:''}</button>`+
+          `<button type="button" class="m-act-btn" onclick="endTurn()">✅ ターン終了</button>`+
+          (canBack?`<button type="button" class="m-act-btn sub" onclick="stepBack()">↩ 1歩戻る</button>`:'')+
+        `</div>`;
+    }
+  }
+
+  dock.innerHTML=
+    `<div class="m-ticker" onclick="openMobileInfoSheet('log')">`+
+      `<span class="m-ticker-text">• ${escHtml(latestLog)}</span>`+
+      `<span class="m-ticker-phase">${phaseLabel}</span>`+
+    `</div>`+
+    `<div class="m-dock-body">${bodyHtml}</div>`;
+
+  scheduleFitMobileBoard();
+
+  // Live-update open mobile sheets
+  if(mobileSheetMode==='craft'){
+    if(isHumanTurn&&state.phase==='action'&&!state.attacked&&typeAt(...p.pos)==='village'){
+      renderMobileCraftModal();
+    }else{
+      closeMobileSheet(true);
+    }
+  }else if(mobileSheetMode==='info'){
+    renderMobileInfoSheet();
+  }
+}
+
+function closeMobileSheet(silent=false){
+  const sh=document.getElementById('mobileSheet');
+  if(!sh)return;
+  if(!silent&&mobileSheetMode)SFX.play('ui_click');
+  mobileSheetMode=null;
+  mobileFocusPlayer=-1;
+  sh.classList.remove('show','no-blur','mobile-sheet-modal','mobile-craft-modal','mobile-menu-modal');
+}
+const mobileSheetEl=document.getElementById('mobileSheet');
+if(mobileSheetEl){
+  mobileSheetEl.addEventListener('click',e=>{
+    if(e.target===mobileSheetEl)closeMobileSheet();
+  });
+}
+
+function openMobileCraftModal(){
+  if(!state||state.winner)return;
+  const p=state.players[state.current];
+  if(!p||p.isCPU||state.phase!=='action'||state.attacked||typeAt(...p.pos)!=='village')return;
+  SFX.play('ui_click');
+  mobileSheetMode='craft';
+  renderMobileCraftModal();
+}
+function renderMobileCraftModal(){
+  const sh=document.getElementById('mobileSheet');
+  const box=document.getElementById('mobileSheetContent');
+  if(!sh||!box||!state)return;
+  const p=state.players[state.current];
+  if(!p)return;
+  const ov=hasOverflow(p);
+  const shortR={same:'同マス',line1:'直1',line3:'直3',line4:'直4',diag:'斜め',bomb:'十字'};
+  const resChips=RES_KEYS.map(k=>{
+    const v=p.res[k]||0;
+    return `<span class="m-craft-res-pill ${v===0?'zero':''}"><span class="cost-dot" style="background:${RES_COLORS[k]}"></span>${resNames[k]} ${v}</span>`;
+  }).join('');
+  let ovBanner='';
+  if(ov){
+    const wOver=Math.max(0,p.weapons.length-3),tOver=Math.max(0,p.tools.length-2);
+    ovBanner=`<div class="overflow-box" style="margin:0 0 7px;padding:6px 8px;flex:none"><div class="title" style="margin-bottom:3px">⚠️ 上限超過中（タップして破棄）</div>`;
+    if(wOver>0)ovBanner+=`<div class="discard-list">${p.weapons.map((w,i)=>`<button class="discard-btn" onclick="discardItem('weapon',${i})">× ⚔${w}</button>`).join('')}</div>`;
+    if(tOver>0)ovBanner+=`<div class="discard-list">${p.tools.map((t,i)=>`<button class="discard-btn" onclick="discardItem('tool',${i})">× 🧰${t}</button>`).join('')}</div>`;
+    ovBanner+=`</div>`;
+  }
+  const itemsHtml=Object.entries(recipes).map(([n,r])=>{
+    const ok=Object.entries(r.cost).every(([k,v])=>(p.res[k]||0)>=v);
+    const full=(r.kind==='weapon'?p.weapons.length>=3:p.tools.length>=2);
+    const artHtml=r.kind==='weapon'
+      ?`<div class="m-craft-art"><div class="m-craft-art-img" style="background-image:var(--${WEAPON_ART_KEYS[n]||'weapon-sword'})"></div></div>`
+      :`<div class="m-craft-art">${n==='靴'?'👟':'🪢'}</div>`;
+    const statHtml=r.kind==='weapon'
+      ?`威力${r.dmg}・${shortR[r.range]||r.range}${r.knock?'・吹':''}`
+      :(n==='靴'?'移動力+3':'川越え');
+    const costHtml=Object.entries(r.cost).map(([k,v])=>{
+      const lack=(p.res[k]||0)<v;
+      return `<span class="${lack?'lack':''}">${resNames[k]}${v}</span>`;
+    }).join('');
+    return `<button type="button" class="m-craft-item ${ok?'can':''}" ${ok?'':'disabled'} onclick="makeItem('${n}')">`+
+      `${ok&&full?'<span class="m-craft-over-tag">枠超過</span>':''}`+
+      `${artHtml}`+
+      `<div class="m-craft-name">${n}</div>`+
+      `<div class="m-craft-stat">${statHtml}</div>`+
+      `<div class="m-craft-cost">${costHtml}</div>`+
+    `</button>`;
+  }).join('');
+  box.innerHTML=
+    `<div class="m-sheet-head"><h2>🏠 村で作製</h2><button type="button" class="m-sheet-close" onclick="closeMobileSheet()">完了</button></div>`+
+    `<div class="m-craft-res-bar"><div class="m-craft-res-chips">${resChips}</div><span class="m-craft-cap ${ov?'over':''}">⚔${p.weapons.length}/3 🧰${p.tools.length}/2</span></div>`+
+    `${ovBanner}`+
+    `<div class="m-sheet-body"><div class="m-craft-grid">${itemsHtml}</div></div>`;
+  sh.classList.remove('mobile-sheet-modal','mobile-menu-modal');
+  sh.classList.add('no-blur','mobile-craft-modal','show');
+}
+
+function openMobileInfoSheet(tab='players',focusIdx=-1){
+  if(!state)return;
+  SFX.play('ui_click');
+  mobileSheetMode='info';
+  mobileInfoTab=tab||'players';
+  mobileFocusPlayer=typeof focusIdx==='number'?focusIdx:-1;
+  renderMobileInfoSheet();
+}
+function switchMobileInfoTab(tab){
+  SFX.play('ui_click');
+  mobileInfoTab=tab;
+  mobileFocusPlayer=-1;
+  renderMobileInfoSheet();
+}
+function renderMobileInfoSheet(){
+  const sh=document.getElementById('mobileSheet');
+  const box=document.getElementById('mobileSheetContent');
+  if(!sh||!box||!state)return;
+  const tabs=[
+    {id:'players',label:'👥 装備'},
+    {id:'res',label:'📦 素材'},
+    {id:'chart',label:'📈 勝率'},
+    {id:'log',label:'📜 ログ'}
+  ].map(t=>`<button type="button" class="m-sheet-tab ${mobileInfoTab===t.id?'active':''}" onclick="switchMobileInfoTab('${t.id}')">${t.label}</button>`).join('');
+
+  let bodyHtml='';
+  if(mobileInfoTab==='players'){
+    bodyHtml=`<div class="m-sheet-players">`+state.players.map((q,i)=>{
+      const col=playerColor(q,i);
+      const isAct=i===state.current&&q.alive;
+      const focused=i===mobileFocusPlayer;
+      let hearts='';
+      for(let h=0;h<3;h++)hearts+=h<q.heart?'<span class="hp-heart-on">♥</span>':'<span class="hp-heart-off">♡</span>';
+      const wHtml=q.weapons.length?q.weapons.map(w=>`<span class="item-chip weapon">⚔ ${w}</span>`).join(''):'<span class="item-empty">なし</span>';
+      const tHtml=q.tools.length?q.tools.map(t=>`<span class="item-chip tool">${t==='靴'?'👟':'🪢'} ${t}</span>`).join(''):'<span class="item-empty">なし</span>';
+      return `<div class="pcard ${isAct?'active':''} ${!q.alive?'dead':''} ${focused?'focused-pick':''}" style="border-left-color:${col};--pcol:${col}">`+
+        `<div class="pcard-head"><div class="pcard-id"><span class="pcard-num" style="background:${col}">${i+1}</span><span class="pcard-name">${escHtml(q.name)}</span></div><span class="pcard-pos">${key(...q.pos)}</span></div>`+
+        `<div class="pcard-hp"><span class="pcard-hp-hearts">${hearts}</span><span class="pcard-hp-num">${q.alive?escHtml(playerRoleBadge(q)):'脱落'}</span></div>`+
+        `<div class="pcard-row"><div class="pcard-row-head ${q.weapons.length>3?'over':''}"><span>武器</span><span>${q.weapons.length}/3</span></div><div class="pcard-chips">${wHtml}</div></div>`+
+        `<div class="pcard-row"><div class="pcard-row-head ${q.tools.length>2?'over':''}"><span>道具</span><span>${q.tools.length}/2</span></div><div class="pcard-chips">${tHtml}</div></div>`+
+      `</div>`;
+    }).join('')+`</div>`;
+  }else if(mobileInfoTab==='res'){
+    const rows=state.players.map((q,i)=>{
+      const col=playerColor(q,i);
+      const rowCls=(i===state.current&&q.alive?'active-row ':'')+(!q.alive?'dead-row':'');
+      const cells=RES_KEYS.map(k=>{
+        const v=q.res[k]||0;
+        const cls=v===0?'res-val zero':(v>=8?'res-val maxed':'res-val');
+        return `<td><span class="${cls}">${v}</span></td>`;
+      }).join('');
+      return `<tr class="${rowCls}"><td class="res-pcell"><span class="res-pdot" style="background:${col}">${i+1}</span><span>${escHtml(q.name)}</span></td>${cells}</tr>`;
+    }).join('');
+    bodyHtml=
+      `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b style="font-size:13px">全員の所持素材</b><span class="note">上限 各8個</span></div>`+
+      `<table class="res-table"><thead><tr><th>プレイヤー</th>`+
+      `<th>ツタ<span class="res-th-bar" style="background:#5f9e49"></span></th>`+
+      `<th>木<span class="res-th-bar" style="background:#8c6239"></span></th>`+
+      `<th>鉄<span class="res-th-bar" style="background:#6c7680"></span></th>`+
+      `<th>火薬<span class="res-th-bar" style="background:#c9543a"></span></th>`+
+      `<th>水晶<span class="res-th-bar" style="background:#2c9cb3"></span></th>`+
+      `</tr></thead><tbody>${rows}</tbody></table>`;
+  }else if(mobileInfoTab==='chart'){
+    bodyHtml=
+      `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b style="font-size:13px">AI戦況予測（勝率推移）</b><span id="mWinChartMeta" class="note"></span></div>`+
+      `<div id="mWinLegend" class="win-legend"></div>`+
+      `<div class="win-chart-wrap"><svg id="mWinChartSvg" class="win-chart-svg" viewBox="0 0 340 148"></svg><div id="mWinChartTip" class="win-chart-tip"></div></div>`+
+      `<p class="note" style="margin:6px 0 0">グラフ上をなぞると各ターンの勝率を確認できます。</p>`;
+  }else{
+    const logs=(state&&Array.isArray(state.logs))?state.logs:[];
+    const items=logs.length?logs.slice(-120).map(x=>`<div>• ${escHtml(x)}</div>`).join(''):'<div style="opacity:.6">まだログがありません。</div>';
+    const curP=state.players[state.current];
+    const canUndo=!!(history.length&&!(curP&&curP.isCPU&&!isRealInputModalOpen())&&!(cpuBusy&&!isRealInputModalOpen())&&!modal.classList.contains('roulette-mode'));
+    bodyHtml=
+      `<div id="mLogList" class="log-modal-box" style="height:44dvh;min-height:160px">${items}</div>`+
+      `<div class="actions" style="justify-content:space-between;align-items:center;margin-top:8px">`+
+        `<span class="note">直近 ${Math.min(logs.length,120)} / ${logs.length} 件</span>`+
+        `<button type="button" class="action secondary" onclick="closeMobileSheet(true);undo()" ${canUndo?'':'disabled'}>↩ 1手戻す</button>`+
+      `</div>`;
+  }
+
+  box.innerHTML=
+    `<div class="m-sheet-head"><h2>📊 戦況・詳細</h2><button type="button" class="m-sheet-close" onclick="closeMobileSheet()">閉じる</button></div>`+
+    `<div class="m-sheet-tabs">${tabs}</div>`+
+    `<div class="m-sheet-body">${bodyHtml}</div>`;
+  sh.classList.remove('mobile-craft-modal','mobile-menu-modal');
+  sh.classList.add('no-blur','mobile-sheet-modal','show');
+
+  if(mobileInfoTab==='chart'){
+    renderWinChartInto(
+      document.getElementById('mWinLegend'),
+      document.getElementById('mWinChartSvg'),
+      document.getElementById('mWinChartMeta'),
+      document.getElementById('mWinChartTip'),
+      'mWinChartHoverLine'
+    );
+  }else if(mobileInfoTab==='log'){
+    const ml=document.getElementById('mLogList');
+    if(ml)ml.scrollTop=ml.scrollHeight;
+  }
+}
+
+function openMobileMenu(){
+  SFX.play('ui_click');
+  mobileSheetMode='menu';
+  renderMobileMenu();
+}
+function renderMobileMenu(){
+  const sh=document.getElementById('mobileSheet');
+  const box=document.getElementById('mobileSheetContent');
+  if(!sh||!box)return;
+  const seOn=SFX.isEnabled();
+  const seVol=Math.round(SFX.getVolume()*100);
+  const storyBtn=isStoryMode()
+    ?`<button type="button" class="m-menu-btn gold" onclick="closeMobileSheet(true);openStoryCurrentModal()">🗺️ ${state.winner?'次の章／結果':'章選択'}</button>`
+    :'';
+  box.innerHTML=
+    `<div class="m-sheet-head"><h2>☰ メニュー</h2><button type="button" class="m-sheet-close" onclick="closeMobileSheet()">閉じる</button></div>`+
+    `<div class="m-menu-sfx">`+
+      `<button id="mSfxBtn" type="button" class="action ${seOn?'gold':'secondary'}" style="padding:7px 10px;font-size:12px" onclick="toggleSfx()">${seOn?'🔊 SE: ON':'🔇 SE: OFF'}</button>`+
+      `<input id="mSfxVol" type="range" min="0" max="100" value="${seVol}" ${seOn?'':'disabled'} oninput="setSfxVolume(this.value)" aria-label="効果音音量">`+
+    `</div>`+
+    `<div class="m-menu-grid">`+
+      `<button type="button" class="m-menu-btn ${window.cpuFastMode?'gold':'sub'}" onclick="toggleCpuSpeed()">⚡ CPU速度: ${window.cpuFastMode?'高速':'通常'}</button>`+
+      `<button type="button" class="m-menu-btn" onclick="closeMobileSheet(true);showRecipes()">📖 レシピ一覧</button>`+
+      `<button type="button" class="m-menu-btn" onclick="closeMobileSheet(true);showHelp()">❓ 遊び方・ルール</button>`+
+      `<button type="button" class="m-menu-btn sub" onclick="openMobileInfoSheet('log')">📜 ログ・1手戻す</button>`+
+      `<button type="button" class="m-menu-btn sub" onclick="saveGame()">💾 セーブ</button>`+
+      `<button type="button" class="m-menu-btn sub" onclick="closeMobileSheet(true);loadGame()">📂 ロード</button>`+
+      `${storyBtn}`+
+      `<button type="button" class="m-menu-btn sub" onclick="closeMobileSheet(true);returnToTitle()">🏠 タイトルへ</button>`+
+      `<button type="button" class="m-menu-btn danger" onclick="closeMobileSheet(true);newGame()">🔄 最初から</button>`+
+    `</div>`;
+  sh.classList.remove('mobile-sheet-modal','mobile-craft-modal');
+  sh.classList.add('no-blur','mobile-menu-modal','show');
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&mobileSheetMode&&!modal.classList.contains('show')){
+    e.preventDefault();
+    closeMobileSheet();
+  }
+});
+
+initPixelSprites();buildBoard();state=initial();render();fitMobileBoard();
 </script>
 <script src="normal_distances.js"></script>
 <script src="cpu_ai_v7_1_chase.js"></script>
