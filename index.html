@@ -2412,7 +2412,7 @@ body.story-env-4 .cell.crown{box-shadow:inset 0 0 12px rgba(255,226,102,.85)}
 }
 /* ===== Dedicated Zero-Scroll Mobile UI ===== */
 button,.cell,.m-pchip,.m-res-bar,.m-ticker{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-#mHeader,#mPlayerStrip,#mResBar,#mControlDock{display:none}
+#mHeader,#mPlayerStrip,#mResBar,#mControlDock,#mFloatDpad{display:none}
 .m-board-stage-wrap{display:contents}
 
 /* Mobile Sheet & Craft Modal shared styles */
@@ -2447,12 +2447,12 @@ button,.cell,.m-pchip,.m-res-bar,.m-ticker{touch-action:manipulation;-webkit-tap
   background:#647267;color:#fff;cursor:pointer;
 }
 .m-sheet-tabs{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:5px;
-  margin-bottom:9px;flex:none;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+  margin-top:9px;padding-top:8px;border-top:1.5px solid #d5cab0;flex:none;
 }
 .m-sheet-tab{
-  border:1.5px solid #c5b99b;border-radius:8px;padding:7px 4px;
-  background:#ebe3cc;color:#333d35;font-size:12px;font-weight:800;
+  border:1.5px solid #c5b99b;border-radius:8px;padding:10px 4px;
+  background:#ebe3cc;color:#333d35;font-size:13px;font-weight:800;
   cursor:pointer;text-align:center;white-space:nowrap;
 }
 .m-sheet-tab.active{
@@ -2742,6 +2742,7 @@ button,.cell,.m-pchip,.m-res-bar,.m-ticker{touch-action:manipulation;-webkit-tap
 
   /* 4. Mobile Board Area (exact dynamic square, zero overflow) */
   .m-board-stage-wrap{
+    position:relative;
     display:flex;
     align-items:center;
     justify-content:center;
@@ -2750,6 +2751,136 @@ button,.cell,.m-pchip,.m-res-bar,.m-ticker{touch-action:manipulation;-webkit-tap
     width:100%;
     height:100%;
     overflow:hidden;
+  }
+  /* Translucent Floating Move D-Pad overlapping bottom of board */
+  #mFloatDpad{
+    display:none;
+    position:absolute;
+    bottom:6px;
+    z-index:22;
+    pointer-events:none;
+    user-select:none;
+  }
+  #mFloatDpad.active{display:block}
+  #mFloatDpad.pos-center{left:50%;transform:translateX(-50%)}
+  #mFloatDpad.pos-right{right:8px;left:auto;transform:none}
+  #mFloatDpad.pos-left{left:8px;right:auto;transform:none}
+  .m-fdpad{
+    display:grid;
+    grid-template-columns:repeat(3,56px);
+    grid-template-rows:repeat(3,50px);
+    gap:5px;
+    pointer-events:none;
+  }
+  .m-fdir-btn{
+    pointer-events:auto;
+    touch-action:manipulation;
+    border-radius:12px;
+    border:2px solid rgba(138,250,182,.88);
+    background:rgba(24,96,54,.58);
+    backdrop-filter:blur(2px);
+    -webkit-backdrop-filter:blur(2px);
+    color:#fffdf5;
+    font-size:20px;
+    font-weight:900;
+    line-height:1;
+    cursor:pointer;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:1px;
+    text-shadow:0 1px 3px rgba(0,0,0,.9);
+    box-shadow:0 3px 10px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.28);
+    transition:transform .07s,background .1s;
+  }
+  .m-fdir-btn:active:not(:disabled){
+    transform:scale(.94);
+    background:rgba(38,142,80,.78);
+  }
+  .m-fdir-btn.rope{
+    background:rgba(20,108,148,.62);
+    border-color:rgba(116,228,255,.92);
+  }
+  .m-fdir-btn:disabled{
+    background:rgba(16,24,20,.22);
+    border:1.5px solid rgba(255,255,255,.22);
+    color:rgba(255,255,255,.32);
+    box-shadow:none;
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+    cursor:not-allowed;
+  }
+  .m-fdir-sub{
+    font-size:10px;
+    font-weight:800;
+    line-height:1;
+    opacity:.95;
+  }
+  .m-fdpad-center{
+    pointer-events:none;
+    border-radius:12px;
+    background:rgba(16,26,20,.56);
+    border:1.5px solid rgba(255,224,128,.72);
+    backdrop-filter:blur(2px);
+    -webkit-backdrop-filter:blur(2px);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    line-height:1;
+    color:#fff8dc;
+    text-shadow:0 1px 2px rgba(0,0,0,.85);
+  }
+  .m-fdpad-center b{
+    font-size:21px;
+    font-family:"DotGothic16",monospace;
+    color:#ffe67a;
+  }
+  .m-fdpad-center small{
+    font-size:8.5px;
+    font-weight:800;
+    color:#e6dec4;
+  }
+  .m-fdpad-slot{
+    display:flex;
+    pointer-events:none;
+  }
+  .m-fdpad-slot.tl{align-items:flex-end;justify-content:flex-end}
+  .m-fdpad-slot.tr{align-items:flex-end;justify-content:flex-start}
+  .m-fmini-btn{
+    pointer-events:auto;
+    touch-action:manipulation;
+    width:32px;height:32px;
+    border-radius:9px;
+    border:1.5px solid rgba(255,244,204,.55);
+    background:rgba(18,28,22,.52);
+    backdrop-filter:blur(2px);
+    -webkit-backdrop-filter:blur(2px);
+    color:#fff5d6;
+    font-size:13px;
+    font-weight:900;
+    cursor:pointer;
+    display:grid;
+    place-items:center;
+    box-shadow:0 2px 6px rgba(0,0,0,.3);
+  }
+  .m-fmini-btn:active{transform:scale(.92)}
+  .m-fdpad-restore{
+    pointer-events:auto;
+    touch-action:manipulation;
+    border:1.5px solid rgba(138,250,182,.85);
+    border-radius:999px;
+    background:rgba(22,82,48,.76);
+    backdrop-filter:blur(2px);
+    -webkit-backdrop-filter:blur(2px);
+    color:#fffdf2;
+    font-size:12px;
+    font-weight:800;
+    padding:8px 13px;
+    cursor:pointer;
+    box-shadow:0 3px 10px rgba(0,0,0,.4);
   }
   .boardWrap{
     padding:4px;
@@ -2844,14 +2975,14 @@ button,.cell,.m-pchip,.m-res-bar,.m-ticker{touch-action:manipulation;-webkit-tap
     background:#375e45;color:#fff8d6;flex:none;white-space:nowrap;
   }
   .m-dock-body{
-    display:flex;align-items:center;gap:7px;height:94px;
+    display:flex;align-items:center;gap:6px;height:62px;
   }
   /* Roll Phase */
   .m-roll-wrap{
     display:flex;flex-direction:column;gap:5px;width:100%;justify-content:center;
   }
   .m-big-cta{
-    width:100%;border:0;border-radius:10px;padding:13px 12px;
+    width:100%;border:0;border-radius:10px;padding:12px 12px;
     font-family:"DotGothic16",system-ui,sans-serif;
     font-size:18px;font-weight:900;letter-spacing:.05em;
     color:#fffdf2;cursor:pointer;
@@ -2874,57 +3005,27 @@ button,.cell,.m-pchip,.m-res-bar,.m-ticker{touch-action:manipulation;-webkit-tap
     background:#e8e0c8;color:#27342b;font-size:11.5px;font-weight:800;cursor:pointer;
     display:flex;align-items:center;justify-content:center;gap:4px;
   }
-  /* Move Phase: D-Pad + Tools */
-  .m-move-grid{
+  /* Move Phase: 4-button tool & step bar (D-pad floats translucent over board) */
+  .m-move-bar{
     display:grid;
-    grid-template-columns:minmax(142px,158px) 1fr;
-    gap:7px;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:5px;
     width:100%;
-    align-items:center;
-  }
-  .m-dpad{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    grid-template-rows:repeat(3,30px);
-    gap:3px;
     align-items:stretch;
   }
-  .m-dir-btn{
-    border:1.5px solid #233b2c;border-radius:7px;
-    background:#2f6c47;color:#fffdf2;
-    font-size:12px;font-weight:900;line-height:1;
-    cursor:pointer;padding:0 2px;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-    box-shadow:0 2px 0 #183623;
-  }
-  .m-dir-btn:active:not(:disabled){transform:translateY(1px);box-shadow:none}
-  .m-dir-btn.rope{
-    background:#217a9c;border-color:#154e66;box-shadow:0 2px 0 #103c4f;
-  }
-  .m-dir-btn:disabled{
-    background:#d6ceb7;border-color:#bab199;color:#857d6e;
-    box-shadow:none;opacity:.55;cursor:not-allowed;
-  }
-  .m-dir-sub{font-size:8.5px;font-weight:800;line-height:1;opacity:.92}
-  .m-dpad-center{
-    border-radius:7px;background:#e4dcc3;border:1.5px solid #bfb395;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    line-height:1;color:#243128;
-  }
-  .m-dpad-center b{font-size:15px;font-family:"DotGothic16",monospace;color:#1e5c37}
-  .m-dpad-center small{font-size:8px;font-weight:800;color:#5e5546}
-  .m-move-side{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:5px;
-    align-content:center;
+  .m-move-bar .m-act-btn{
+    min-height:52px;
+    font-size:11.5px;
+    padding:6px 3px;
+    flex-direction:column;
+    gap:2px;
   }
   .m-act-btn{
     border:0;border-radius:8px;padding:8px 6px;
     font-size:12px;font-weight:800;color:#fff;cursor:pointer;
     background:#355b43;
     display:flex;align-items:center;justify-content:center;gap:4px;
-    min-height:38px;line-height:1.15;text-align:center;
+    min-height:46px;line-height:1.15;text-align:center;
   }
   .m-act-btn:disabled{opacity:.38;cursor:not-allowed}
   .m-act-btn.gold{background:#b57b16}
@@ -2946,7 +3047,7 @@ button,.cell,.m-pchip,.m-res-bar,.m-ticker{touch-action:manipulation;-webkit-tap
     align-content:center;
   }
   .m-action-grid.three{grid-template-columns:1fr 1fr 1fr}
-  .m-action-grid .m-act-btn{min-height:54px;font-size:13.5px;padding:8px 6px}
+  .m-action-grid .m-act-btn{min-height:52px;font-size:13.5px;padding:8px 6px}
   .m-badge{
     display:inline-flex;align-items:center;justify-content:center;
     min-width:17px;height:17px;padding:0 4px;border-radius:999px;
@@ -3108,9 +3209,10 @@ button,.cell,.m-pchip,.m-res-bar,.m-ticker{touch-action:manipulation;-webkit-tap
   .m-prow-pos{font-size:8px}
   #mControlDock{grid-column:2;grid-row:3;justify-content:space-between;min-height:0}
   .m-dock-body{flex:1;height:auto;align-items:center;min-height:0}
-  .m-dpad{grid-template-rows:repeat(3,28px)}
-  .m-move-grid{grid-template-columns:minmax(118px,130px) 1fr;gap:5px}
-  .m-move-side .m-act-btn{font-size:10.5px;padding:5px 3px;min-height:34px;white-space:nowrap}
+  .m-fdpad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,44px);gap:4px}
+  .m-fdir-btn{font-size:17px}
+  .m-move-bar{grid-template-columns:1fr 1fr;gap:5px}
+  .m-move-bar .m-act-btn{min-height:42px;flex-direction:row;font-size:11px;white-space:nowrap}
   .m-action-grid .m-act-btn{min-height:42px;font-size:12.5px}
   .title-screen{flex-direction:row;gap:14px;justify-content:center;align-items:center}
   .title-top{margin-top:0;flex:0 0 42%}
@@ -3270,6 +3372,7 @@ button,.cell,.m-pchip,.m-res-bar,.m-ticker{touch-action:manipulation;-webkit-tap
     <div id="mResBar" aria-label="所持素材" onclick="openMobileInfoSheet('res')"></div>
     <div class="m-board-stage-wrap" id="mBoardStageWrap">
       <section class="boardWrap" id="boardWrap"><div class="board-stage"><div id="board" class="board"></div><canvas id="storyEnvCanvas" class="story-env-canvas"></canvas><canvas id="fxCanvas" class="fx-canvas"></canvas></div></section>
+      <div id="mFloatDpad" aria-label="透過移動キー"></div>
     </div>
     <div id="mControlDock" aria-label="モバイル操作パネル"></div>
     <div class="card control-dock">
@@ -7108,10 +7211,29 @@ function moveMobileDir(dx,dy){
 }
 
 const ITEM_KANJI={'棍棒':'棍','弓矢':'弓','ハンマー':'鎚','剣':'剣','爆弾':'爆','魔法の杖':'杖','銃砲':'銃','靴':'靴','ロープ':'縄'};
+let mobileDpadPos='center';
+let mobileDpadHidden=false;
+try{
+  const savedDpad=localStorage.getItem('materialSurvivalDpadPos');
+  if(savedDpad==='left'||savedDpad==='center'||savedDpad==='right')mobileDpadPos=savedDpad;
+}catch(_){}
+function cycleMobileDpadPos(){
+  const order=['center','right','left'];
+  mobileDpadPos=order[(order.indexOf(mobileDpadPos)+1)%order.length];
+  try{localStorage.setItem('materialSurvivalDpadPos',mobileDpadPos);}catch(_){}
+  SFX.play('ui_click');
+  renderMobileUI();
+}
+function toggleMobileDpadHidden(){
+  mobileDpadHidden=!mobileDpadHidden;
+  SFX.play('ui_click');
+  renderMobileUI();
+}
 function renderMobileUI(){
   const hdr=document.getElementById('mHeader');
   const strip=document.getElementById('mPlayerStrip');
   const dock=document.getElementById('mControlDock');
+  const fdpad=document.getElementById('mFloatDpad');
   if(!state||!hdr||!strip||!dock)return;
 
   const p=state.players[state.current];
@@ -7197,14 +7319,15 @@ function renderMobileUI(){
     :(p.isCPU?'CPU思考中':(isReal&&state.phase==='move'?'移動先タップ':({roll:'サイコロ',move:`移動 残${state.moves}`,action:'行動／終了'})[state.phase]));
 
   let bodyHtml='';
+  let showFloatDpad=false;
   if(state.winner){
     const winIdx=state.players.findIndex(q=>q.alive);
     const resultAction=isStoryMode()
       ?`openStoryCurrentModal()`
       :`showVictoryCelebration(${winIdx>=0?winIdx:0})`;
     bodyHtml=
-      `<div class="m-action-grid">`+
-        `<button type="button" class="m-act-btn gold span2" onclick="${resultAction}">🏆 ${isStoryMode()?(state.storyDefeat?'再挑戦／章選択':'次の章へ／結果を見る'):'結果・戦績を見る'}</button>`+
+      `<div class="m-action-grid three">`+
+        `<button type="button" class="m-act-btn gold" onclick="${resultAction}">🏆 ${isStoryMode()?(state.storyDefeat?'再挑戦':'次へ'):'結果'}</button>`+
         `<button type="button" class="m-act-btn" onclick="newGame()">🔄 もう一度</button>`+
         `<button type="button" class="m-act-btn sub" onclick="returnToTitle()">🏠 タイトル</button>`+
       `</div>`;
@@ -7218,17 +7341,13 @@ function renderMobileUI(){
         `</div>`+
         `<div class="m-cpu-btns">`+
           `<button type="button" class="m-act-btn ${window.cpuFastMode?'gold':'sub'}" onclick="toggleCpuSpeed()">⚡ ${window.cpuFastMode?'高速':'通常'}</button>`+
-          `<button type="button" class="m-act-btn" onclick="openMobileInfoSheet('chart')">📈 勝率</button>`+
+          `<button type="button" class="m-act-btn" onclick="openMobileInfoSheet('chart')">勝率</button>`+
         `</div>`+
       `</div>`;
   }else if(state.phase==='roll'){
     bodyHtml=
       `<div class="m-roll-wrap">`+
         `<button type="button" class="m-big-cta" onclick="rollDice()">🎲 サイコロを振る</button>`+
-        `<div class="m-sub-row">`+
-          `<button type="button" class="m-sub-btn" onclick="openMobileInfoSheet('players')">👥 全員の装備・素材</button>`+
-          `<button type="button" class="m-sub-btn" onclick="openMobileInfoSheet('chart')">📈 勝率グラフ</button>`+
-        `</div>`+
       `</div>`;
   }else if(state.phase==='move'&&isReal){
     const hasShoe=p.tools.includes('靴')&&!state.shoeUsed;
@@ -7237,7 +7356,6 @@ function renderMobileUI(){
     const ropeLbl=realMoveOpts.ropes>0?`🪢 ×${realMoveOpts.ropes}`:'🪢 ロープ';
     bodyHtml=
       `<div class="m-real-wrap">`+
-        `<div class="m-real-hint">📍 盤面の移動先マスをタップして確定</div>`+
         `<div class="m-real-btns">`+
           `<button type="button" class="m-act-btn ${realMoveOpts.shoe?'gold':'sub'}" ${hasShoe?'':'disabled'} onclick="selectTool('靴')">${shoeLbl}</button>`+
           `<button type="button" class="m-act-btn ${realMoveOpts.ropes>0?'cyan':'sub'}" ${ropeCount>0?'':'disabled'} onclick="selectTool('ロープ')">${ropeLbl}</button>`+
@@ -7245,34 +7363,20 @@ function renderMobileUI(){
         `</div>`+
       `</div>`;
   }else if(state.phase==='move'){
-    const dUp=mobileDirInfo(p,0,-1);
-    const dDn=mobileDirInfo(p,0,1);
-    const dLt=mobileDirInfo(p,-1,0);
-    const dRt=mobileDirInfo(p,1,0);
-    const dirBtn=(sym,dx,dy,info)=>
-      `<button type="button" class="m-dir-btn ${info.rope?'rope':''}" ${info.ok?'':'disabled'} onclick="moveMobileDir(${dx},${dy})" aria-label="移動">`+
-        `<span>${sym}</span>${info.sub?`<span class="m-dir-sub">${info.sub}</span>`:''}`+
-      `</button>`;
+    showFloatDpad=true;
     const canShoe=p.tools.includes('靴')&&!state.shoeUsed;
     const ropeActive=state.tool==='ロープ';
     const canRope=canUseRope(p);
     const canBack=stepHistory.length>0&&!state.attacked;
     const edgeStop=((p.pos[0]===0&&p.pos[1]===12)||(p.pos[0]===12&&p.pos[1]===0))&&state.moves===1;
     const canStop=typeAt(...p.pos)==='village'||edgeStop;
-    const stopLbl=typeAt(...p.pos)==='village'?'🏠 村で止まる':'⏹ ここで停止';
+    const stopLbl=typeAt(...p.pos)==='village'?'🏠 村で止まる':'⏹ 停止';
     bodyHtml=
-      `<div class="m-move-grid">`+
-        `<div class="m-dpad">`+
-          `<div></div>${dirBtn('▲',0,-1,dUp)}<div></div>`+
-          `${dirBtn('◀',-1,0,dLt)}<div class="m-dpad-center"><b>${state.moves}</b><small>残移動</small></div>${dirBtn('▶',1,0,dRt)}`+
-          `<div></div>${dirBtn('▼',0,1,dDn)}<div></div>`+
-        `</div>`+
-        `<div class="m-move-side">`+
-          `<button type="button" class="m-act-btn ${canShoe?'gold':'sub'}" ${canShoe?'':'disabled'} onclick="selectTool('靴')">👟 靴 +3</button>`+
-          `<button type="button" class="m-act-btn ${ropeActive?'cyan pulse':(canRope?'cyan':'sub')}" ${canRope||ropeActive?'':'disabled'} onclick="selectTool('ロープ')">${ropeActive?'🪢 解除':'🪢 ロープ'}</button>`+
-          `<button type="button" class="m-act-btn sub" ${canBack?'':'disabled'} onclick="stepBack()">↩ 1歩戻る</button>`+
-          `<button type="button" class="m-act-btn ${canStop?'gold pulse':'sub'}" ${canStop?'':'disabled'} onclick="stopMoving()">${stopLbl}</button>`+
-        `</div>`+
+      `<div class="m-move-bar">`+
+        `<button type="button" class="m-act-btn ${canShoe?'gold':'sub'}" ${canShoe?'':'disabled'} onclick="selectTool('靴')"><span>👟</span><span>靴 +3</span></button>`+
+        `<button type="button" class="m-act-btn ${ropeActive?'cyan pulse':(canRope?'cyan':'sub')}" ${canRope||ropeActive?'':'disabled'} onclick="selectTool('ロープ')"><span>🪢</span><span>${ropeActive?'解除':'ロープ'}</span></button>`+
+        `<button type="button" class="m-act-btn sub" ${canBack?'':'disabled'} onclick="stepBack()"><span>↩</span><span>1歩戻る</span></button>`+
+        `<button type="button" class="m-act-btn ${canStop?'gold pulse':'sub'}" ${canStop?'':'disabled'} onclick="stopMoving()"><span>${typeAt(...p.pos)==='village'?'🏠':'⏹'}</span><span>${typeAt(...p.pos)==='village'?'村で止まる':'停止'}</span></button>`+
       `</div>`;
   }else{
     // Action phase (Human)
@@ -7283,12 +7387,9 @@ function renderMobileUI(){
     const canBack=stepHistory.length>0&&!state.attacked;
     if(ov){
       bodyHtml=
-        `<div class="m-roll-wrap">`+
-          `<button type="button" class="m-big-cta danger" onclick="openDiscardModal()">🎒 持ち物上限超過！整理する</button>`+
-          `<div class="m-sub-row">`+
-            (inVillage?`<button type="button" class="m-sub-btn" onclick="openMobileCraftModal()">🏠 村で作製</button>`:`<button type="button" class="m-sub-btn" onclick="openMobileInfoSheet('players')">👥 装備確認</button>`)+
-            `<button type="button" class="m-sub-btn" ${canBack?'':'disabled'} onclick="stepBack()">↩ 1歩戻る</button>`+
-          `</div>`+
+        `<div class="m-action-grid ${inVillage||canBack?'':'span2'}">`+
+          `<button type="button" class="m-act-btn danger ${!(inVillage||canBack)?'span2':''}" onclick="openDiscardModal()">🎒 持ち物整理</button>`+
+          (inVillage?`<button type="button" class="m-act-btn gold" onclick="openMobileCraftModal()">🔨 村で作製</button>`:(canBack?`<button type="button" class="m-act-btn sub" onclick="stepBack()">↩ 1歩戻る</button>`:''))+
         `</div>`;
     }else if(inVillage){
       bodyHtml=
@@ -7304,6 +7405,37 @@ function renderMobileUI(){
           `<button type="button" class="m-act-btn" onclick="endTurn()">✅ ターン終了</button>`+
           (canBack?`<button type="button" class="m-act-btn sub" onclick="stepBack()">↩ 1歩戻る</button>`:'')+
         `</div>`;
+    }
+  }
+
+  if(fdpad){
+    if(showFloatDpad){
+      fdpad.className='active pos-'+mobileDpadPos;
+      if(mobileDpadHidden){
+        fdpad.innerHTML=`<button type="button" class="m-fdpad-restore" onclick="toggleMobileDpadHidden()">＋ 移動キー表示（残${state.moves}）</button>`;
+      }else{
+        const dUp=mobileDirInfo(p,0,-1);
+        const dDn=mobileDirInfo(p,0,1);
+        const dLt=mobileDirInfo(p,-1,0);
+        const dRt=mobileDirInfo(p,1,0);
+        const fDirBtn=(sym,dx,dy,info)=>
+          `<button type="button" class="m-fdir-btn ${info.rope?'rope':''}" ${info.ok?'':'disabled'} onclick="moveMobileDir(${dx},${dy})" aria-label="移動">`+
+            `<span>${sym}</span>${info.sub?`<span class="m-fdir-sub">${info.sub}</span>`:''}`+
+          `</button>`;
+        fdpad.innerHTML=
+          `<div class="m-fdpad">`+
+            `<div class="m-fdpad-slot tl"><button type="button" class="m-fmini-btn" onclick="cycleMobileDpadPos()" title="左右・中央に切替" aria-label="移動キー位置切替">⇄</button></div>`+
+            `${fDirBtn('▲',0,-1,dUp)}`+
+            `<div class="m-fdpad-slot tr"><button type="button" class="m-fmini-btn" onclick="toggleMobileDpadHidden()" title="一時的に隠す" aria-label="移動キーを隠す">✕</button></div>`+
+            `${fDirBtn('◀',-1,0,dLt)}`+
+            `<div class="m-fdpad-center"><b>${state.moves}</b><small>残移動</small></div>`+
+            `${fDirBtn('▶',1,0,dRt)}`+
+            `<div></div>${fDirBtn('▼',0,1,dDn)}<div></div>`+
+          `</div>`;
+      }
+    }else{
+      fdpad.className='';
+      fdpad.innerHTML='';
     }
   }
 
@@ -7420,10 +7552,10 @@ function renderMobileInfoSheet(){
   const box=document.getElementById('mobileSheetContent');
   if(!sh||!box||!state)return;
   const tabs=[
-    {id:'players',label:'👥 装備'},
-    {id:'res',label:'📦 素材'},
-    {id:'chart',label:'📈 勝率'},
-    {id:'log',label:'📜 ログ'}
+    {id:'players',label:'装備'},
+    {id:'res',label:'素材'},
+    {id:'chart',label:'勝率'},
+    {id:'log',label:'ログ'}
   ].map(t=>`<button type="button" class="m-sheet-tab ${mobileInfoTab===t.id?'active':''}" onclick="switchMobileInfoTab('${t.id}')">${t.label}</button>`).join('');
 
   let bodyHtml='';
@@ -7483,9 +7615,9 @@ function renderMobileInfoSheet(){
   }
 
   box.innerHTML=
-    `<div class="m-sheet-head"><h2>📊 戦況・詳細</h2><button type="button" class="m-sheet-close" onclick="closeMobileSheet()">閉じる</button></div>`+
-    `<div class="m-sheet-tabs">${tabs}</div>`+
-    `<div class="m-sheet-body">${bodyHtml}</div>`;
+    `<div class="m-sheet-head"><h2>戦況・詳細</h2><button type="button" class="m-sheet-close" onclick="closeMobileSheet()">閉じる</button></div>`+
+    `<div class="m-sheet-body">${bodyHtml}</div>`+
+    `<div class="m-sheet-tabs">${tabs}</div>`;
   sh.classList.remove('mobile-craft-modal','mobile-menu-modal');
   sh.classList.add('no-blur','mobile-sheet-modal','show');
 
