@@ -428,32 +428,70 @@ function fillReachMasks(out, cell, rc, shoe) {
   }
 }
 let activePersona = null;
-function computePersonaPlanBonus(persona, player, x, y, crafted, attack, shoeUses, ropeUses, dCenter, threat, isCrownSoon) {
+function personaResNeed(amt) {
+  if (amt >= 7) return 0;
+  if (amt >= 5) return 0.12;
+  if (amt >= 3) return 0.40;
+  if (amt >= 2) return 0.72;
+  return 1.0;
+}
+function computePersonaPlanBonus(persona, player, x, y, crafted, attack, shoeUses, ropeUses, dCenter, threat, isCrownSoon, ctx) {
   if (!persona) return 0;
   let b = 0;
-  const t = cellType(x, y);
+  const t = cellType(x, y), posCell = y * C + x;
+  let heldFavW = 0, hasFavReadyCraft = false;
+  if (persona.items) {
+    for (const w of player.weapons) if (persona.items[w] > 0) heldFavW++;
+    for (const nm in persona.items) {
+      if (!(persona.items[nm] > 0)) continue;
+      const r = recipes[nm];
+      if (!r || !canAfford(player.res, r.cost)) continue;
+      if (r.kind === 'weapon' ? (player.weapons.length < 3 || heldFavW < 2) : (player.tools.length < 2)) {
+        hasFavReadyCraft = true; break;
+      }
+    }
+  }
+  const gatherScale = (heldFavW >= 2 || player.weapons.length >= 3) ? 0.20 : hasFavReadyCraft ? 0.30 : heldFavW === 1 ? 0.65 : 1.0;
   if (persona.terrain) {
-    if (t === 'forest' && persona.terrain.forest) b += persona.terrain.forest;
-    else if (t === 'village' && persona.terrain.village) b += persona.terrain.village;
-    else if (t === 'mountain') {
+    if (t === 'forest' && persona.terrain.forest) {
+      const wantsW = !!(persona.res && persona.res.wood > 0), wantsS = !!(persona.res && persona.res.squirrel > 0);
+      const nw = personaResNeed(player.res.wood), ns = personaResNeed(player.res.squirrel);
+      const fNeed = (wantsW && !wantsS) ? nw : (!wantsW && wantsS) ? ns : (nw + ns) * 0.5;
+      b += persona.terrain.forest * fNeed * gatherScale;
+    } else if (t === 'village' && persona.terrain.village) {
+      b += persona.terrain.village * (hasFavReadyCraft ? 1.35 : 0.45);
+    } else if (t === 'mountain') {
       const mk = mountainResource(x, y);
-      if (persona.terrain[mk]) b += persona.terrain[mk];
-      if (persona.terrain.mountain) b += persona.terrain.mountain;
+      const mNeed = personaResNeed(player.res[mk]);
+      if (persona.terrain[mk]) b += persona.terrain[mk] * mNeed * gatherScale;
+      if (persona.terrain.mountain) b += persona.terrain.mountain * mNeed * gatherScale;
     }
   }
   if (persona.approachRes && t !== 'village') {
-    const posCell = y * C + x;
     for (const rk in persona.approachRes) {
+      const need = personaResNeed(player.res[rk]);
+      if (need <= 0) continue;
       const d = DIST_TO_RES[rk] ? DIST_TO_RES[rk][posCell] : 255;
-      if (d < 255) b += persona.approachRes[rk] / (1 + d * 0.6);
+      if (d < 255) b += persona.approachRes[rk] * need * gatherScale / (1 + d * 0.6);
     }
   }
+  if (hasFavReadyCraft && t !== 'village' && DIST_TO_VILLAGE[posCell] < 255) {
+    b += 2.6 / (1 + DIST_TO_VILLAGE[posCell] * 0.5);
+  }
   if (persona.items && crafted && crafted.made && crafted.made.length) {
-    for (const nm of crafted.made) if (persona.items[nm]) b += persona.items[nm] * 0.45;
+    for (const nm of crafted.made) if (persona.items[nm] > 0) b += Math.min(5.0, persona.items[nm] * 0.45);
   }
   if (attack) {
-    if (persona.aggro && persona.aggro !== 1) b += (attack.score || 0) * (persona.aggro - 1) * 0.45;
-    if (persona.items && persona.items[attack.weapon]) b += persona.items[attack.weapon] * 0.35;
+    if (persona.aggro && persona.aggro !== 1) b += (attack.score || 0) * (persona.aggro - 1) * 0.55;
+    if (persona.items && persona.items[attack.weapon] > 0) b += 2.8 + Math.min(4.2, persona.items[attack.weapon] * 0.35);
+  } else if (heldFavW >= 1 && ctx && ctx.enemies && ctx.enemies.length) {
+    let minED = 99;
+    for (const ec of ctx.enemies) {
+      const d = Math.abs(ec.player.pos[0] - x) + Math.abs(ec.player.pos[1] - y);
+      if (d < minED) minED = d;
+    }
+    const prefDist = persona.prefDist !== undefined ? persona.prefDist : 2;
+    b += (1.6 + Math.min(1.8, heldFavW * 0.8)) * (persona.aggro || 1.0) / (1 + Math.abs(minED - prefDist) * 0.65);
   }
   if (persona.threatScale !== undefined && persona.threatScale !== 1 && threat > 0) {
     b += threat * (1 - persona.threatScale);
@@ -472,9 +510,12 @@ function personaSearchAdjust(cand, persona) {
   if (persona.noise) d += (Math.random() - 0.5) * persona.noise;
   return d;
 }
-function baseItemValue(name) {
+function rawBaseItemValue(name) {
   const m = { '魔法の杖': W.val_staff, '剣': W.val_sword, '銃砲': W.val_gun, '爆弾': W.val_bomb, '弓矢': W.val_bow, 'ハンマー': W.val_hammer, '棍棒': W.val_club, 'ロープ': W.val_rope, '靴': W.val_shoe };
-  let v = m[name] !== undefined ? m[name] : 2.0;
+  return m[name] !== undefined ? m[name] : 2.0;
+}
+function baseItemValue(name) {
+  let v = rawBaseItemValue(name);
   if (activePersona && activePersona.items && activePersona.items[name]) v += activePersona.items[name];
   return v;
 }
@@ -547,7 +588,7 @@ function expectedResourceValue(res, k) {
       if (isHigh && missing <= 2 && res[k] < needK) v += W.highTierReachBonus / missing;
     }
   }
-  if (activePersona && activePersona.res && activePersona.res[k]) v += activePersona.res[k];
+  if (activePersona && activePersona.res && activePersona.res[k]) v += activePersona.res[k] * personaResNeed(res[k]);
   return v;
 }
 function resourceStrategicWeight(k) {
@@ -1741,12 +1782,15 @@ function bestAttackAtV84(pos, posCell, curRes, weapons, tools, ctx, isCrownSoon,
   for (let wi = 0; wi < weapons.length; wi++) {
     const wName = weapons[wi], meta = WEAPON_META[wName]; if (!meta) continue;
     const wb = 1 << (meta.rid + (meta.knock ? 6 : 0)); if (seenMask & wb) continue; seenMask |= wb;
-    const wCost = baseItemValue(wName) * W.atkWeaponCostWeight;
+    const rawWVal = rawBaseItemValue(wName);
+    const isFavW = !!(activePersona && activePersona.items && activePersona.items[wName] > 0);
+    const wCost = rawWVal * W.atkWeaponCostWeight * (isFavW ? 0.45 : 1.0);
+    const favAtkBoost = isFavW ? Math.min(2.6, 0.9 + activePersona.items[wName] * 0.16) : 0;
     let rem = null; const getRem = () => rem || (rem = weapons.filter((_, j) => j !== wi));
     if (meta.isBomb) {
       for (const d of cardinalDirs) {
         const cx = pos[0] + d.dx * 3, cy = pos[1] + d.dy * 3; if (cx < 0 || cx > 12 || cy < 0 || cy > 12) continue;
-        let hit = 0, score = -wCost, firstT = -1, km = 0;
+        let hit = 0, score = -wCost + favAtkBoost, firstT = -1, km = 0;
         for (const ec of ctx.enemies) if (Math.abs(ec.player.pos[0] - cx) + Math.abs(ec.player.pos[1] - cy) <= 1) {
           hit++; if (firstT === -1) firstT = ec.index;
           const res = scoreSingleTargetHitV84(curRes, getRem(), tools, ec, meta, isDuel, isCrownSoon, pos, ctx, null);
@@ -1760,12 +1804,12 @@ function bestAttackAtV84(pos, posCell, curRes, weapons, tools, ctx, isCrownSoon,
         if (meta.knock && posCell === ec.cell && ec.player.heart > meta.dmg) {
           for (const d of cardinalDirs) {
             const res = scoreSingleTargetHitV84(curRes, getRem(), tools, ec, meta, isDuel, isCrownSoon, pos, ctx, d);
-            const score = res.score - wCost;
+            const score = res.score - wCost + favAtkBoost;
             if (score > 0 && (!best || score > best.score)) best = { weapon: wName, weaponIndex: wi, targetIndex: ec.index, dir: d, score, killedMask: 0, knockEnemyIdx: ec.index, knockPos: res.knockPos };
           }
         } else {
           const res = scoreSingleTargetHitV84(curRes, getRem(), tools, ec, meta, isDuel, isCrownSoon, pos, ctx, null);
-          const score = res.score - wCost;
+          const score = res.score - wCost + favAtkBoost;
           if (score > 0 && (!best || score > best.score)) best = { weapon: wName, weaponIndex: wi, targetIndex: ec.index, dir: (meta.knock && posCell === ec.cell) ? cardinalDirs[0] : null, score, killedMask: res.kill ? (1 << ec.index) : 0, knockEnemyIdx: res.knockPos ? ec.index : -1, knockPos: res.knockPos };
         }
       }
@@ -1967,7 +2011,7 @@ function scorePlanComponentsB(player, node, ctx, readyCraftVal, crafted, attack,
   if (remW.length && W.nextTurnKillSetupWeight > 0) score += evaluateNextTurnKillSetupFastB(posCell, remW, crafted.tools, ctx, attack, (isUnchW && !attack) ? ctx.myHeldBits : -1);
   score += MOBILITY_SCORE[posCell] * W.mobilityWeight;
   score -= su * W.costShoe * shoeCostMult + ru * W.costRope + (node.estimatedDistance || 0) * W.distPenalty;
-  const _personaBonus = computePersonaPlanBonus(activePersona, player, node.x, node.y, crafted, attack, su, ru, dCenter, threat, isR5 || isR4);
+  const _personaBonus = computePersonaPlanBonus(activePersona, player, node.x, node.y, crafted, attack, su, ru, dCenter, threat, isR5 || isR4, ctx);
   score += _personaBonus;
 
   return { x: node.x, y: node.y, cell: posCell, shoe: su > 0, shoeUses: su, rope: ru > 0, ropeUses: ru, estimatedDistance: node.estimatedDistance, score, _personaBonus, crownWinProb, crownScore, threat, craft: crafted.made, discardWeapons: crafted.discardWeapons, discardTools: crafted.discardTools, attack, _crafted: crafted, _isVariant: !!isVariant };

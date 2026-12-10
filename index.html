@@ -3818,15 +3818,15 @@ const STORY_CHAPTERS=[
       {name:'レオン',role:'旅人',fullTitle:'旅人 レオン',heroIdx:1,
        line:'「よし、まずは森で木とツタを集めるぞ！ 同じ新米同士、負けないからな！」',
        defeatLine:'「やった！ 俺にも戦えるんだ……！ またいつでも相手になるぜ！」',
-       persona:{terrain:{forest:4.5,village:2.0},res:{wood:1.2,squirrel:1.8},approachRes:{squirrel:2.0,wood:1.5},items:{'靴':6.0,'ロープ':5.5,'弓矢':4.0,'棍棒':3.5},aggro:0.9,threatScale:0.75,toolEager:1.6,crownBonus:0.85,searchBias:1.6,noise:4.5}},
+       persona:{terrain:{forest:4.0,village:2.2},res:{wood:1.2,squirrel:1.8},approachRes:{squirrel:1.8,wood:1.4},items:{'靴':5.5,'ロープ':5.0,'弓矢':4.5,'棍棒':3.5},prefDist:2,aggro:1.05,threatScale:0.75,toolEager:1.6,crownBonus:0.85,searchBias:1.4,noise:4.0}},
       {name:'ミナ',role:'狩人',fullTitle:'狩人 ミナ',heroIdx:2,
        line:'「村で弓矢さえ作れれば、私の距離で戦えるはず……油断はしないわ！」',
        defeatLine:'「狙い通り……！ でも、次はもっと手強くなって戻ってくるわよね？」',
-       persona:{terrain:{forest:6.0,village:1.8},res:{squirrel:2.2,wood:2.0},approachRes:{squirrel:2.8,wood:2.4},items:{'弓矢':11.5,'靴':3.0},aggro:1.15,threatScale:0.8,toolEager:1.15,crownBonus:0.85,searchBias:1.65,noise:4.5}},
+       persona:{terrain:{forest:4.8,village:2.4},res:{squirrel:2.2,wood:2.0},approachRes:{squirrel:2.4,wood:2.0},items:{'弓矢':10.5,'靴':3.5},prefDist:3,aggro:1.30,threatScale:0.78,toolEager:1.2,crownBonus:0.85,searchBias:1.45,noise:3.8}},
       {name:'ゴロウ',role:'木こり',fullTitle:'木こり ゴロウ',heroIdx:3,
        line:'「がはは、難しいことはいい！ 棍棒一本あれば十分だ！」',
        defeatLine:'「がはは、俺の勝ちだ！ しっかり休んで、また腕試ししようぜ！」',
-       persona:{terrain:{forest:7.0},res:{wood:2.8},approachRes:{wood:3.4},items:{'棍棒':13.0,'ハンマー':3.0},aggro:1.45,threatScale:0.45,toolEager:1.1,crownBonus:0.75,searchBias:1.8,noise:5.0}}
+       persona:{terrain:{forest:5.2,village:1.8},res:{wood:2.6},approachRes:{wood:2.8},items:{'棍棒':11.5,'ハンマー':3.0},prefDist:1,aggro:1.50,threatScale:0.45,toolEager:1.15,crownBonus:0.75,searchBias:1.55,noise:4.2}}
     ],
     winParas:[
       '春の島に静けさが戻った。倒れた見習いたちは悔しそうに笑い、{HERO}へ敬意を示す。',
@@ -3848,15 +3848,15 @@ const STORY_CHAPTERS=[
       {name:'バルド',role:'鍛冶師',fullTitle:'鍛冶師 バルド',heroIdx:2,
        line:'「鉄を制する者が戦場を制す。このハンマーの一撃、耐えてみせろ！」',
        defeatLine:'「まだまだ鍛えが足りんな。鉄の重みを覚えて出直してこい！」',
-       persona:{terrain:{iron:6.5,village:2.0},res:{iron:2.4,wood:0.8},approachRes:{iron:3.0},items:{'ハンマー':10.5,'剣':6.5},aggro:1.2,threatScale:0.72,toolEager:1.0,crownBonus:0.9,searchBias:1.15,noise:2.0}},
+       persona:{terrain:{iron:5.2,village:2.4},res:{iron:2.4,wood:1.2,squirrel:0.8},approachRes:{iron:2.6},items:{'ハンマー':10.0,'剣':6.5},prefDist:1,aggro:1.35,threatScale:0.70,toolEager:1.05,crownBonus:0.9,searchBias:1.05,noise:1.8}},
       {name:'サラ',role:'火薬師',fullTitle:'火薬師 サラ',heroIdx:1,
        line:'「夏の火薬はよく燃えるわよ？ 迂闊な位置取りをすると吹き飛ぶわ」',
        defeatLine:'「ふふ、狙い通りの爆風ね。次はもっと上手く立ち回ってみせて」',
-       persona:{terrain:{powder:7.0,village:1.8},res:{powder:2.8,wood:1.0},approachRes:{powder:3.4},items:{'爆弾':11.0,'銃砲':3.5},aggro:1.15,threatScale:0.78,toolEager:1.1,crownBonus:0.9,searchBias:1.15,noise:2.0}},
+       persona:{terrain:{powder:5.6,forest:2.2,village:2.4},res:{powder:2.6,wood:1.5},approachRes:{powder:2.8,wood:1.4},items:{'爆弾':10.5,'銃砲':4.0},prefDist:3,aggro:1.30,threatScale:0.76,toolEager:1.15,crownBonus:0.9,searchBias:1.05,noise:1.8}},
       {name:'トビ',role:'案内人',fullTitle:'山案内人 トビ',heroIdx:3,
        line:'「この島の山道も川も、俺には庭同然さ。先手はもらうぜ！」',
        defeatLine:'「島の歩き方は一朝一夕にゃ真似できないさ。また挑戦を待ってるぜ」',
-       persona:{terrain:{mountain:3.8,forest:3.2},res:{squirrel:2.4,iron:1.2},approachRes:{squirrel:2.6},items:{'靴':8.5,'ロープ':8.0,'弓矢':4.5},aggro:0.95,threatScale:0.85,toolEager:1.75,crownBonus:1.15,searchBias:1.1,noise:2.0}}
+       persona:{terrain:{mountain:3.2,forest:2.8,village:1.8},res:{squirrel:2.2,iron:1.2},approachRes:{squirrel:2.2},items:{'靴':8.0,'ロープ':7.5,'弓矢':5.0},prefDist:2,aggro:1.10,threatScale:0.84,toolEager:1.75,crownBonus:1.15,searchBias:1.0,noise:1.8}}
     ],
     winParas:[
       '鍛冶師バルドがハンマーを地に立て、豪快に頷いた。',
@@ -3880,15 +3880,15 @@ const STORY_CHAPTERS=[
       {name:'クロウ',role:'狙撃手',fullTitle:'狙撃手 クロウ',heroIdx:1,
        line:'「射線が通った瞬間に終わりだ。川を挟んでも、俺の弾丸からは逃げられん」',
        defeatLine:'「甘い位置取りだったな。戦場では常に斜線と射程を数えておけ」',
-       persona:{terrain:{crystal:3.5,powder:3.5},res:{crystal:1.4,powder:1.5,squirrel:1.0},approachRes:{powder:1.8,crystal:1.6},items:{'銃砲':6.5,'弓矢':6.0},aggro:1.1,threatScale:0.92,toolEager:1.1,crownBonus:0.95,searchBias:0.65,noise:0.8}},
+       persona:{terrain:{crystal:3.2,powder:3.2,iron:2.2,village:2.0},res:{crystal:1.6,powder:1.6,iron:1.4,squirrel:1.0},approachRes:{powder:1.8,crystal:1.8,iron:1.4},items:{'銃砲':7.5,'弓矢':6.0},prefDist:3,aggro:1.20,threatScale:0.90,toolEager:1.1,crownBonus:0.95,searchBias:0.65,noise:0.8}},
       {name:'ガイウス',role:'重戦士',fullTitle:'重戦士 ガイウス',heroIdx:2,
        line:'「弱き者は淘汰される――それがこの島の理だ。生き残る覚悟を見せろ」',
        defeatLine:'「この程度で倒れるようでは、冬の試練を越える資格はないぞ」',
-       persona:{terrain:{iron:4.2},res:{iron:1.6,wood:0.8},approachRes:{iron:2.0},items:{'剣':6.5,'ハンマー':6.5},aggro:1.35,threatScale:0.68,toolEager:1.05,crownBonus:0.95,searchBias:0.7,noise:0.8}},
+       persona:{terrain:{iron:3.6,village:1.6},res:{iron:1.6,wood:1.0},approachRes:{iron:1.8},items:{'剣':6.5,'ハンマー':6.5},prefDist:1,aggro:1.35,threatScale:0.68,toolEager:1.05,crownBonus:0.95,searchBias:0.7,noise:0.8}},
       {name:'ユナ',role:'斥候',fullTitle:'斥候 ユナ',heroIdx:3,
        line:'「王冠の輝きが巡る刻を忘れないことね。油断した背中から、全部いただくわ」',
        defeatLine:'「残念、一歩遅かったわね。次は私の足取りを見失わないようにね」',
-       persona:{terrain:{forest:2.8,village:1.5},res:{squirrel:1.6},approachRes:{squirrel:1.6},items:{'靴':5.5,'ロープ':5.5,'弓矢':3.0},aggro:1.0,threatScale:0.92,toolEager:1.5,crownBonus:2.1,searchBias:0.65,noise:0.8}}
+       persona:{terrain:{forest:2.4,village:1.6},res:{squirrel:1.6},approachRes:{squirrel:1.4},items:{'靴':5.5,'ロープ':5.5,'弓矢':3.5},prefDist:2,aggro:1.05,threatScale:0.92,toolEager:1.5,crownBonus:2.1,searchBias:0.65,noise:0.8}}
     ],
     winParas:[
       '激戦の果て、落ち葉の舞う島に立っていたのは{HERO}ただ一人だった。',
